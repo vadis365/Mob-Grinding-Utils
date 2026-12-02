@@ -10,8 +10,8 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 
 public class MGUScreen<T extends AbstractContainerMenu> extends AbstractContainerScreen<T> {
     protected final Identifier TEX;
-    public MGUScreen(T container, Inventory inventory, Component title, Identifier texture) {
-        super(container, inventory, title);
+    public MGUScreen(T container, Inventory inventory, Component title, Identifier texture, int width, int height) {
+        super(container, inventory, title, width, height);
         TEX = texture;
     }
 
@@ -26,6 +26,9 @@ public class MGUScreen<T extends AbstractContainerMenu> extends AbstractContaine
     }
 
     protected void drawCenteredString(GuiGraphicsExtractor gg, Component text, int x, int y, int color) {
+        gg.text(font, text, x - font.width(text) / 2, y, color, false);
+    }
+    protected void drawCenteredString(GuiGraphicsExtractor gg, String text, int x, int y, int color) {
         gg.text(font, text, x - font.width(text) / 2, y, color, false);
     }
 }

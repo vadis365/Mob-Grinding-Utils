@@ -3,20 +3,18 @@ package mob_grinding_utils.inventory.client;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.FastColor;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import net.neoforged.neoforge.transfer.fluid.FluidStacksResourceHandler;
 
 import javax.annotation.Nonnull;
 
@@ -24,7 +22,7 @@ public class TankGauge extends AbstractWidget {
     private final FluidTank tank;
     private Fluid oldFluid;
     private TextureAtlasSprite sprite;
-    public TankGauge(int pX, int pY, int pWidth, int pHeight, FluidTank tankIn) {
+    public TankGauge(int pX, int pY, int pWidth, int pHeight, FluidStacksResourceHandler tankIn) {
         super(pX, pY, pWidth, pHeight, Component.empty());
         tank = tankIn;
     }
