@@ -8,6 +8,7 @@ import mob_grinding_utils.inventory.server.InventoryWrapperAH;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -293,16 +294,75 @@ public class TileEntityAbsorptionHopper extends TileEntityInventoryHelper implem
 	}
 
 	public boolean captureDroppedXP() {
+		int availableXp = (tank.getCapacity() - tank.getFluidAmount()) / 20;
+		if (availableXp <= 0)
+			return false;
+
 		for (ExperienceOrb entity : getCaptureXP()) {
-			int xpAmount = entity.getValue();
-			if (tank.getFluidAmount() < tank.getCapacity() - xpAmount * 20) {
-				tank.fill(new FluidStack(ModBlocks.FLUID_XP.get(), xpAmount * 20), FluidAction.EXECUTE);
-				entity.value = 0;
-				entity.remove(Entity.RemovalReason.DISCARDED);
+			int orbValue = entity.getValue();
+			if (orbValue <= 0)
+				continue;
+
+			CompoundTag orbData = new CompoundTag();
+			entity.addAdditionalSaveData(orbData);
+			// Clumps stores the individual denominations separately from the orb's aggregate value.
+			boolean isClump = orbData.contains("clumpedMap", Tag.TAG_COMPOUND);
+			int count = Math.max(1, orbData.getInt("Count"));
+			int xpTaken;
+			if (isClump) {
+				xpTaken = drainClump(orbData.getCompound("clumpedMap"), availableXp);
+			} else if (count == 1) {
+				xpTaken = Math.min(orbValue, availableXp);
+			} else {
+				int collected = Math.min(count, availableXp / orbValue);
+				xpTaken = orbValue * collected;
+				orbData.putInt("Count", count - collected);
 			}
+
+			if (xpTaken == 0)
+				continue;
+			FluidStack fluid = new FluidStack(ModBlocks.FLUID_XP.get(), xpTaken * 20);
+			if (tank.fill(fluid, FluidAction.SIMULATE) != fluid.getAmount())
+				return false;
+			tank.fill(fluid, FluidAction.EXECUTE);
+
+			if (xpTaken == (isClump ? orbValue : (long) orbValue * count)) {
+				entity.remove(Entity.RemovalReason.DISCARDED);
+			} else if (isClump || count > 1) {
+				entity.readAdditionalSaveData(orbData);
+			} else {
+				entity.value -= xpTaken;
+			}
+			setChanged();
 			return true;
 		}
 		return false;
+	}
+
+	private static int drainClump(CompoundTag clump, int availableXp) {
+		int remaining = availableXp;
+		for (String key : List.copyOf(clump.getAllKeys())) {
+			int value = Integer.parseInt(key);
+			int count = clump.getInt(key);
+			if (value <= 0 || count <= 0)
+				continue;
+
+			int taken = (int) Math.min(remaining, (long) value * count);
+			int partial = taken % value;
+			int untouched = count - taken / value - (partial == 0 ? 0 : 1);
+			if (untouched == 0)
+				clump.remove(key);
+			else
+				clump.putInt(key, untouched);
+			if (partial != 0) {
+				String leftover = Integer.toString(value - partial);
+				clump.putInt(leftover, clump.getInt(leftover) + 1);
+			}
+			remaining -= taken;
+			if (remaining == 0)
+				break;
+		}
+		return availableXp - remaining;
 	}
 
 	public List<ExperienceOrb> getCaptureXP() {
