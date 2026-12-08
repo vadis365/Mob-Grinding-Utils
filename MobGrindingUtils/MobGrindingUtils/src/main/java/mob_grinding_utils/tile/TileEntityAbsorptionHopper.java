@@ -309,13 +309,21 @@ public class TileEntityAbsorptionHopper extends TileEntityInventoryHelper implem
 			boolean isClump = orbData.contains("clumpedMap", Tag.TAG_COMPOUND);
 			int count = Math.max(1, orbData.getInt("Count"));
 			int xpTaken;
+			int splitRemainder = 0;
 			if (isClump) {
 				xpTaken = drainClump(orbData.getCompound("clumpedMap"), availableXp);
 			} else if (count == 1) {
 				xpTaken = Math.min(orbValue, availableXp);
 			} else {
 				int collected = Math.min(count, availableXp / orbValue);
-				xpTaken = orbValue * collected;
+				if (collected == 0 && orbValue > tank.getCapacity() / 20) {
+					// Vanilla bundles can only store units of the same value.
+					xpTaken = availableXp;
+					splitRemainder = orbValue - xpTaken;
+					collected = 1;
+				} else {
+					xpTaken = orbValue * collected;
+				}
 				orbData.putInt("Count", count - collected);
 			}
 
@@ -325,6 +333,10 @@ public class TileEntityAbsorptionHopper extends TileEntityInventoryHelper implem
 			if (tank.fill(fluid, FluidAction.SIMULATE) != fluid.getAmount())
 				return false;
 			tank.fill(fluid, FluidAction.EXECUTE);
+			if (splitRemainder > 0 && !spawnXpRemainder(entity, orbData, splitRemainder)) {
+				tank.drain(fluid, FluidAction.EXECUTE);
+				continue;
+			}
 
 			if (xpTaken == (isClump ? orbValue : (long) orbValue * count)) {
 				entity.remove(Entity.RemovalReason.DISCARDED);
@@ -337,6 +349,16 @@ public class TileEntityAbsorptionHopper extends TileEntityInventoryHelper implem
 			return true;
 		}
 		return false;
+	}
+
+	private boolean spawnXpRemainder(ExperienceOrb original, CompoundTag orbData, int xp) {
+		ExperienceOrb remainder = new ExperienceOrb(getLevel(), original.getX(), original.getY(), original.getZ(), xp);
+		CompoundTag remainderData = orbData.copy();
+		remainderData.putShort("Value", (short) xp);
+		remainderData.putInt("Count", 1);
+		remainder.readAdditionalSaveData(remainderData);
+		remainder.setDeltaMovement(original.getDeltaMovement());
+		return getLevel().addFreshEntity(remainder);
 	}
 
 	private static int drainClump(CompoundTag clump, int availableXp) {
