@@ -315,10 +315,15 @@ public class BlockEntityAbsorptionHopper extends BlockEntity implements MenuProv
             int xpAmount = entity.getValue();
             if (tank.getAmountAsInt(0) < tank.getCapacityAsInt(0, FluidResource.EMPTY) - xpAmount * 20) {
                 Transaction transaction = Transaction.openRoot();
-                if (tank.insert(0, FluidResource.of(ModBlocks.FLUID_XP), xpAmount * 20, transaction) == xpAmount * 20) {
+                int transferred = tank.insert(0, FluidResource.of(ModBlocks.FLUID_XP), xpAmount * 20, transaction);
+                if (transferred == xpAmount * 20) {
                     transaction.commit();
                     entity.setValue(0);
                     entity.remove(Entity.RemovalReason.DISCARDED);
+                }
+                else if (transferred != xpAmount * 20 && transferred > 0) {
+                    entity.setValue(xpAmount - (transferred / 20));
+                    transaction.commit();
                 }
                 else
                     transaction.close();
