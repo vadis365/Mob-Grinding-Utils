@@ -5,7 +5,6 @@ import mob_grinding_utils.ModContainers;
 import mob_grinding_utils.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -28,9 +27,9 @@ public class ContainerFan extends AbstractContainerMenu {
 		fan = (BlockEntityFan) tile;
 
 		int i = (numRows - 4) * 18;
-		addSlot(new SlotRestriction((Container) tile, 0, 44, 18, new ItemStack(ModItems.FAN_UPGRADE_WIDTH.get(), 1), 3));
-		addSlot(new SlotRestriction((Container) tile, 1, 80, 18, new ItemStack(ModItems.FAN_UPGRADE_HEIGHT.get(), 1), 3));
-		addSlot(new SlotRestriction((Container) tile, 2, 116, 18, new ItemStack(ModItems.FAN_UPGRADE_SPEED.get(), 1), 10));
+		addSlot(new RestrictedHandlerSlot(fan.upgrades, 0, 44, 18, $ -> $.is(ModItems.FAN_UPGRADE_WIDTH), 3));
+		addSlot(new RestrictedHandlerSlot(fan.upgrades, 1, 80, 18, $ -> $.is(ModItems.FAN_UPGRADE_HEIGHT), 3));
+		addSlot(new RestrictedHandlerSlot(fan.upgrades, 2, 116, 18, $ -> $.is(ModItems.FAN_UPGRADE_SPEED), 10));
 
 		for (int j = 0; j < 3; j++)
 			for (int k = 0; k < 9; k++)

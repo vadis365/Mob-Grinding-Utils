@@ -136,6 +136,9 @@ public class BlockEntityAbsorptionHopper extends BlockEntity implements MenuProv
 
         input.read("tank", FluidStack.CODEC)
                 .ifPresent(fluidStack -> tank.set(0, FluidResource.of(fluidStack.getFluid()), fluidStack.amount()));
+
+        input.child("upgrade").ifPresent(upgradeHandler::deserialize);
+        input.child("contents").ifPresent(itemHandler::deserialize);
     }
 
     @Override
@@ -153,6 +156,9 @@ public class BlockEntityAbsorptionHopper extends BlockEntity implements MenuProv
         output.putInt("offsetZ", offsetZ);
 
         output.store("tank", FluidStack.CODEC, tank.getResource(0).toStack(tank.getAmountAsInt(0)));
+
+        upgradeHandler.serialize(output.child("upgrade"));
+        itemHandler.serialize(output.child("contents"));
     }
 
     public EnumStatus getSideStatus(Direction side) {

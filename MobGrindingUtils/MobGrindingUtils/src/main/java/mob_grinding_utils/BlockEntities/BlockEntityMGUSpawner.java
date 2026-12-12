@@ -8,8 +8,6 @@ import mob_grinding_utils.inventory.server.ContainerMGUSpawner;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.FriendlyByteBuf;
@@ -28,6 +26,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
@@ -49,13 +49,28 @@ public class BlockEntityMGUSpawner extends BlockEntity implements MenuProvider, 
 	public int MAX_SPAWNING_TIME = 100;
 	public boolean isOn = false;
 
-	public ItemStacksResourceHandler inputSlots = new ItemStacksResourceHandler(4);
+	public ItemStacksResourceHandler inputSlots = new ItemStacksResourceHandler(1) {
+        @Override
+        public boolean isValid(int slot, @Nonnull ItemResource stack) {
+            return stack.getItem() instanceof SpawnEggItem;
+        }};
 	public ItemStacksResourceHandler fuelSlot = new ItemStacksResourceHandler(1) {
 		@Override
 		public boolean isValid(int slot, @Nonnull ItemResource stack) {
 			return stack.getItem() == ModItems.SOLID_XP_BABY.get();
 		}
 	};
+    public ItemStacksResourceHandler upgrades = new ItemStacksResourceHandler(3) {
+        @Override
+        public boolean isValid(int slot, @Nonnull ItemResource stack) {
+            return switch (slot) {
+                case 0 -> stack.getItem() == ModItems.SPAWNER_UPGRADE_WIDTH.get();
+                case 1 -> stack.getItem() == ModItems.SPAWNER_UPGRADE_HEIGHT.get();
+                case 2 -> stack.getItem() == ModItems.XP_SOLIDIFIER_UPGRADE.get();
+                default -> false;
+            };
+        }
+    };
 
 	public int animationTicks, prevAnimationTicks;
 	public boolean showRenderBox;
@@ -203,35 +218,35 @@ public class BlockEntityMGUSpawner extends BlockEntity implements MenuProvider, 
 	}
 
 	public boolean hasSpawnEggItem() {
-		return !inputSlots.getResource(0).isEmpty() && inputSlots.getResource(0).toStack().getItem() instanceof SpawnEggItem;
+		return !inputSlots.getResource(0).isEmpty() && inputSlots.getResource(0).getItem() instanceof SpawnEggItem;
 	}
 
 	private boolean hasFuel() {
-		return !fuelSlot.getResource(0).isEmpty() && fuelSlot.getResource(0).toStack().getItem() == ModItems.SOLID_XP_BABY.get();
+		return !fuelSlot.getResource(0).isEmpty() && fuelSlot.getResource(0).is(ModItems.SOLID_XP_BABY.get());
 	}
 
 	private boolean hasWidthUpgrade() {
-		return !inputSlots.getResource(1).isEmpty() && inputSlots.getResource(1).toStack().getItem() == ModItems.SPAWNER_UPGRADE_WIDTH.get();
+		return !upgrades.getResource(1).isEmpty() && upgrades.getResource(1).is(ModItems.SPAWNER_UPGRADE_WIDTH.get());
 	}
 
 	public int getWidthModifierAmount() {
-		return hasWidthUpgrade() ? inputSlots.getResource(1).toStack().getCount() : 0;
+		return hasWidthUpgrade() ? upgrades.getAmountAsInt(1) : 0;
 	}
 
 	private boolean hasHeightUpgrade() {
-		return !inputSlots.getResource(2).isEmpty() && inputSlots.getResource(2).toStack().getItem() == ModItems.SPAWNER_UPGRADE_HEIGHT.get();
+		return !upgrades.getResource(2).isEmpty() && upgrades.getResource(2).is(ModItems.SPAWNER_UPGRADE_HEIGHT.get());
 	}
 
 	public int getHeightModifierAmount() {
-		return hasHeightUpgrade() ? inputSlots.getResource(2).toStack().getCount() : 0;
+		return hasHeightUpgrade() ? upgrades.getAmountAsInt(2) : 0;
 	}
 
 	private boolean hasSpeedUpgrade() {
-		return !inputSlots.getResource(3).isEmpty() && inputSlots.getResource(3).toStack().getItem() == ModItems.XP_SOLIDIFIER_UPGRADE.get();
+		return !upgrades.getResource(3).isEmpty() && upgrades.getResource(3).is(ModItems.XP_SOLIDIFIER_UPGRADE.get());
 	}
 
 	public int getSpeedModifierAmount() {
-		return hasSpeedUpgrade() ? inputSlots.getResource(3).toStack().getCount() : 0;
+		return hasSpeedUpgrade() ? upgrades.getAmountAsInt(3) : 0;
 	}
 
 	public AABB getAABBWithModifiers() {
@@ -268,37 +283,37 @@ public class BlockEntityMGUSpawner extends BlockEntity implements MenuProvider, 
 	}
 
 	@Override
-	public void loadAdditional(@Nonnull CompoundTag nbt, @Nonnull HolderLookup.Provider registries) {
-		super.loadAdditional(nbt, registries);
-		inputSlots.deserializeNBT(registries, nbt.getCompound("inputSlots"));
-		fuelSlot.deserializeNBT(registries, nbt.getCompound("fuelSlot"));
-		isOn = nbt.getBoolean("isOn");
-		showRenderBox = nbt.getBoolean("showRenderBox");
-		offsetX = nbt.getInt("offsetX");
-		offsetY = nbt.getInt("offsetY");
-		offsetZ = nbt.getInt("offsetZ");
-		spawning_progress = nbt.getInt("spawning_progress");
+	public void loadAdditional(@Nonnull ValueInput input) {
+		super.loadAdditional(input);
+        input.child("eggSlot").ifPresent(inputSlots::deserialize);
+        input.child("fuelSlot").ifPresent(fuelSlot::deserialize);
+        input.child("upgrades").ifPresent(upgrades::deserialize);
+		isOn = input.getBooleanOr("isOn", false);
+		showRenderBox = input.getBooleanOr("showRenderBox", false);
+		offsetX = input.getIntOr("offsetX", 0);
+		offsetY = input.getIntOr("offsetY", 0);
+		offsetZ = input.getIntOr("offsetZ", 0);
+		spawning_progress = input.getIntOr("spawning_progress", 0);
 	}
 
 	@Override
-	public void saveAdditional(@Nonnull CompoundTag nbt, @Nonnull HolderLookup.Provider registries) {
-		super.saveAdditional(nbt, registries);
-		nbt.put("inputSlots", inputSlots.serializeNBT(registries));
-		nbt.put("fuelSlot", fuelSlot.serializeNBT(registries));
-		nbt.putBoolean("isOn", isOn);
-		nbt.putBoolean("showRenderBox", showRenderBox);
-		nbt.putInt("offsetX", offsetX);
-		nbt.putInt("offsetY", offsetY);
-		nbt.putInt("offsetZ", offsetZ);
-		nbt.putInt("spawning_progress", spawning_progress);
+	public void saveAdditional(@Nonnull ValueOutput output) {
+		super.saveAdditional(output);
+        inputSlots.serialize(output.child("eggSlot"));
+		fuelSlot.serialize(output.child("fuelSlot"));
+		upgrades.serialize(output.child("upgrades"));
+		output.putBoolean("isOn", isOn);
+		output.putBoolean("showRenderBox", showRenderBox);
+		output.putInt("offsetX", offsetX);
+		output.putInt("offsetY", offsetY);
+		output.putInt("offsetZ", offsetZ);
+		output.putInt("spawning_progress", spawning_progress);
 	}
 
 	@Nonnull
 	@Override
 	public CompoundTag getUpdateTag(@Nonnull HolderLookup.Provider registries) {
-		CompoundTag nbt = new CompoundTag();
-		saveAdditional(nbt, registries);
-		return nbt;
+		return saveCustomOnly(registries);
 	}
 
 	@Override
@@ -307,9 +322,9 @@ public class BlockEntityMGUSpawner extends BlockEntity implements MenuProvider, 
 	}
 
 	@Override
-	public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket packet, @Nonnull HolderLookup.Provider registries) {
-		super.onDataPacket(net, packet, registries);
-		loadAdditional(packet.getTag(), registries);
+	public void onDataPacket(@Nonnull Connection net, @Nonnull ValueInput packet) {
+		super.onDataPacket(net, packet);
+		loadAdditional(packet);
 	}
 
 	public void updateBlock() {
@@ -333,7 +348,7 @@ public class BlockEntityMGUSpawner extends BlockEntity implements MenuProvider, 
 		if (hasSpawnEggItem()) {
 			ItemStack eggStack = inputSlots.getResource(0).toStack();
 			SpawnEggItem eggItem = (SpawnEggItem) eggStack.getItem();
-			entity = eggItem.getType(eggStack).create(getLevel());
+			entity = eggItem.getType(eggStack).create(getLevel(), EntitySpawnReason.SPAWNER);
 		}
 		return entity;
 	}

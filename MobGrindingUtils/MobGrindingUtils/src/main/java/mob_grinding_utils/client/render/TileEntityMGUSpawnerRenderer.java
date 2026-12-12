@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
@@ -71,9 +72,10 @@ public class TileEntityMGUSpawnerRenderer implements BlockEntityRenderer<BlockEn
         state.ticks = blockEntity.animationTicks + (blockEntity.animationTicks - blockEntity.prevAnimationTicks)  * partialTicks;
         state.partialTicks = partialTicks;
         state.hasSpawnEggItem = blockEntity.hasSpawnEggItem();
-        if (blockEntity.getEntityToRender() != null)
-            state.entityToRender = Minecraft.getInstance().getEntityRenderDispatcher().extractEntity(blockEntity.getEntityToRender(), partialTicks);
-        state.shouldRender = blockEntity.isOn && state.hasSpawnEggItem && blockEntity.getEntityToRender() != null;
+        Entity entityToRender = blockEntity.getEntityToRender();
+        if (entityToRender != null)
+            state.entityToRender = Minecraft.getInstance().getEntityRenderDispatcher().extractEntity(entityToRender, partialTicks);
+        state.shouldRender = blockEntity.isOn && state.hasSpawnEggItem && entityToRender != null;
     }
 
     public static class MGUSpawnerRenderState extends BlockEntityRenderState {
