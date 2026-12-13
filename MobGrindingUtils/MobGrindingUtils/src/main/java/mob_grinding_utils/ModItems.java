@@ -22,7 +22,8 @@ public class ModItems {
     public static DeferredItem<Item> FAN_UPGRADE_WIDTH = ITEMS.register("fan_upgrade_width", () -> new ItemFanUpgrade(new Item.Properties().stacksTo(64), ItemFanUpgrade.UpgradeType.WIDTH));
     public static DeferredItem<Item> FAN_UPGRADE_HEIGHT = ITEMS.register("fan_upgrade_height", () -> new ItemFanUpgrade(new Item.Properties().stacksTo(64), ItemFanUpgrade.UpgradeType.HEIGHT));
     public static DeferredItem<Item> FAN_UPGRADE_SPEED = ITEMS.register("fan_upgrade_speed", () -> new ItemFanUpgrade(new Item.Properties().stacksTo(64), ItemFanUpgrade.UpgradeType.SPEED));
-    public static DeferredItem<Item> ABSORPTION_UPGRADE = ITEMS.register("absorption_upgrade", () -> new ItemAbsorptionUpgrade(new Item.Properties().stacksTo(64)));
+    public static DeferredItem<Item> ABSORPTION_UPGRADE = ITEMS.register("absorption_upgrade", () -> new ItemAbsorptionUpgrade(new Item.Properties().stacksTo(64), true));
+    public static DeferredItem<Item> ABSORPTION_DOWNGRADE = ITEMS.register("absorption_downgrade", () -> new ItemAbsorptionUpgrade(new Item.Properties().stacksTo(64), false)); //TODO finish implementing this once the mod compiles and can be tested.
     public static DeferredItem<Item> SAW_UPGRADE_ARTHROPOD = ITEMS.register("saw_upgrade_arthropod", () -> new ItemSawUpgrade(new Item.Properties().stacksTo(64), ItemSawUpgrade.SawUpgradeType.ARTHROPOD));
     public static DeferredItem<Item> SAW_UPGRADE_BEHEADING = ITEMS.register("saw_upgrade_beheading", () -> new ItemSawUpgrade(new Item.Properties().stacksTo(64), ItemSawUpgrade.SawUpgradeType.BEHEADING));
     public static DeferredItem<Item> SAW_UPGRADE_FIRE = ITEMS.register("saw_upgrade_fire", () -> new ItemSawUpgrade(new Item.Properties().stacksTo(64), ItemSawUpgrade.SawUpgradeType.FIRE));

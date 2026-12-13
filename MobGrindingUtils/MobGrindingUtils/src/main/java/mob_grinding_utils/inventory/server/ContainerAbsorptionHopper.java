@@ -2,7 +2,7 @@ package mob_grinding_utils.inventory.server;
 
 import mob_grinding_utils.BlockEntities.BlockEntityAbsorptionHopper;
 import mob_grinding_utils.ModContainers;
-import mob_grinding_utils.ModItems;
+import mob_grinding_utils.items.ItemAbsorptionUpgrade;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
@@ -29,7 +29,7 @@ public class ContainerAbsorptionHopper extends AbstractContainerMenu {
         int i = (numRows - 4) * 18;
         int j;
         int k;
-        addSlot(new RestrictedHandlerSlot(hopper.upgradeHandler, 0, 134, 72, $ -> $.is(ModItems.ABSORPTION_UPGRADE), 6));
+        addSlot(new RestrictedHandlerSlot(hopper.upgradeHandler, 0, 134, 72, $ -> $.getItem() instanceof ItemAbsorptionUpgrade, 6));
 
         for (j = 0; j < numRows; ++j)
             for (k = 0; k < 8; ++k)

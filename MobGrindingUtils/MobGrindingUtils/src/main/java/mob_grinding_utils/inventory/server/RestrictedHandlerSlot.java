@@ -31,4 +31,6 @@ public class RestrictedHandlerSlot extends ResourceHandlerSlot {
     public int getMaxStackSize() {
         return maxItems;
     }
+
+
 }

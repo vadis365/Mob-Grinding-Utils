@@ -13,14 +13,19 @@ import javax.annotation.Nonnull;
 import java.util.function.Consumer;
 
 public class ItemAbsorptionUpgrade extends Item {
+    private final boolean isUpgrade;
+    public ItemAbsorptionUpgrade(Properties properties, boolean isUpgrade) {
+        super(properties);
+        this.isUpgrade = isUpgrade;
+    }
 
-	public ItemAbsorptionUpgrade(Properties properties) {
-		super(properties);
-	}
+    public boolean isUpgrade() {
+        return isUpgrade;
+    }
 
-	@Override
-	@OnlyIn(Dist.CLIENT)
-	public void appendHoverText(@Nonnull ItemStack stack, @Nonnull TooltipContext context, @Nonnull TooltipDisplay display, @Nonnull Consumer<Component> builder, @Nonnull TooltipFlag tooltipFlag) {
-		builder.accept(Component.translatable("tooltip.hopperupgrade").withStyle(ChatFormatting.YELLOW));
-	}
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void appendHoverText(@Nonnull ItemStack stack, @Nonnull TooltipContext context, @Nonnull TooltipDisplay display, @Nonnull Consumer<Component> builder, @Nonnull TooltipFlag tooltipFlag) {
+        builder.accept(Component.translatable(isUpgrade ? "tooltip.hopperupgrade" : "tooltip.hopperdowngrade").withStyle(ChatFormatting.YELLOW));
+    }
 }

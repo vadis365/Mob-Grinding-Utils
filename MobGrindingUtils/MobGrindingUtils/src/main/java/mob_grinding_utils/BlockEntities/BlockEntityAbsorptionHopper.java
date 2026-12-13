@@ -2,8 +2,8 @@ package mob_grinding_utils.BlockEntities;
 
 import io.netty.buffer.Unpooled;
 import mob_grinding_utils.ModBlocks;
-import mob_grinding_utils.ModItems;
 import mob_grinding_utils.inventory.server.ContainerAbsorptionHopper;
+import mob_grinding_utils.items.ItemAbsorptionUpgrade;
 import mob_grinding_utils.util.CapHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -49,7 +49,12 @@ import java.util.Optional;
 
 public class BlockEntityAbsorptionHopper extends BlockEntity implements MenuProvider, BEGuiClickable {
     public FluidStacksResourceHandler tank = new FluidStacksResourceHandler(1, 1000 *  16);
-    public ItemStacksResourceHandler upgradeHandler = new ItemStacksResourceHandler(1);
+    public ItemStacksResourceHandler upgradeHandler = new ItemStacksResourceHandler(1) {
+        @Override
+        public boolean isValid(int index, ItemResource resource) {
+            return resource.getItem() instanceof ItemAbsorptionUpgrade;
+        }
+    };
     public ItemStacksResourceHandler itemHandler = new ItemStacksResourceHandler(16);
     public int prevTankAmount;
     public BlockEntityAbsorptionHopper(BlockPos pos, BlockState state) {
@@ -368,11 +373,16 @@ public class BlockEntityAbsorptionHopper extends BlockEntity implements MenuProv
     }
 
     private boolean hasUpgrade() {
-        return upgradeHandler.getResource(0).is(ModItems.ABSORPTION_UPGRADE.get());
+        return !upgradeHandler.getResource(0).isEmpty() && upgradeHandler.getResource(0).getItem() instanceof ItemAbsorptionUpgrade;
     }
 
     public int getModifierAmount() {
-        return hasUpgrade() ?  upgradeHandler.getAmountAsInt(0) : 0;
+        if (hasUpgrade()) {
+            int count = upgradeHandler.getAmountAsInt(0);
+            if (upgradeHandler.getResource(0).getItem() instanceof ItemAbsorptionUpgrade upgrade)
+                return upgrade.isUpgrade() ? count : -count; //TODO MAaaayyybeeee
+        }
+        return 0;
     }
 
     private boolean isInventoryFull(Container inventoryIn, Direction side) {

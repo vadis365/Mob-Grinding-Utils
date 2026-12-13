@@ -446,6 +446,15 @@ public class MGURecipes extends RecipeProvider.Runner {
                     .unlockedBy("", noneItem)
                     .save(new RecipeInjector<ShapelessRecipe>(consumer, ChickenFeedRecipe::new), Key("gm_chicken_feed"));
 
+            Shapeless(ModItems.ABSORPTION_DOWNGRADE.get())
+                    .requires(ModItems.ABSORPTION_UPGRADE)
+                    .unlockedBy("", noneItem)
+                    .save(consumer, Key("recipe_absorption_downgrade_swap"));
+
+            Shapeless(ModItems.ABSORPTION_UPGRADE.get())
+                    .requires(ModItems.ABSORPTION_DOWNGRADE)
+                    .unlockedBy("", noneItem)
+                    .save(consumer, Key("recipe_absorption_upgrade_swap"));
 
             //Solidifier recipes
             consumer.accept(Key("solidify/jelly_baby"), new SolidifyRecipe(Ingredient.of(ModItems.SOLID_XP_MOULD_BABY.get()), new ItemStack(ModItems.SOLID_XP_BABY.get()), 1000), null);
