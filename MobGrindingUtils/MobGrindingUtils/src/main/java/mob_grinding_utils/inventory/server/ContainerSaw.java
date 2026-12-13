@@ -6,7 +6,6 @@ import mob_grinding_utils.ModItems;
 import mob_grinding_utils.config.ServerConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -30,12 +29,12 @@ public class ContainerSaw extends AbstractContainerMenu {
 		saw = (BlockEntitySaw) tile;
 		int i = (numRows - 4) * 18;
 
-		addSlot(new SlotRestriction((Container) tile, 0, 18, 18, new ItemStack(ModItems.SAW_UPGRADE_SHARPNESS.get(), 1), ServerConfig.MASHER_MAX_UPGRADES.get()));
-		addSlot(new SlotRestriction((Container) tile, 1, 43, 18, new ItemStack(ModItems.SAW_UPGRADE_LOOTING.get(), 1), ServerConfig.MASHER_MAX_UPGRADES.get()));
-		addSlot(new SlotRestriction((Container) tile, 2, 68, 18, new ItemStack(ModItems.SAW_UPGRADE_FIRE.get(), 1), ServerConfig.MASHER_MAX_UPGRADES.get()));
-		addSlot(new SlotRestriction((Container) tile, 3, 93, 18, new ItemStack(ModItems.SAW_UPGRADE_SMITE.get(), 1), ServerConfig.MASHER_MAX_UPGRADES.get()));
-		addSlot(new SlotRestriction((Container) tile, 4, 118, 18, new ItemStack(ModItems.SAW_UPGRADE_ARTHROPOD.get(), 1), ServerConfig.MASHER_MAX_UPGRADES.get()));
-		addSlot(new SlotRestriction((Container) tile, 5, 143, 18, new ItemStack(ModItems.SAW_UPGRADE_BEHEADING.get(), 1), ServerConfig.MASHER_MAX_UPGRADES.get()));
+		addSlot(new RestrictedHandlerSlot(saw.upgradeHandler, 0, 18, 18, $ -> $.is(ModItems.SAW_UPGRADE_SHARPNESS), ServerConfig.MASHER_MAX_UPGRADES.get()));
+		addSlot(new RestrictedHandlerSlot(saw.upgradeHandler, 1, 43, 18, $ -> $.is(ModItems.SAW_UPGRADE_LOOTING), ServerConfig.MASHER_MAX_UPGRADES.get()));
+		addSlot(new RestrictedHandlerSlot(saw.upgradeHandler, 2, 68, 18, $ -> $.is(ModItems.SAW_UPGRADE_FIRE), ServerConfig.MASHER_MAX_UPGRADES.get()));
+		addSlot(new RestrictedHandlerSlot(saw.upgradeHandler, 3, 93, 18, $ -> $.is(ModItems.SAW_UPGRADE_SMITE), ServerConfig.MASHER_MAX_UPGRADES.get()));
+		addSlot(new RestrictedHandlerSlot(saw.upgradeHandler, 4, 118, 18, $ -> $.is(ModItems.SAW_UPGRADE_ARTHROPOD), ServerConfig.MASHER_MAX_UPGRADES.get()));
+		addSlot(new RestrictedHandlerSlot(saw.upgradeHandler, 5, 143, 18, $ -> $.is(ModItems.SAW_UPGRADE_BEHEADING), ServerConfig.MASHER_MAX_UPGRADES.get()));
 
 		for (int j = 0; j < 3; j++)
 			for (int k = 0; k < 9; k++)

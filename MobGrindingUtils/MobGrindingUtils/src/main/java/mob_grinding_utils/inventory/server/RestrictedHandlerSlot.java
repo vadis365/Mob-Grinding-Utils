@@ -16,6 +16,11 @@ public class RestrictedHandlerSlot extends ResourceHandlerSlot {
         item = itemStackPredicate;
         maxItems = max;
     }
+    public RestrictedHandlerSlot(ItemStacksResourceHandler itemHandler, int index, int xPosition, int yPosition, int maxItems) {
+        super(itemHandler, itemHandler::set, index, xPosition, yPosition);
+        this.maxItems = maxItems;
+        item = $ -> true;
+    }
 
     @Override
     public boolean mayPlace(@Nonnull ItemStack stack) {

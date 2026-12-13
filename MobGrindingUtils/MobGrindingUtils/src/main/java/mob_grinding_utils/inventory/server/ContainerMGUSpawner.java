@@ -40,7 +40,7 @@ public class ContainerMGUSpawner extends AbstractContainerMenu {
         int originY = 143;
 
         //Egg
-        this.addSlot(new SlotRestrictSizeOnly(tile.inputSlots, 0, 44, 22, 1));
+        this.addSlot(new RestrictedHandlerSlot(tile.inputSlots, 0, 44, 22, $ -> $.getItem() instanceof SpawnEggItem, 1));
         //Fuel
         this.addSlot(new RestrictedHandlerSlot(tile.fuelSlot, 0, 44, 76, i -> i.getItem() == ModItems.SOLID_XP_BABY.get(), 64));
         ////Upgrade Area Width

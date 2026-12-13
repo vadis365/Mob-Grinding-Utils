@@ -6,7 +6,7 @@ import net.minecraft.world.item.ItemStack;
 
 import javax.annotation.Nonnull;
 
-public class SlotRestriction extends Slot {
+public class SlotRestriction extends Slot { //TODO toss once all the ui are tested
 	ItemStack item;
 	int maxItems;
 

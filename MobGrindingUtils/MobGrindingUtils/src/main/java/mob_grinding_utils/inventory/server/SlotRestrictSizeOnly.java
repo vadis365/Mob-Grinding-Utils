@@ -6,7 +6,7 @@ import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
 
 import javax.annotation.Nonnull;
 
-public class SlotRestrictSizeOnly extends ResourceHandlerSlot {
+public class SlotRestrictSizeOnly extends ResourceHandlerSlot { //TODO toss once all the ui are tested
     private final int stackLimit;
 
     public SlotRestrictSizeOnly(ItemStacksResourceHandler itemHandler, int index, int xPosition, int yPosition, int max) {
