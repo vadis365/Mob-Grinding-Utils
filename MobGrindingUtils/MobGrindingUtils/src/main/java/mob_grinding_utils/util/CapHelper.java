@@ -2,6 +2,8 @@ package mob_grinding_utils.util;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -11,6 +13,7 @@ import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -44,5 +47,12 @@ public class CapHelper {
             }
         }
         return Optional.empty();
+    }
+
+    public static void dropContents(ServerLevel level, BlockPos pos, ItemStacksResourceHandler handler) {
+        for (int i = 0; i < handler.size(); i++) {
+            if (!handler.getResource(i).isEmpty())
+                Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), handler.getResource(i).toStack(handler.getAmountAsInt(i)));
+        }
     }
 }

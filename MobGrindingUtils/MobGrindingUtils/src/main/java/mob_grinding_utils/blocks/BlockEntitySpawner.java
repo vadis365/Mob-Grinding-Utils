@@ -2,6 +2,7 @@ package mob_grinding_utils.blocks;
 
 import mob_grinding_utils.BlockEntities.BlockEntityMGUSpawner;
 import mob_grinding_utils.ModBlocks;
+import mob_grinding_utils.util.CapHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -9,7 +10,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -23,9 +23,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.BlockHitResult;
 
 import javax.annotation.Nonnull;
@@ -91,40 +91,26 @@ public class BlockEntitySpawner extends Block implements EntityBlock {
     }
 
     @Override
-    public BlockState playerWillDestroy(Level world, @Nonnull BlockPos pos, @Nonnull BlockState state, @Nonnull Player player) {
-        if (!world.isClientSide() && !player.getAbilities().instabuild) {
-            BlockEntityMGUSpawner tile = (BlockEntityMGUSpawner) world.getBlockEntity(pos);
-            if (tile != null) {
-                if(!tile.inputSlots.getStackInSlot(0).isEmpty())
-                    Containers.dropItemStack(world, pos.getX(), pos.getY(), pos.getZ(), tile.inputSlots.getStackInSlot(0));
-                if(!tile.inputSlots.getStackInSlot(1).isEmpty())
-                    Containers.dropItemStack(world, pos.getX(), pos.getY(), pos.getZ(), tile.inputSlots.getStackInSlot(1));
-                if(!tile.inputSlots.getStackInSlot(2).isEmpty())
-                    Containers.dropItemStack(world, pos.getX(), pos.getY(), pos.getZ(), tile.inputSlots.getStackInSlot(2));
-                if(!tile.inputSlots.getStackInSlot(3).isEmpty())
-                    Containers.dropItemStack(world, pos.getX(), pos.getY(), pos.getZ(), tile.inputSlots.getStackInSlot(3));
-                if(!tile.fuelSlot.getStackInSlot(0).isEmpty())
-                    Containers.dropItemStack(world, pos.getX(), pos.getY(), pos.getZ(), tile.fuelSlot.getStackInSlot(0));
-                world.removeBlockEntity(pos);
-            }
+    public BlockState playerWillDestroy(Level level, @Nonnull BlockPos pos, @Nonnull BlockState state, @Nonnull Player player) {
+        if (level instanceof ServerLevel serverLevel && !player.getAbilities().instabuild && level.getBlockEntity(pos) instanceof BlockEntityMGUSpawner tile) {
+            CapHelper.dropContents(serverLevel, pos, tile.inputSlots);
+            CapHelper.dropContents(serverLevel, pos, tile.upgrades);
+            CapHelper.dropContents(serverLevel, pos, tile.fuelSlot);
+            level.removeBlockEntity(pos);
         }
-        return super.playerWillDestroy(world, pos, state, player);
+        return super.playerWillDestroy(level, pos, state, player);
     }
 
     @Override
-    public void onRemove(BlockState state, @Nonnull Level world, @Nonnull BlockPos pos, BlockState newState, boolean isMoving) {
-        if (!state.is(newState.getBlock())) {
-            BlockEntityMGUSpawner tile = (BlockEntityMGUSpawner) world.getBlockEntity(pos);
-            if (tile != null) {
-                //InventoryHelper.dropInventoryItems(world, pos, tile);
+    public void affectNeighborsAfterRemoval(BlockState state, @Nonnull ServerLevel world, @Nonnull BlockPos pos, boolean isMoving) {
+            if(world.getBlockEntity(pos) instanceof BlockEntityMGUSpawner tile) {
                 world.updateNeighbourForOutputSignal(pos, this);
             }
-            super.onRemove(state, world, pos, newState, isMoving);
-        }
+            super.affectNeighborsAfterRemoval(state, world, pos, isMoving);
     }
 
     @Override
-    public void neighborChanged(@Nonnull BlockState state, Level world, @Nonnull BlockPos pos, @Nonnull Block block, @Nonnull BlockPos fromPos, boolean isMoving) {
+    public void neighborChanged(@Nonnull BlockState state, Level world, @Nonnull BlockPos pos, @Nonnull Block block, Orientation orientation, boolean isMoving) {
         if (!world.isClientSide()) {
             BlockEntityMGUSpawner tile = (BlockEntityMGUSpawner) world.getBlockEntity(pos);
             boolean flag = state.getValue(POWERED);

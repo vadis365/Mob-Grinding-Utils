@@ -56,7 +56,7 @@ public class BlockDelightfulDirt extends BlockDirtSpawner {
 
 	public boolean shouldSnowCap(LevelAccessor level, BlockPos pos) {
 		// standard night ticks
-		return level.canSeeSkyFromBelowWater(pos) && (level.dayTime() >= 13000 && level.dayTime() <= 23000);
+		return level.canSeeSkyFromBelowWater(pos) && (level.getGameTime() >= 13000 && level.getGameTime() <= 23000);
 	}
 
 	public boolean shouldSpawnMob(LevelAccessor level, BlockPos pos) {
