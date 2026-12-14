@@ -8,8 +8,10 @@ import mob_grinding_utils.components.MGUComponents;
 import mob_grinding_utils.config.ServerConfig;
 import mob_grinding_utils.inventory.server.ContainerSaw;
 import mob_grinding_utils.items.ItemSawUpgrade;
+import mob_grinding_utils.util.CapHelper;
 import mob_grinding_utils.util.FakePlayerHandler;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.nbt.CompoundTag;
@@ -38,6 +40,7 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 import java.lang.ref.WeakReference;
 import java.util.List;
 import java.util.UUID;
@@ -57,6 +60,10 @@ public class BlockEntitySaw extends BlockEntity implements MenuProvider {
             return ServerConfig.MASHER_MAX_UPGRADES.get();
         }
     };
+
+    public ItemStacksResourceHandler getUpgradeHandler(@Nullable Direction side) {
+        return upgradeHandler;
+    }
 
     private UUID placer = null;
     private WeakReference<FakePlayer> fakePlayer = new WeakReference<>(null);
@@ -195,5 +202,11 @@ public class BlockEntitySaw extends BlockEntity implements MenuProvider {
 
     public void setPlacer(Player player) {
         placer = player.getUUID();
+    }
+
+    @Override
+    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+        super.preRemoveSideEffects(pos, state);
+        CapHelper.dropContents(this.level, pos, upgradeHandler);
     }
 }

@@ -7,6 +7,7 @@ import mob_grinding_utils.blocks.BlockFan;
 import mob_grinding_utils.config.ServerConfig;
 import mob_grinding_utils.inventory.server.ContainerFan;
 import mob_grinding_utils.items.ItemFanUpgrade;
+import mob_grinding_utils.util.CapHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -274,5 +275,11 @@ public class BlockEntityFan extends BlockEntity implements MenuProvider, BEGuiCl
             toggleRenderBox();
             getLevel().sendBlockUpdated(worldPosition, getLevel().getBlockState(worldPosition), getLevel().getBlockState(worldPosition), 3);
         }
+    }
+
+    @Override
+    public void preRemoveSideEffects(@Nonnull BlockPos pos, @Nonnull BlockState state) {
+        super.preRemoveSideEffects(pos, state);
+        CapHelper.dropContents(this.level, pos, upgrades);
     }
 }

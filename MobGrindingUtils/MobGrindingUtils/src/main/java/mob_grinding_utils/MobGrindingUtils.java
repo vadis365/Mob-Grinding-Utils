@@ -1,6 +1,6 @@
 package mob_grinding_utils;
 
-import mob_grinding_utils.BlockEntities.BlockEntityMGUSpawner;
+import mob_grinding_utils.BlockEntities.*;
 import mob_grinding_utils.blocks.BlockSpikes;
 import mob_grinding_utils.client.ModelLayers;
 import mob_grinding_utils.client.render.TileSawStackItemRenderer;
@@ -13,10 +13,10 @@ import mob_grinding_utils.events.*;
 import mob_grinding_utils.inventory.client.*;
 import mob_grinding_utils.network.FlagSyncPacket;
 import mob_grinding_utils.network.MGUNetwork;
-import mob_grinding_utils.recipe.*;
-import mob_grinding_utils.BlockEntities.BlockEntityAbsorptionHopper;
-import mob_grinding_utils.BlockEntities.BlockEntityTank;
-import mob_grinding_utils.BlockEntities.BlockEntityXPSolidifier;
+import mob_grinding_utils.recipe.BeheadingRecipe;
+import mob_grinding_utils.recipe.ChickenFeedRecipe;
+import mob_grinding_utils.recipe.FluidIngredient;
+import mob_grinding_utils.recipe.SolidifyRecipe;
 import mob_grinding_utils.util.FakePlayerHandler;
 import mob_grinding_utils.util.RL;
 import net.minecraft.core.particles.ParticleType;
@@ -310,6 +310,7 @@ public class MobGrindingUtils {
 		evt.registerBlockEntity(Capabilities.Item.BLOCK, ModBlocks.ENTITY_SPAWNER.getTileEntityType(), BlockEntityMGUSpawner::getFuelSlot);
 		evt.registerBlockEntity(Capabilities.Item.BLOCK, ModBlocks.ABSORPTION_HOPPER.getTileEntityType(), BlockEntityAbsorptionHopper::getItemHandler);
 		evt.registerBlockEntity(Capabilities.Fluid.BLOCK, ModBlocks.ABSORPTION_HOPPER.getTileEntityType(), BlockEntityAbsorptionHopper::getTank);
+        evt.registerBlockEntity(Capabilities.Item.BLOCK, ModBlocks.SAW.getTileEntityType(), BlockEntitySaw::getUpgradeHandler);
 	}
 
 	public void effectApplicable(MobEffectEvent.Applicable event) {

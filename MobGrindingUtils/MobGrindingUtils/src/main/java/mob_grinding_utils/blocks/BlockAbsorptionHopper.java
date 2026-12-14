@@ -2,12 +2,10 @@ package mob_grinding_utils.blocks;
 
 import com.mojang.serialization.MapCodec;
 import mob_grinding_utils.BlockEntities.BlockEntityAbsorptionHopper;
-import mob_grinding_utils.util.CapHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
@@ -103,16 +101,5 @@ public class BlockAbsorptionHopper extends BaseEntityBlock {
             }
         }
         return InteractionResult.SUCCESS;
-    }
-
-    @Nonnull
-    @Override
-    public BlockState playerWillDestroy(@Nonnull Level level, @Nonnull BlockPos pos, @Nonnull BlockState state, @Nonnull Player player) {
-        if (level instanceof ServerLevel serverLevel && level.getBlockEntity(pos) instanceof BlockEntityAbsorptionHopper tile) {
-                CapHelper.dropContents(serverLevel, pos, tile.upgradeHandler);
-                CapHelper.dropContents(serverLevel, pos, tile.itemHandler);
-                level.removeBlockEntity(pos);
-        }
-        return super.playerWillDestroy(level, pos, state, player);
     }
 }

@@ -10,7 +10,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -122,16 +121,6 @@ public class BlockSaw extends DirectionalBlock implements EntityBlock {
                 player.openMenu((BlockEntitySaw) tileentity, pos);
         }
         return InteractionResult.SUCCESS;
-    }
-
-    @Override
-    public void affectNeighborsAfterRemoval(@Nonnull BlockState state, ServerLevel level, @Nonnull BlockPos pos, boolean movedByPiston) {
-        BlockEntitySaw tile = (BlockEntitySaw) level.getBlockEntity(pos);
-        if (tile != null) {
-            Containers.dropContents(level, pos, tile);
-            level.updateNeighbourForOutputSignal(pos, this);
-        }
-        super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
     }
 
     @Override

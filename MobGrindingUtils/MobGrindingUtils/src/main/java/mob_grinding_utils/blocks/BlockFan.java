@@ -9,7 +9,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -90,16 +89,6 @@ public class BlockFan extends DirectionalBlock implements EntityBlock {
                 player.openMenu((BlockEntityFan)tileentity, pos);
         }
         return InteractionResult.SUCCESS;
-    }
-
-    @Override
-    public void affectNeighborsAfterRemoval(@Nonnull BlockState state, ServerLevel level, @Nonnull BlockPos pos, boolean movedByPiston) {
-        BlockEntityFan tile = (BlockEntityFan) level.getBlockEntity(pos);
-        if (tile != null) {
-            Containers.dropContents(level, pos, tile);
-            level.updateNeighbourForOutputSignal(pos, this);
-        }
-        super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
     }
 
     @Override

@@ -49,10 +49,12 @@ public class CapHelper {
         return Optional.empty();
     }
 
-    public static void dropContents(ServerLevel level, BlockPos pos, ItemStacksResourceHandler handler) {
-        for (int i = 0; i < handler.size(); i++) {
-            if (!handler.getResource(i).isEmpty())
-                Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), handler.getResource(i).toStack(handler.getAmountAsInt(i)));
+    public static void dropContents(Level level, BlockPos pos, ItemStacksResourceHandler handler) {
+        if (level instanceof ServerLevel serverLevel) {
+            for (int i = 0; i < handler.size(); i++) {
+                if (!handler.getResource(i).isEmpty())
+                    Containers.dropItemStack(serverLevel, pos.getX(), pos.getY(), pos.getZ(), handler.getResource(i).toStack(handler.getAmountAsInt(i)));
+            }
         }
     }
 }

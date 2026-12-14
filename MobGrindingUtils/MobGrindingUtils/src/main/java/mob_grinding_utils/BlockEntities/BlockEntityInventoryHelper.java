@@ -14,7 +14,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 
 import javax.annotation.Nullable;
 
-public abstract class BlockEntityInventoryHelper extends BlockEntity implements WorldlyContainer {
+public abstract class BlockEntityInventoryHelper extends BlockEntity implements WorldlyContainer { //TODO toss once everything is tested
 
     private NonNullList<ItemStack> inventory;
 

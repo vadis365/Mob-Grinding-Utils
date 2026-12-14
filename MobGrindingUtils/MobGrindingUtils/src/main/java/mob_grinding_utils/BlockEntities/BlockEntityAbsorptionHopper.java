@@ -166,6 +166,13 @@ public class BlockEntityAbsorptionHopper extends BlockEntity implements MenuProv
         itemHandler.serialize(output.child("contents"));
     }
 
+    @Override
+    public void preRemoveSideEffects(@Nonnull BlockPos pos, @Nonnull BlockState state) {
+        super.preRemoveSideEffects(pos, state);
+        CapHelper.dropContents(this.level, pos, itemHandler);
+        CapHelper.dropContents(this.level, pos, upgradeHandler);
+    }
+
     public EnumStatus getSideStatus(Direction side) {
         return status[side.ordinal()];
     }
