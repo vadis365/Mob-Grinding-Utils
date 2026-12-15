@@ -14,14 +14,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.TriState;
-import net.minecraft.world.entity.EntitySelector;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.LevelReader;
+import net.minecraft.util.random.Weighted;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.level.*;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData;
@@ -30,12 +25,13 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
-import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.event.EventHooks;
+import org.jspecify.annotations.Nullable;
 
 import javax.annotation.Nonnull;
 import java.util.List;
@@ -54,12 +50,15 @@ public class BlockDelightfulDirt extends BlockDirtSpawner {
 		super(properties);
 	}
 
-	public boolean shouldSnowCap(LevelAccessor level, BlockPos pos) {
+	public boolean shouldSnowCap(LevelReader levelIn, BlockPos pos) {
 		// standard night ticks
-		return level.canSeeSkyFromBelowWater(pos) && (level.getGameTime() >= 13000 && level.getGameTime() <= 23000);
+        if (levelIn instanceof LevelAccessor level)
+		    return level.canSeeSkyFromBelowWater(pos) && (level.getGameTime() >= 13000 && level.getGameTime() <= 23000);
+        else
+            return false; //for now.
 	}
 
-	public boolean shouldSpawnMob(LevelAccessor level, BlockPos pos) {
+	public boolean shouldSpawnMob(LevelReader level, BlockPos pos) {
 		return level.getMaxLocalRawBrightness(pos.above()) >= 10 && level.getBlockState(pos.above()).isAir();
 	}
 
@@ -70,21 +69,20 @@ public class BlockDelightfulDirt extends BlockDirtSpawner {
 	}
 
 	@Nonnull
-	@SuppressWarnings("deprecation")
 	@Override
-	public BlockState updateShape(@Nonnull BlockState stateIn, @Nonnull Direction facing, @Nonnull BlockState facingState, @Nonnull LevelAccessor level, @Nonnull BlockPos pos, @Nonnull BlockPos facingPos) {
+	public BlockState updateShape(@Nonnull BlockState stateIn, @Nonnull LevelReader level, @Nonnull ScheduledTickAccess scheduledTickAccess, @Nonnull BlockPos pos, @Nonnull Direction facing, @Nonnull BlockPos neighborPos, @Nonnull BlockState facingState, @Nonnull RandomSource rand) {
+		if (shouldSnowCap(level, pos) || shouldSpawnMob(level, pos))
+            scheduledTickAccess.scheduleTick(pos, this, Mth.nextInt(rand, 20, 60));
+		return super.updateShape(stateIn, level, scheduledTickAccess, pos, facing, neighborPos, facingState, rand);
+	}
+
+    @Override
+	public void neighborChanged(@Nonnull BlockState state, @Nonnull Level level, @Nonnull BlockPos pos, @Nonnull Block blockIn, @Nullable Orientation orientation, boolean isMoving) {
 		if (shouldSnowCap(level, pos) || shouldSpawnMob(level, pos))
 			level.scheduleTick(pos, this, Mth.nextInt(level.getRandom(), 20, 60));
-		return super.updateShape(stateIn, facing, facingState, level, pos, facingPos);
 	}
 
-	@Override
-	public void neighborChanged(@Nonnull BlockState state, @Nonnull Level level, @Nonnull BlockPos pos, @Nonnull Block blockIn, @Nonnull BlockPos fromPos, boolean isMoving) {
-		if (shouldSnowCap(level, pos) || shouldSpawnMob(level, pos))
-			level.scheduleTick(pos, this, Mth.nextInt(level.random, 20, 60));
-	}
-
-	@SuppressWarnings("unchecked")
+    @SuppressWarnings("unchecked")
 	@Override
 	public void randomTick(@Nonnull BlockState state, @Nonnull ServerLevel level, @Nonnull BlockPos pos, @Nonnull RandomSource rand) {
 		if (shouldSnowCap(level, pos)) {
@@ -103,16 +101,18 @@ public class BlockDelightfulDirt extends BlockDirtSpawner {
 			if (rand.nextInt(20) == 0) {
 				BlockPos posUp = pos.above();
 				if (level.getBlockState(posUp).isAir()) {
-					PlacedFeature placedfeature;
+					//PlacedFeature placedfeature;
 					if (rand.nextInt(8) == 0) {
-						List<ConfiguredFeature<?, ?>> list = level.getBiome(posUp).value().getGenerationSettings().getFlowerFeatures();
+						List<ConfiguredFeature<?, ?>> list = level.getBiome(posUp).value().getGenerationSettings().getBoneMealFeatures(); //TODO, was getFlowerFeatures()
 						if (list.isEmpty())
 							return;
-						placedfeature = ((RandomPatchConfiguration)list.get(0).config()).feature().value();
+						list.get(rand.nextInt(list.size())).place(level, level.getChunkSource().getGenerator(), rand, posUp);
 					 } else {
-							placedfeature = level.registryAccess().registryOrThrow(Registries.PLACED_FEATURE).get(VegetationPlacements.GRASS_BONEMEAL);
+							level.registryAccess().lookupOrThrow(Registries.PLACED_FEATURE)
+                                    .get(VegetationPlacements.GRASS_BONEMEAL).orElseThrow().value()
+                                    .place(level, level.getChunkSource().getGenerator(), rand, posUp);
 			            }
-					 placedfeature.place(level, level.getChunkSource().getGenerator(), rand, posUp);	
+					 //placedfeature.place(level, level.getChunkSource().getGenerator(), rand, posUp);
 				}
 			}
 		}
@@ -120,29 +120,29 @@ public class BlockDelightfulDirt extends BlockDirtSpawner {
 
 	public void spawnMob(ServerLevel level, BlockPos pos) {
 		Holder<Biome> biomeHolder = level.getBiome(pos);
-		Biome biome = !biomeHolder.is(ModTags.Biomes.PASSIVE_OVERRIDE) ? biomeHolder.value() : level.registryAccess().registry(Registries.BIOME)
-				.flatMap(reg -> reg.getOptional(Biomes.PLAINS))
+		Biome biome = !biomeHolder.is(ModTags.Biomes.PASSIVE_OVERRIDE) ? biomeHolder.value() : level.registryAccess().lookupOrThrow(Registries.BIOME)
+                .getOptional((Biomes.PLAINS))
 				.orElseGet(biomeHolder::value);
 
-		List<SpawnerData> spawns = biome.getMobSettings().getMobs(MobCategory.CREATURE).unwrap();
+		List<Weighted<SpawnerData>> spawns = biome.getMobSettings().getMobs(MobCategory.CREATURE).unwrap();
 //		MobGrindingUtils.LOGGER.info("Spawns: " + spawns.size());
 //		spawns.forEach(s -> MobGrindingUtils.LOGGER.info(s.toString()));
 		if (!spawns.isEmpty()) {
 			int indexSize = spawns.size();
-			EntityType<?> type = spawns.get(level.random.nextInt(indexSize)).type;
-			if (type.is(ModTags.Entities.NO_DIRT_SPAWN) || type.is(ModTags.Entities.NO_DELIGHTFUL_SPAWN))
+			EntityType<?> type = spawns.get(level.getRandom().nextInt(indexSize)).value().type();
+			if (type.builtInRegistryHolder().is(ModTags.Entities.NO_DIRT_SPAWN) || type.builtInRegistryHolder().is(ModTags.Entities.NO_DELIGHTFUL_SPAWN))
 				return;
-			Mob entity = (Mob) type.create(level);
+			Mob entity = (Mob) type.create(level, EntitySpawnReason.NATURAL);
 			if (entity == null)
 				return;
 			entity.setPos(pos.getX() + 0.5D, pos.getY() + 1D, pos.getZ() + 0.5D);
-			if (!checkSpawnPosition(entity, level, MobSpawnType.NATURAL))
+			if (!checkSpawnPosition(entity, level, EntitySpawnReason.NATURAL))
 				return;
 			if (level.getEntities(entity.getType(), entity.getBoundingBox(), EntitySelector.ENTITY_STILL_ALIVE).isEmpty() && level.noCollision(entity)) {
 				TriState result = DirtSpawnEvent.checkEvent(entity, level, pos.getX() + 0.5D, pos.getY() + 1D, pos.getZ() + 0.5D, DirtSpawnEvent.DirtType.DELIGHTFUL);
 				if (result == TriState.FALSE)
 					return;
-				EventHooks.finalizeMobSpawn(entity, level, level.getCurrentDifficultyAt(pos), MobSpawnType.NATURAL, null);
+				EventHooks.finalizeMobSpawn(entity, level, level.getCurrentDifficultyAt(pos), EntitySpawnReason.NATURAL, null);
 				level.addFreshEntity(entity);
 			 }
 		}

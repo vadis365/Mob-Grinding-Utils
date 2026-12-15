@@ -5,9 +5,6 @@ import mob_grinding_utils.attachments.MGUAttachments;
 import mob_grinding_utils.blocks.BlockSpikes;
 import mob_grinding_utils.client.ModelLayers;
 import mob_grinding_utils.client.RenderStateModifier;
-import mob_grinding_utils.client.render.TileSawStackItemRenderer;
-import mob_grinding_utils.client.render.TileTankStackItemRenderer;
-import mob_grinding_utils.client.render.TileXPSolidifierStackItemRenderer;
 import mob_grinding_utils.components.MGUComponents;
 import mob_grinding_utils.config.ServerConfig;
 import mob_grinding_utils.datagen.Generator;
@@ -27,7 +24,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -50,9 +46,6 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
-import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.crafting.IngredientType;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -60,7 +53,6 @@ import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
-import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -68,7 +60,6 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import javax.annotation.Nonnull;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
@@ -127,7 +118,6 @@ public class MobGrindingUtils {
 			modBus.addListener(this::doClientStuff);
 			modBus.addListener(this::menuScreenEvent);
 
-			modBus.addListener(this::onClientExtensions);
 			modBus.addListener(ModColourManager::registerBlockHandlers);
 			//modBus.addListener(ModColourManager::registerItemHandlers); //TODO dont think we need this anymore.
             modBus.addListener(RenderStateModifier::onRegisterRenderStateModifiers);
@@ -187,68 +177,6 @@ public class MobGrindingUtils {
 		event.register(ModContainers.FAN.get(), GuiFan::new);
 		event.register(ModContainers.SAW.get(), GuiSaw::new);
 		event.register(ModContainers.ENTITY_SPAWNER.get(), GuiMGUSpawner::new);
-	}
-
-	public void onClientExtensions(RegisterClientExtensionsEvent event) {
-		event.registerItem(new IClientItemExtensions() {
-			@Nonnull
-			@Override
-			public BlockEntityWithoutLevelRenderer getCustomRenderer() {
-				return new TileTankStackItemRenderer(null, null);
-			}
-		}, ModBlocks.JUMBO_TANK.getItem());
-
-		event.registerItem(new IClientItemExtensions() {
-			@Nonnull
-			@Override
-			public BlockEntityWithoutLevelRenderer getCustomRenderer() {
-				return new TileXPSolidifierStackItemRenderer(null, null);
-			}
-		}, ModBlocks.XPSOLIDIFIER.getItem());
-
-		event.registerItem(new IClientItemExtensions() {
-			@Nonnull
-			@Override
-			public BlockEntityWithoutLevelRenderer getCustomRenderer() {
-				return new TileTankStackItemRenderer(null, null);
-			}
-		}, ModBlocks.TANK.getItem());
-
-		event.registerItem(new IClientItemExtensions() {
-			@Nonnull
-			@Override
-			public BlockEntityWithoutLevelRenderer getCustomRenderer() {
-				return new TileTankStackItemRenderer(null, null);
-			}
-		}, ModBlocks.TANK_SINK.getItem());
-
-		event.registerItem(new IClientItemExtensions() {
-			@Nonnull
-			@Override
-			public BlockEntityWithoutLevelRenderer getCustomRenderer() {
-				return new TileSawStackItemRenderer(null, null);
-			}
-		}, ModBlocks.SAW.getItem());
-
-		event.registerFluidType(new IClientFluidTypeExtensions() {
-			Identifier texture = RL.mgu("block/fluid_xp");
-			@Override
-			public Identifier getStillTexture() {
-				return texture;
-			}
-
-			@Override
-			public Identifier getFlowingTexture() {
-				return texture;
-			}
-
-			@Override
-			public int getTintColor(FluidStack stack) {
-				return IClientFluidTypeExtensions.super.getTintColor(stack);
-			}
-
-
-		}, ModBlocks.XPTYPE.get());
 	}
 
 	private void serverReloadListener(final AddServerReloadListenersEvent event) {
