@@ -2,6 +2,7 @@ package mob_grinding_utils.events;
 
 import mob_grinding_utils.ModItems;
 import mob_grinding_utils.ModSounds;
+import mob_grinding_utils.attachments.MGUAttachments;
 import mob_grinding_utils.network.ChickenSyncPacket;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -42,6 +43,7 @@ public class ChickenFuseEvent {
                     int startTime = event.getEntity().getPersistentData().getIntOr("countDown", 0);
 
                     if (startTime <= 19) {
+                        entity.setData(MGUAttachments.CHICKEN_SWELL_COUNTDOWN, startTime + 1);
                         nbt.putInt("countDown", nbt.getIntOr("countDown", 0) + 1);
                         PacketDistributor.sendToAllPlayers(new ChickenSyncPacket((LivingEntity) entity, nbt));
                     }

@@ -1,8 +1,10 @@
 package mob_grinding_utils;
 
 import mob_grinding_utils.BlockEntities.*;
+import mob_grinding_utils.attachments.MGUAttachments;
 import mob_grinding_utils.blocks.BlockSpikes;
 import mob_grinding_utils.client.ModelLayers;
+import mob_grinding_utils.client.RenderStateModifier;
 import mob_grinding_utils.client.render.TileSawStackItemRenderer;
 import mob_grinding_utils.client.render.TileTankStackItemRenderer;
 import mob_grinding_utils.client.render.TileXPSolidifierStackItemRenderer;
@@ -118,6 +120,7 @@ public class MobGrindingUtils {
 		INGREDIENTS.register(modBus);
 		MGUComponents.init(modBus);
 		ModSounds.init(modBus);
+        MGUAttachments.init(modBus);
 
 		if (dist.isClient()) {
 			ModelLayers.init(modBus);
@@ -127,6 +130,7 @@ public class MobGrindingUtils {
 			modBus.addListener(this::onClientExtensions);
 			modBus.addListener(ModColourManager::registerBlockHandlers);
 			//modBus.addListener(ModColourManager::registerItemHandlers); //TODO dont think we need this anymore.
+            modBus.addListener(RenderStateModifier::onRegisterRenderStateModifiers);
 		}
 
 		modBus.addListener(this::setup);

@@ -1,6 +1,7 @@
 package mob_grinding_utils.events;
 
 import mob_grinding_utils.ModItems;
+import mob_grinding_utils.attachments.MGUAttachments;
 import mob_grinding_utils.components.MGUComponents;
 import mob_grinding_utils.items.ItemGMChickenFeed;
 import mob_grinding_utils.items.ItemMobSwab;
@@ -40,6 +41,8 @@ public class EntityInteractionEvent {
                             entity.setInvulnerable(true);
                             nbt.putBoolean("shouldExplode", true);
                             nbt.putInt("countDown", 0);
+                            entity.setData(MGUAttachments.CHICKEN_SHOULD_EXPLODE, true);
+                            entity.setData(MGUAttachments.CHICKEN_SWELL_COUNTDOWN, 0);
                             if (eventItem.has(MGUComponents.MOB_DNA))
                                 nbt.putString("mguMobName", eventItem.getOrDefault(MGUComponents.MOB_DNA, RL.mc("chicken")).toString());
                             if (eventItem.getItem() == ModItems.GM_CHICKEN_FEED_CURSED.get())
