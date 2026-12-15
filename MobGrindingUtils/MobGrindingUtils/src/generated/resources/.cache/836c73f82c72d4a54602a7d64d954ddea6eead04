@@ -1,4 +1,4 @@
-// 1.21.1	2024-09-18T18:06:28.1791134	Tags for minecraft:block mod id mob_grinding_utils
-7541ff93e09d08b2aa0710b3fea8edde6b296d43 data/minecraft/tags/block/dragon_immune.json
-7541ff93e09d08b2aa0710b3fea8edde6b296d43 data/minecraft/tags/block/mineable/pickaxe.json
-7541ff93e09d08b2aa0710b3fea8edde6b296d43 data/minecraft/tags/block/wither_immune.json
+// 26.1.2	2026-12-15T14:32:58.0879339	Tags for minecraft:block mod id mob_grinding_utils
+24f3d0e1b7651fe105b2b67fa8e182d9863cb80e data/minecraft/tags/block/dragon_immune.json
+24f3d0e1b7651fe105b2b67fa8e182d9863cb80e data/minecraft/tags/block/mineable/pickaxe.json
+24f3d0e1b7651fe105b2b67fa8e182d9863cb80e data/minecraft/tags/block/wither_immune.json

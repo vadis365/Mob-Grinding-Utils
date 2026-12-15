@@ -1,5 +1,6 @@
 package mob_grinding_utils.datagen;
 
+import com.google.common.collect.ImmutableSet;
 import mob_grinding_utils.ModBlocks;
 import mob_grinding_utils.Reference;
 import mob_grinding_utils.blocks.BlockDragonMuffler;
@@ -14,11 +15,15 @@ import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.data.DataGenerator;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
 import javax.annotation.Nonnull;
+import java.util.Set;
 import java.util.function.Supplier;
+import java.util.stream.Stream;
 
 public class MGUBlockStates extends ModelProvider {
     public MGUBlockStates(DataGenerator gen) {
@@ -73,5 +78,29 @@ public class MGUBlockStates extends ModelProvider {
     @Nonnull
     private static MultiVariant existingModel(String modelName) {
         return BlockModelGenerators.plainVariant(RL.mgu("block/" + modelName));
+    }
+
+    @Nonnull
+    @Override
+    protected Stream<? extends Holder<Block>> getKnownBlocks() {
+        Set<Block> ignoreList = ImmutableSet.of(
+                ModBlocks.FAN.get(),
+                ModBlocks.SAW.get(),
+                ModBlocks.XP_TAP.get(),
+                ModBlocks.ENDER_INHIBITOR_ON.get(),
+                ModBlocks.ENDER_INHIBITOR_OFF.get(),
+                ModBlocks.ENTITY_CONVEYOR.get(),
+                ModBlocks.TINTED_GLASS.get(),
+                ModBlocks.ENTITY_SPAWNER.get()
+        );
+
+        return super.getKnownBlocks()
+                .filter(block -> !ignoreList.contains(block.value()));
+    }
+
+    @Nonnull
+    @Override
+    protected Stream<? extends Holder<Item>> getKnownItems() {
+        return Stream.empty();
     }
 }
