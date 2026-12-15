@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "G": {
-      "tag": "c:nuggets/gold"
-    },
-    "R": {
-      "tag": "c:dusts/redstone"
-    },
-    "S": {
-      "item": "minecraft:spider_eye"
-    }
+    "G": "#c:nuggets/gold",
+    "R": "#c:dusts/redstone",
+    "S": "minecraft:spider_eye"
   },
   "pattern": [
     "GSG",
@@ -18,7 +12,6 @@
     "GSG"
   ],
   "result": {
-    "count": 1,
     "id": "mob_grinding_utils:saw_upgrade_arthropod"
   }
 }

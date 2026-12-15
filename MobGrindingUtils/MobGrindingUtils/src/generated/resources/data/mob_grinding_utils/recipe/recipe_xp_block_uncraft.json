@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "mob_grinding_utils:solid_xp_block"
-    }
+    "mob_grinding_utils:solid_xp_block"
   ],
   "result": {
     "count": 9,

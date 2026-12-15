@@ -3,28 +3,18 @@
   "category": "misc",
   "key": {
     "B": {
-      "type": "mob_grinding_utils:fluid",
+      "neoforge:ingredient_type": "mob_grinding_utils:fluid",
       "advanced": false,
       "value": {
         "Amount": 1000,
         "Tag": "c:experience"
       }
     },
-    "E": {
-      "item": "minecraft:spider_eye"
-    },
-    "G": {
-      "tag": "c:gunpowders"
-    },
-    "R": {
-      "item": "minecraft:rotten_flesh"
-    },
-    "S": {
-      "tag": "c:seeds"
-    },
-    "X": {
-      "tag": "c:bones"
-    }
+    "E": "minecraft:spider_eye",
+    "G": "#c:gunpowders",
+    "R": "minecraft:rotten_flesh",
+    "S": "#c:seeds",
+    "X": "#c:bones"
   },
   "pattern": [
     "BEB",
@@ -32,7 +22,6 @@
     "BGB"
   ],
   "result": {
-    "count": 1,
     "id": "mob_grinding_utils:gm_chicken_feed_cursed"
   }
 }

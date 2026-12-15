@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "E": {
-      "item": "minecraft:ender_eye"
-    },
-    "I": {
-      "tag": "c:storage_blocks/iron"
-    },
-    "P": {
-      "item": "minecraft:piston"
-    },
-    "R": {
-      "tag": "c:storage_blocks/redstone"
-    },
-    "X": {
-      "item": "mob_grinding_utils:solid_xp_block"
-    }
+    "E": "minecraft:ender_eye",
+    "I": "#c:storage_blocks/iron",
+    "P": "minecraft:piston",
+    "R": "#c:storage_blocks/redstone",
+    "X": "mob_grinding_utils:solid_xp_block"
   },
   "pattern": [
     "EEE",
@@ -24,7 +14,6 @@
     "IPI"
   ],
   "result": {
-    "count": 1,
     "id": "mob_grinding_utils:entity_spawner"
   }
 }

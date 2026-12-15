@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "E": {
-      "tag": "c:ender_pearls"
-    },
-    "H": {
-      "item": "minecraft:hopper"
-    },
-    "O": {
-      "tag": "c:obsidians"
-    },
-    "R": {
-      "tag": "c:dusts/redstone"
-    }
+    "E": "#c:ender_pearls",
+    "H": "minecraft:hopper",
+    "O": "#c:obsidians",
+    "R": "#c:dusts/redstone"
   },
   "pattern": [
     " E ",
@@ -21,7 +13,6 @@
     "OHO"
   ],
   "result": {
-    "count": 1,
     "id": "mob_grinding_utils:absorption_upgrade"
   }
 }

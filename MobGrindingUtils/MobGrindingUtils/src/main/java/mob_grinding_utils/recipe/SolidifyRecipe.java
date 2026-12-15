@@ -7,17 +7,18 @@ import mob_grinding_utils.MobGrindingUtils;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 
 import javax.annotation.Nonnull;
 
-public record SolidifyRecipe(Ingredient mould, ItemStack result, int fluidAmount) implements Recipe<RecipeInput> {
+public record SolidifyRecipe(Ingredient mould, ItemStackTemplate result, int fluidAmount) implements Recipe<RecipeInput> {
     public static final String NAME = "solidify";
 
     public static final MapCodec<SolidifyRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance
             .group(Ingredient.CODEC.fieldOf("ingredient").forGetter(recipe -> recipe.mould),
-                    ItemStack.CODEC.fieldOf("result").forGetter(recipe -> recipe.result),
+                    ItemStackTemplate.CODEC.fieldOf("result").forGetter(recipe -> recipe.result),
                     Codec.INT.fieldOf("fluidAmount").forGetter(recipe -> recipe.fluidAmount))
             .apply(instance, SolidifyRecipe::new));
 
@@ -38,7 +39,7 @@ public record SolidifyRecipe(Ingredient mould, ItemStack result, int fluidAmount
     @Nonnull
     @Override
     public ItemStack assemble(@Nonnull RecipeInput inv) {
-        return result.copy();
+        return result.create();
     }
 
     @Override
@@ -51,15 +52,14 @@ public record SolidifyRecipe(Ingredient mould, ItemStack result, int fluidAmount
         return "";
     }
 
-    @Override
-    public ItemStack result() {
-        return result.copy();
+    public ItemStackTemplate result() {
+        return result;
     }
 
 
     @Nonnull
     public ItemStack getResultItem() {
-        return result;
+        return result.create();
     }
 
     @Nonnull
@@ -87,14 +87,14 @@ public record SolidifyRecipe(Ingredient mould, ItemStack result, int fluidAmount
     @Nonnull
     public static SolidifyRecipe fromNetwork(@Nonnull RegistryFriendlyByteBuf buffer) {
         Ingredient mould = Ingredient.CONTENTS_STREAM_CODEC.decode(buffer);
-        ItemStack result = ItemStack.STREAM_CODEC.decode(buffer);
+        ItemStackTemplate result = ItemStackTemplate.STREAM_CODEC.decode(buffer);
         int fluidAmount = buffer.readInt();
         return new SolidifyRecipe(mould, result, fluidAmount);
     }
 
     public static void toNetwork(@Nonnull RegistryFriendlyByteBuf buffer, SolidifyRecipe recipe) {
         Ingredient.CONTENTS_STREAM_CODEC.encode(buffer, recipe.mould);
-        ItemStack.STREAM_CODEC.encode(buffer, recipe.result);
+        ItemStackTemplate.STREAM_CODEC.encode(buffer, recipe.result);
         buffer.writeInt(recipe.fluidAmount);
     }
 }

@@ -242,14 +242,14 @@ public class BlockEntityAbsorptionHopper extends BlockEntity implements MenuProv
                                 for (int i = 0; i < tile.itemHandler.size(); ++i) {
                                     if (!tile.itemHandler.getResource(i).isEmpty()) {
                                         ItemResource stack = tile.itemHandler.getResource(i);
-                                        Transaction transaction = Transaction.openRoot();
-                                        if (handler.insert(stack, 1, transaction) == 1 && tile.itemHandler.extract(i, stack, 1, transaction) == 1) {
-                                            transaction.commit();
-                                            tile.setChanged();
-                                            otherTile.setChanged();
-                                        }
-                                        else
-                                            transaction.close();
+                                        try(Transaction transaction = Transaction.openRoot()) {
+                                            if (handler.insert(stack, 1, transaction) == 1 && tile.itemHandler.extract(i, stack, 1, transaction) == 1) {
+                                                transaction.commit();
+                                                tile.setChanged();
+                                                otherTile.setChanged();
+                                            } else
+                                                transaction.close();
+                                            }
                                         }
                                     }
                                 }
@@ -260,7 +260,7 @@ public class BlockEntityAbsorptionHopper extends BlockEntity implements MenuProv
                         else if (level.getGameTime() % 8 == 0) {
                             for (int i = 0; i < tile.itemHandler.size(); ++i) {
                                 if (!tile.itemHandler.getResource(i).isEmpty()) {
-                                    Transaction transaction = Transaction.openRoot();
+                                    try(Transaction transaction = Transaction.openRoot()) {
                                     ItemResource stack = tile.itemHandler.getResource(i);
                                     if (tile.itemHandler.extract(i, stack, 1, transaction) == 1) {
                                         ItemStack result = putStackInInventoryAllSlots(iInventory, stack.toStack(), facing.getOpposite());
@@ -268,9 +268,9 @@ public class BlockEntityAbsorptionHopper extends BlockEntity implements MenuProv
                                             iInventory.setChanged();
                                             tile.setChanged();
                                             transaction.commit();
-                                        }
-                                        else
+                                        } else
                                             transaction.close();
+                                        }
                                     }
                                 }
                             }
@@ -287,13 +287,13 @@ public class BlockEntityAbsorptionHopper extends BlockEntity implements MenuProv
                                 FluidResource contents = receptacle.getResource(x);
                                 if (!tile.tank.getResource(0).isEmpty()) {
                                     if (contents.isEmpty() || receptacle.getAmountAsInt(x) <= receptacle.getCapacityAsInt(x, tile.tank.getResource(0)) - 100 && contents.getFluid().isSame(tile.tank.getResource(0).getFluid())) {
-                                        Transaction transaction = Transaction.openRoot();
-                                        if(tile.tank.extract(0, tile.tank.getResource(0), 100, transaction) == 100 && receptacle.insert(x, tile.tank.getResource(0), 100, transaction) == 100) {
-                                            transaction.commit();
-                                            tile.setChanged();
+                                        try(Transaction transaction = Transaction.openRoot()) {
+                                            if (tile.tank.extract(0, tile.tank.getResource(0), 100, transaction) == 100 && receptacle.insert(x, tile.tank.getResource(0), 100, transaction) == 100) {
+                                                transaction.commit();
+                                                tile.setChanged();
+                                            } else
+                                                transaction.close();
                                         }
-                                        else
-                                            transaction.close();
                                     }
                                 }
                             }
@@ -330,19 +330,18 @@ public class BlockEntityAbsorptionHopper extends BlockEntity implements MenuProv
         for (ExperienceOrb entity : getCaptureXP()) {
             int xpAmount = entity.getValue();
             if (tank.getAmountAsInt(0) < tank.getCapacityAsInt(0, FluidResource.EMPTY) - xpAmount * 20) {
-                Transaction transaction = Transaction.openRoot();
-                int transferred = tank.insert(0, FluidResource.of(ModBlocks.FLUID_XP), xpAmount * 20, transaction);
-                if (transferred == xpAmount * 20) {
-                    transaction.commit();
-                    entity.setValue(0);
-                    entity.remove(Entity.RemovalReason.DISCARDED);
+                try(Transaction transaction = Transaction.openRoot()) {
+                    int transferred = tank.insert(0, FluidResource.of(ModBlocks.FLUID_XP), xpAmount * 20, transaction);
+                    if (transferred == xpAmount * 20) {
+                        transaction.commit();
+                        entity.setValue(0);
+                        entity.remove(Entity.RemovalReason.DISCARDED);
+                    } else if (transferred != xpAmount * 20 && transferred > 0) {
+                        entity.setValue(xpAmount - (transferred / 20));
+                        transaction.commit();
+                    } else
+                        transaction.close();
                 }
-                else if (transferred != xpAmount * 20 && transferred > 0) {
-                    entity.setValue(xpAmount - (transferred / 20));
-                    transaction.commit();
-                }
-                else
-                    transaction.close();
             }
             return true;
         }
@@ -443,15 +442,19 @@ public class BlockEntityAbsorptionHopper extends BlockEntity implements MenuProv
             return false;
         } else {
             ItemStack itemstack = itemIn.getItem().copy();
-            Transaction transaction = Transaction.openRoot();
-            int transferred = inventoryIn.insert(ItemResource.of(itemstack.getItem()), itemstack.getCount(), transaction);
-
-            if (transferred < itemstack.getCount()) {
-                ItemStack itemstack1 = itemstack.copyWithCount(itemstack.getCount() - transferred);
-                itemIn.setItem(itemstack1);
-            } else {
-                flag = true;
-                itemIn.remove(Entity.RemovalReason.DISCARDED);
+            try(Transaction transaction = Transaction.openRoot()) {
+                int transferred = inventoryIn.insert(ItemResource.of(itemstack.getItem()), itemstack.getCount(), transaction);
+                if (transferred < itemstack.getCount()) {
+                    ItemStack itemstack1 = itemstack.copyWithCount(itemstack.getCount() - transferred);
+                    itemIn.setItem(itemstack1);
+                } else {
+                    flag = true;
+                    itemIn.remove(Entity.RemovalReason.DISCARDED);
+                }
+                if (transferred > 0)
+                    transaction.commit();
+                else
+                    transaction.close();
             }
             return flag;
         }

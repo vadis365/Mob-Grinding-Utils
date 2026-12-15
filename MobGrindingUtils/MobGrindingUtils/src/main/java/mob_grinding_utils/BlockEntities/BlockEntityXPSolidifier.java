@@ -35,8 +35,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
@@ -236,7 +234,6 @@ public class BlockEntityXPSolidifier extends BlockEntity implements MenuProvider
 
     }
 
-    @OnlyIn(Dist.CLIENT)
     public ItemStack getCachedOutPutRenderStack() {
         if(hasMould()) {
             if(inputSlots.getResource(0).is(ModItems.SOLID_XP_MOULD_BABY.get()))
@@ -245,7 +242,6 @@ public class BlockEntityXPSolidifier extends BlockEntity implements MenuProvider
         return ItemStack.EMPTY;
     }
 
-    @OnlyIn(Dist.CLIENT)
     public int getProgressScaled(int count) {
         return getProgress() * count / (MAX_MOULDING_TIME);
     }

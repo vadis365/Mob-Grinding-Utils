@@ -19,6 +19,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
@@ -457,7 +458,7 @@ public class MGURecipes extends RecipeProvider.Runner {
                     .save(consumer, Key("recipe_absorption_upgrade_swap"));
 
             //Solidifier recipes
-            consumer.accept(Key("solidify/jelly_baby"), new SolidifyRecipe(Ingredient.of(ModItems.SOLID_XP_MOULD_BABY.get()), new ItemStack(ModItems.SOLID_XP_BABY.get()), 1000), null);
+            consumer.accept(Key("solidify/jelly_baby"), new SolidifyRecipe(Ingredient.of(ModItems.SOLID_XP_MOULD_BABY.get()), new ItemStackTemplate(ModItems.SOLID_XP_BABY.get()), 1000), null);
 
             generateBeheading(consumer);
         }
@@ -484,7 +485,7 @@ public class MGURecipes extends RecipeProvider.Runner {
         }
 
         private BeheadingRecipe HeadRecipe(EntityType<?> type, Item item) {
-            return new BeheadingRecipe(type, new ItemStack(item));
+            return new BeheadingRecipe(type, new ItemStackTemplate(item));
         }
 
     /*    private BeheadingRecipe HeadRecipe(EntityType<?> type, ResourceLocation item) {

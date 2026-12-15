@@ -9,7 +9,6 @@ import mob_grinding_utils.itemblocks.BlockItemTank;
 import mob_grinding_utils.itemblocks.MGUBlockItem;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.material.Fluid;
@@ -106,21 +105,20 @@ public class ModBlocks {
 
     //public static Material MATERIAL_DREADFUL_DIRT = new Material(MaterialColor.DIRT, false, true, false, true, true, false, PushReaction.NORMAL);
     public static MGUBlockReg<BlockDreadfulDirt, MGUBlockItem, ?> DREADFUL_DIRT = new MGUBlockReg<>("dreadful_dirt",
-        BlockDreadfulDirt::new
-        ,
-        dreadfulDirt -> new MGUBlockItem(dreadfulDirt, new Item.Properties().useBlockDescriptionPrefix()));
+        BlockDreadfulDirt::new,
+        MGUBlockItem::new);
 
     public static MGUBlockReg<BlockDelightfulDirt, MGUBlockItem, ?> DELIGHTFUL_DIRT = new MGUBlockReg<>("delightful_dirt",
             BlockDelightfulDirt::new,
-            delightfulDirt -> new MGUBlockItem(delightfulDirt, new Item.Properties().useBlockDescriptionPrefix()));
+            MGUBlockItem::new);
 
     public static MGUBlockReg<BlockSolidXP, MGUBlockItem, ?> SOLID_XP_BLOCK = new MGUBlockReg<>("solid_xp_block",
         BlockSolidXP::new,
-        solidXP -> new MGUBlockItem(solidXP, new Item.Properties()));
+        MGUBlockItem::new);
 
     public static MGUBlockReg<BlockEntitySpawner, MGUBlockItem, BlockEntityMGUSpawner> ENTITY_SPAWNER = new MGUBlockReg<>("entity_spawner",
         BlockEntitySpawner::new,
-        entitySpawner -> new MGUBlockItem(entitySpawner, new Item.Properties().useBlockDescriptionPrefix()),
+        MGUBlockItem::new,
         BlockEntityMGUSpawner::new);
 
     public static DeferredHolder<FluidType, FluidType> XPTYPE = FLUID_TYPES.register("fluid_xp", () -> new FluidType(FluidType.Properties.create()

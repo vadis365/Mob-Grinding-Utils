@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "D": {
-      "tag": "c:gems/diamond"
-    },
-    "I": {
-      "tag": "c:storage_blocks/iron"
-    },
-    "R": {
-      "tag": "c:storage_blocks/redstone"
-    },
-    "S": {
-      "item": "minecraft:iron_sword"
-    },
-    "V": {
-      "item": "mob_grinding_utils:spikes"
-    }
+    "D": "#c:gems/diamond",
+    "I": "#c:storage_blocks/iron",
+    "R": "#c:storage_blocks/redstone",
+    "S": "minecraft:iron_sword",
+    "V": "mob_grinding_utils:spikes"
   },
   "pattern": [
     "SDS",
@@ -24,7 +14,6 @@
     "DID"
   ],
   "result": {
-    "count": 1,
     "id": "mob_grinding_utils:saw"
   }
 }

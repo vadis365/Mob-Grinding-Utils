@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "F": {
-      "tag": "c:feathers"
-    },
-    "I": {
-      "tag": "c:ingots/iron"
-    }
+    "F": "#c:feathers",
+    "I": "#c:ingots/iron"
   },
   "pattern": [
     "IFI",
@@ -15,7 +11,6 @@
     "IFI"
   ],
   "result": {
-    "count": 1,
     "id": "mob_grinding_utils:fan_upgrade_height"
   }
 }

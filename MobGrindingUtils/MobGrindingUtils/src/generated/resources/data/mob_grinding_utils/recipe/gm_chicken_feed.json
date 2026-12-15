@@ -2,14 +2,10 @@
   "type": "mob_grinding_utils:chicken_feed",
   "category": "misc",
   "ingredients": [
+    "#c:seeds",
+    "mob_grinding_utils:mob_swab_used",
     {
-      "tag": "c:seeds"
-    },
-    {
-      "item": "mob_grinding_utils:mob_swab_used"
-    },
-    {
-      "type": "mob_grinding_utils:fluid",
+      "neoforge:ingredient_type": "mob_grinding_utils:fluid",
       "advanced": false,
       "value": {
         "Amount": 1000,
@@ -18,7 +14,6 @@
     }
   ],
   "result": {
-    "count": 1,
     "id": "mob_grinding_utils:gm_chicken_feed"
   }
 }

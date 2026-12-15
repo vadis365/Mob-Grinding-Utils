@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "I": {
-      "tag": "c:ingots/iron"
-    },
-    "R": {
-      "tag": "c:storage_blocks/redstone"
-    },
-    "S": {
-      "item": "minecraft:stone_slab"
-    }
+    "I": "#c:ingots/iron",
+    "R": "#c:storage_blocks/redstone",
+    "S": "minecraft:stone_slab"
   },
   "pattern": [
     "SIS",
@@ -18,7 +12,6 @@
     "SIS"
   ],
   "result": {
-    "count": 1,
     "id": "mob_grinding_utils:fan"
   }
 }
