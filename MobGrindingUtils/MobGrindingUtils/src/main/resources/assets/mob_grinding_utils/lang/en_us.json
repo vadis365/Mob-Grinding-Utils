@@ -51,6 +51,7 @@
   "item.mob_grinding_utils.fan_upgrade_height": "Mob Fan Height Upgrade",
   "item.mob_grinding_utils.fan_upgrade_speed": "Mob Fan Distance Upgrade",
   "item.mob_grinding_utils.absorption_upgrade": "Absorption Radius Upgrade",
+  "item.mob_grinding_utils.absorption_downgrade": "Absorption Radius Downgrade",
   "item.mob_grinding_utils.saw_upgrade_sharpness": "Mob Masher Upgrade Sharpness",
   "item.mob_grinding_utils.saw_upgrade_looting": "Mob Masher Upgrade Looting",
   "item.mob_grinding_utils.saw_upgrade_fire": "Mob Masher Upgrade Fire",

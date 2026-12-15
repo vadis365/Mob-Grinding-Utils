@@ -2,6 +2,7 @@ package mob_grinding_utils.datagen;
 
 import com.google.common.collect.ImmutableSet;
 import mob_grinding_utils.ModBlocks;
+import mob_grinding_utils.ModItems;
 import mob_grinding_utils.Reference;
 import mob_grinding_utils.blocks.BlockDragonMuffler;
 import mob_grinding_utils.blocks.BlockSpikes;
@@ -14,6 +15,7 @@ import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
+import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.data.DataGenerator;
@@ -65,6 +67,39 @@ public class MGUBlockStates extends ModelProvider {
 
         blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.XPSOLIDIFIER.getBlock())
                 .with(PropertyDispatch.initial(BlockXPSolidifier.FACING).generate(dir -> existingModel("blank"))));
+
+
+        simpleItem(items, ModItems.ABSORPTION_DOWNGRADE);
+        simpleItem(items, ModItems.ABSORPTION_UPGRADE);
+        simpleItem(items, ModItems.FAN_UPGRADE_HEIGHT);
+        simpleItem(items, ModItems.FAN_UPGRADE_SPEED);
+        simpleItem(items, ModItems.FAN_UPGRADE_WIDTH);
+        simpleItem(items, ModItems.SPAWNER_UPGRADE_HEIGHT);
+        simpleItem(items, ModItems.SPAWNER_UPGRADE_WIDTH);
+        simpleItem(items, ModItems.SAW_UPGRADE_ARTHROPOD);
+        simpleItem(items, ModItems.SAW_UPGRADE_BEHEADING);
+        simpleItem(items, ModItems.SAW_UPGRADE_FIRE);
+        simpleItem(items, ModItems.SAW_UPGRADE_LOOTING);
+        simpleItem(items, ModItems.SAW_UPGRADE_SHARPNESS);
+        simpleItem(items, ModItems.SAW_UPGRADE_SMITE);
+        simpleItem(items, ModItems.MOB_SWAB);
+        simpleItem(items, ModItems.MOB_SWAB_USED);
+        simpleItem(items, ModItems.FLUID_XP_BUCKET);
+        simpleItem(items, ModItems.GM_CHICKEN_FEED);
+        simpleItem(items, ModItems.GM_CHICKEN_FEED_CURSED);
+        simpleItem(items, ModItems.NUTRITIOUS_CHICKEN_FEED);
+        simpleItem(items, ModItems.NULL_SWORD);
+        simpleItem(items, ModItems.ROTTEN_EGG);
+        simpleItem(items, ModItems.GOLDEN_EGG);
+        simpleItem(items, ModItems.SOLID_XP_MOULD_BLANK);
+        simpleItem(items, ModItems.SOLID_XP_MOULD_BABY);
+        simpleItem(items, ModItems.SOLID_XP_BABY);
+        simpleItem(items, ModItems.XP_SOLIDIFIER_UPGRADE);
+        simpleItem(items, ModItems.MONOCLE);
+    }
+
+    private void simpleItem(ItemModelGenerators items, Supplier<? extends Item> itemSupplier) {
+        items.generateFlatItem(itemSupplier.get(), ModelTemplates.FLAT_ITEM);
     }
 
     private void entityBlock(BlockModelGenerators blocks, Supplier<? extends Block> blockSupplier) {
@@ -98,9 +133,9 @@ public class MGUBlockStates extends ModelProvider {
                 .filter(block -> !ignoreList.contains(block.value()));
     }
 
-    @Nonnull
+/*    @Nonnull
     @Override
     protected Stream<? extends Holder<Item>> getKnownItems() {
         return Stream.empty();
-    }
+    }*/
 }

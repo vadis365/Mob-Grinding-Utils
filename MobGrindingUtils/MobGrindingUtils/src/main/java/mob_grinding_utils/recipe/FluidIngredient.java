@@ -37,7 +37,7 @@ public class FluidIngredient implements ICustomIngredient {
             .apply(instance, FluidIngredient::new));
     private final Boolean advanced;
     private final List<Fluid> matchingFluids = new ArrayList<>();
-    private Stream<Holder<Item>> bucketCache = null;
+    private List<Holder<Item>> bucketCache = null;
     private IntList matchingStacksPacked;
     public final FluidValue value;
 
@@ -166,8 +166,8 @@ public class FluidIngredient implements ICustomIngredient {
                 getMatchingFluids().forEach((fluid -> {
                         tmp.add(fluid.getBucket());
                 }));
-                bucketCache = tmp.stream().filter(item -> item != Items.AIR).map(BuiltInRegistries.ITEM::wrapAsHolder);
+                bucketCache = tmp.stream().filter(item -> item != Items.AIR).map(BuiltInRegistries.ITEM::wrapAsHolder).toList();
             }
-            return bucketCache;
+            return bucketCache.stream();
     }
 }

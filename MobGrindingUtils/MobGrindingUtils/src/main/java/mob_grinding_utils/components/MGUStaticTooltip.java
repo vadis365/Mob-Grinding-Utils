@@ -1,6 +1,7 @@
 package mob_grinding_utils.components;
 
 import com.mojang.serialization.Codec;
+import mob_grinding_utils.MobGrindingUtils;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -41,5 +42,6 @@ public record MGUStaticTooltip(List<Component> lines) implements TooltipProvider
     @Override
     public void addToTooltip(@Nonnull Item.TooltipContext context, @Nonnull Consumer<Component> consumer, @Nonnull TooltipFlag flag, @Nonnull DataComponentGetter components) {
         lines.forEach(consumer);
+        MobGrindingUtils.LOGGER.info("Adding tooltip lines: " + lines);
     }
 }
