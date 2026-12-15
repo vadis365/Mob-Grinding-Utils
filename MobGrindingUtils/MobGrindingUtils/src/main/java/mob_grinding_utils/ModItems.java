@@ -4,8 +4,12 @@ import com.google.common.collect.ImmutableSet;
 import mob_grinding_utils.components.MGUComponents;
 import mob_grinding_utils.components.MGUStaticTooltip;
 import mob_grinding_utils.items.*;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.BucketItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.equipment.ArmorMaterials;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.neoforged.bus.api.IEventBus;
@@ -24,8 +28,8 @@ public class ModItems {
     public static DeferredItem<Item> FAN_UPGRADE_WIDTH = ITEMS.registerItem("fan_upgrade_width", $ -> new ItemFanUpgrade($.stacksTo(64), ItemFanUpgrade.UpgradeType.WIDTH));
     public static DeferredItem<Item> FAN_UPGRADE_HEIGHT = ITEMS.registerItem("fan_upgrade_height", $ -> new ItemFanUpgrade($.stacksTo(64), ItemFanUpgrade.UpgradeType.HEIGHT));
     public static DeferredItem<Item> FAN_UPGRADE_SPEED = ITEMS.registerItem("fan_upgrade_speed", $ -> new ItemFanUpgrade($.stacksTo(64), ItemFanUpgrade.UpgradeType.SPEED));
-    public static DeferredItem<Item> ABSORPTION_UPGRADE = ITEMS.registerItem("absorption_upgrade", $ -> new ItemAbsorptionUpgrade($.stacksTo(64).component(MGUComponents.STATIC_TOOLTIP, MGUStaticTooltip.of("tooltip.hopperupgrade")), true));
-    public static DeferredItem<Item> ABSORPTION_DOWNGRADE = ITEMS.registerItem("absorption_downgrade", $ -> new ItemAbsorptionUpgrade($.stacksTo(64).component(MGUComponents.STATIC_TOOLTIP, MGUStaticTooltip.of("tooltip.hopperdowngrade")), false)); //TODO finish implementing this once the mod compiles and can be tested.
+    public static DeferredItem<Item> ABSORPTION_UPGRADE = ITEMS.registerItem("absorption_upgrade", $ -> new ItemAbsorptionUpgrade($.stacksTo(64).component(MGUComponents.STATIC_TOOLTIP, MGUStaticTooltip.of(Component.translatable("tooltip.hopperupgrade").withStyle(ChatFormatting.YELLOW))), true));
+    public static DeferredItem<Item> ABSORPTION_DOWNGRADE = ITEMS.registerItem("absorption_downgrade", $ -> new ItemAbsorptionUpgrade($.stacksTo(64).component(MGUComponents.STATIC_TOOLTIP, MGUStaticTooltip.of(Component.translatable("tooltip.hopperdowngrade").withStyle(ChatFormatting.YELLOW))), false)); //TODO finish implementing this once the mod compiles and can be tested.
     public static DeferredItem<Item> SAW_UPGRADE_ARTHROPOD = ITEMS.registerItem("saw_upgrade_arthropod", $ -> new ItemSawUpgrade($.stacksTo(64), ItemSawUpgrade.SawUpgradeType.ARTHROPOD));
     public static DeferredItem<Item> SAW_UPGRADE_BEHEADING = ITEMS.registerItem("saw_upgrade_beheading", $ -> new ItemSawUpgrade($.stacksTo(64), ItemSawUpgrade.SawUpgradeType.BEHEADING));
     public static DeferredItem<Item> SAW_UPGRADE_FIRE = ITEMS.registerItem("saw_upgrade_fire", $ -> new ItemSawUpgrade($.stacksTo(64), ItemSawUpgrade.SawUpgradeType.FIRE));

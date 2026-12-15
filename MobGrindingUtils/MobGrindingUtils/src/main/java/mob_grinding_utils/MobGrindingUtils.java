@@ -5,7 +5,9 @@ import mob_grinding_utils.attachments.MGUAttachments;
 import mob_grinding_utils.blocks.BlockSpikes;
 import mob_grinding_utils.client.ModelLayers;
 import mob_grinding_utils.client.RenderStateModifier;
+import mob_grinding_utils.components.FluidContents;
 import mob_grinding_utils.components.MGUComponents;
+import mob_grinding_utils.components.MGUStaticTooltip;
 import mob_grinding_utils.config.ServerConfig;
 import mob_grinding_utils.datagen.Generator;
 import mob_grinding_utils.events.*;
@@ -51,6 +53,7 @@ import net.neoforged.neoforge.common.crafting.IngredientType;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -164,12 +167,26 @@ public class MobGrindingUtils {
 		neoBus.register(new GlobalDragonSoundEvent());
 		neoBus.register(new BossBarHidingEvent());
 		neoBus.addListener(this::worldUnload);
+        neoBus.addListener(MobGrindingUtils::componentTooltips);
 
 //		ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUID_XP_FLOWING.get(), RenderType.translucent());
 //		ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUID_XP.get(), RenderType.translucent()); //TODO fluid rendertypes?
 
 		//event.enqueueWork(ModColourManager::registerColourHandlers);
 	}
+
+    private static void componentTooltips(final ItemTooltipEvent event) {
+        if (event.getItemStack().has(MGUComponents.STATIC_TOOLTIP)) {
+            MGUStaticTooltip staticTooltip = event.getItemStack().get(MGUComponents.STATIC_TOOLTIP);
+            if (staticTooltip != null)
+                staticTooltip.addToTooltip(event.getContext(), event.getToolTip()::add, event.getFlags(), event.getItemStack().getComponents());
+        }
+        if (event.getItemStack().has(MGUComponents.FLUID)) {
+            FluidContents fluidContents = event.getItemStack().get(MGUComponents.FLUID);
+            if (fluidContents != null)
+                fluidContents.addToTooltip(event.getContext(), event.getToolTip()::add, event.getFlags(), event.getItemStack().getComponents());
+        } //TODO i dont know if this system is worth it.
+    }
 
 	private void menuScreenEvent(final RegisterMenuScreensEvent event) {
 		event.register(ModContainers.ABSORPTION_HOPPER.get(), GuiAbsorptionHopper::new);
