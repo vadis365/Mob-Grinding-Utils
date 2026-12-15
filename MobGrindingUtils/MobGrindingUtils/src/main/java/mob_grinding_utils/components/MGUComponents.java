@@ -32,6 +32,18 @@ public class MGUComponents {
                     .networkSynchronized(ByteBufCodecs.INT)
                     .build());
 
+    public static final Supplier<DataComponentType<Integer>> FLUID_CAPACITY = DATA_COMPONENT_TYPES.register("fluid_capacity", () ->
+            DataComponentType.<Integer>builder()
+                    .persistent(Codec.INT)
+                    .networkSynchronized(ByteBufCodecs.INT)
+                    .build());
+
+    public static final Supplier<DataComponentType<MGUStaticTooltip>> STATIC_TOOLTIP = DATA_COMPONENT_TYPES.register("static_tooltip", () ->
+            DataComponentType.<MGUStaticTooltip>builder()
+                    .persistent(MGUStaticTooltip.CODEC)
+                    .networkSynchronized(MGUStaticTooltip.STREAM_CODEC)
+                    .build());
+
     public static void init(IEventBus bus) {
         DATA_COMPONENT_TYPES.register(bus);
     }

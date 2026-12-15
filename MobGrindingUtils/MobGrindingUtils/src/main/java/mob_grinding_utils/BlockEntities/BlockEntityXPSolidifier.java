@@ -447,4 +447,11 @@ public class BlockEntityXPSolidifier extends BlockEntity implements MenuProvider
 
         builder.set(MGUComponents.FLUID, FluidContents.of(tank.getResource(0).toStack(tank.getAmountAsInt(0))));
     }
+
+    @Override
+    public void preRemoveSideEffects(@Nonnull BlockPos pos, @Nonnull BlockState state) {
+        super.preRemoveSideEffects(pos, state);
+        CapHelper.dropContents(this.level, pos, inputSlots);
+        CapHelper.dropContents(this.level, pos, outputSlot);
+    }
 }

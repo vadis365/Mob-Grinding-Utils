@@ -66,7 +66,7 @@ public class BlockDelightfulDirt extends BlockDirtSpawner {
 	@Override
 	public void onPlace(@Nonnull BlockState state, @Nonnull Level level, @Nonnull BlockPos pos, @Nonnull BlockState oldState, boolean isMoving) {
 		if (shouldSnowCap(level, pos) || shouldSpawnMob(level, pos))
-			level.scheduleTick(pos, this, Mth.nextInt(level.random, 20,60));
+			level.scheduleTick(pos, this, Mth.nextInt(level.getRandom(), 20,60));
 	}
 
 	@Nonnull

@@ -3,6 +3,7 @@ package mob_grinding_utils;
 
 import com.google.common.collect.ImmutableSet;
 import mob_grinding_utils.blocks.*;
+import mob_grinding_utils.components.MGUComponents;
 import mob_grinding_utils.itemblocks.BlockItemTank;
 import mob_grinding_utils.itemblocks.MGUBlockItem;
 import mob_grinding_utils.BlockEntities.*;
@@ -101,7 +102,7 @@ public class ModBlocks {
 
     public static MGUBlockReg<BlockXPSolidifier, MGUBlockItem, BlockEntityXPSolidifier> XPSOLIDIFIER = new MGUBlockReg<>("xpsolidifier",
         BlockXPSolidifier::new,
-        xpSolidifier -> new MGUBlockItem(xpSolidifier, new Item.Properties().useBlockDescriptionPrefix()),
+        xpSolidifier -> new MGUBlockItem(xpSolidifier, new Item.Properties().useBlockDescriptionPrefix().component(MGUComponents.FLUID_CAPACITY, 16000)),
         BlockEntityXPSolidifier::new);
 
     //public static Material MATERIAL_DREADFUL_DIRT = new Material(MaterialColor.DIRT, false, true, false, true, true, false, PushReaction.NORMAL);
