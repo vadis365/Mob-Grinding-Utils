@@ -19,13 +19,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 import javax.annotation.Nonnull;
-import java.awt.*;
 
-@OnlyIn(Dist.CLIENT)
 public class TileEntityAbsorptionRenderer implements BlockEntityRenderer<BlockEntityAbsorptionHopper, TileEntityAbsorptionRenderer.AHRenderState> {
     private static final Identifier ITEM_TEXTURE = RL.mgu("textures/tiles/absorption_hopper_connects_items.png");
     private static final Identifier FLUID_TEXTURE = RL.mgu("textures/tiles/absorption_hopper_connects_fluids.png");

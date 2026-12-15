@@ -12,15 +12,12 @@ import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.fluids.FluidStack;
 import org.joml.Vector3fc;
 
 import javax.annotation.Nonnull;
 import java.util.function.Consumer;
 
-@OnlyIn(Dist.CLIENT)
 public class TileXPSolidifierStackItemRenderer implements SpecialModelRenderer<TileTankStackItemRenderer.Data> {
 
 	private static final Identifier TEXTURE = RL.mgu("textures/tiles/xp_solidifier_no_push.png");

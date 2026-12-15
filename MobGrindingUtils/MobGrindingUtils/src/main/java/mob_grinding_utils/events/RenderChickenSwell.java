@@ -10,8 +10,6 @@ import net.minecraft.client.renderer.entity.ChickenRenderer;
 import net.minecraft.client.renderer.entity.state.ChickenRenderState;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.RenderLivingEvent;
@@ -20,7 +18,6 @@ public class RenderChickenSwell {
 
 	@SuppressWarnings("rawtypes")
 	@SubscribeEvent(priority = EventPriority.LOWEST)
-	@OnlyIn(Dist.CLIENT)
 	public void renderChickenSwell(RenderLivingEvent.Post event) {
 		if (event.getRenderer() instanceof ChickenRenderer renderer && event.getRenderState().getRenderDataOrDefault(RenderStateModifier.SHOULD_EXPLODE, false)) {
             int count = event.getRenderState().getRenderDataOrDefault(RenderStateModifier.SWELL_COUNTDOWN, 0);

@@ -16,8 +16,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 import javax.annotation.Nonnull;
 import java.util.function.Consumer;
@@ -29,7 +27,7 @@ public class ItemGoldenEgg extends Item {
 	}
 
 	@Override
-	@OnlyIn(Dist.CLIENT)
+
     public void appendHoverText(@Nonnull ItemStack stack, @Nonnull TooltipContext context, @Nonnull TooltipDisplay display, @Nonnull Consumer<Component> builder, @Nonnull TooltipFlag tooltipFlag) {
 		builder.accept(Component.translatable("tooltip.golden_egg_1").withStyle(ChatFormatting.YELLOW));
 		builder.accept(Component.translatable("tooltip.golden_egg_2").withStyle(ChatFormatting.YELLOW));

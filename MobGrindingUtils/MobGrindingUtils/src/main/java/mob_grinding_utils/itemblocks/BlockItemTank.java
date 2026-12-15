@@ -13,7 +13,6 @@ public class BlockItemTank extends BlockItem {
 	private final int capacity;
 
 /*	@Override
-	@OnlyIn(Dist.CLIENT)
 	public void appendHoverText(ItemStack stack, @Nonnull TooltipContext context, @Nonnull TooltipDisplay display, @Nonnull Consumer<Component> builder, @Nonnull TooltipFlag tooltipFlag) {
 		if (stack.has(MGUComponents.FLUID)) {
 			FluidStack fluid = stack.getOrDefault(MGUComponents.FLUID, FluidContents.EMPTY).get();

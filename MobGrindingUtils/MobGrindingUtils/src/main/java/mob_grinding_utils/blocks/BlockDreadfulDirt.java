@@ -25,8 +25,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.event.EventHooks;
 import org.jspecify.annotations.Nullable;
 
@@ -139,7 +137,6 @@ public class BlockDreadfulDirt extends BlockDirtSpawner {
     }
 
     @Override
-    @OnlyIn(Dist.CLIENT)
     public void animateTick(@Nonnull BlockState stateIn, @Nonnull Level level, @Nonnull BlockPos pos, @Nonnull RandomSource rand) {
         for (int i = 0; i < 4; ++i) {
             double d0 = (double) ((float) pos.getX() + rand.nextFloat());

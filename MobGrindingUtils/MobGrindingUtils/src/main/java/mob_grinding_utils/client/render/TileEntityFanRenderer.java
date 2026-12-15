@@ -11,12 +11,9 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 import javax.annotation.Nonnull;
 
-@OnlyIn(Dist.CLIENT)
 public class TileEntityFanRenderer implements BlockEntityRenderer<BlockEntityFan, TileEntityFanRenderer.FanRenderState> {
 
     public TileEntityFanRenderer(BlockEntityRendererProvider.Context context) {
@@ -39,7 +36,6 @@ public class TileEntityFanRenderer implements BlockEntityRenderer<BlockEntityFan
 
     @Nonnull
     @Override
-    @OnlyIn(Dist.CLIENT)
     public AABB getRenderBoundingBox(BlockEntityFan blockEntity) {
         return blockEntity.getRenderBoundingBox();
     }

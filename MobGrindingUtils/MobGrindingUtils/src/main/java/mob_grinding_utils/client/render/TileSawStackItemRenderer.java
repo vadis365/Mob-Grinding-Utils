@@ -10,14 +10,11 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.special.NoDataSpecialModelRenderer;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.resources.Identifier;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import org.joml.Vector3fc;
 
 import javax.annotation.Nonnull;
 import java.util.function.Consumer;
 
-@OnlyIn(Dist.CLIENT)
 public class TileSawStackItemRenderer implements NoDataSpecialModelRenderer {
 
     private static final Identifier BASE_TEXTURE = RL.mgu("textures/tiles/saw_base.png");

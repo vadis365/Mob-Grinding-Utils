@@ -18,12 +18,9 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 import javax.annotation.Nonnull;
 
-@OnlyIn(Dist.CLIENT)
 public class TileEntitySawRenderer implements BlockEntityRenderer<BlockEntitySaw, TileEntitySawRenderer.SawRenderState> {
 
     private static final Identifier BASE_TEXTURE = RL.mgu("textures/tiles/saw_base.png");
