@@ -5,9 +5,8 @@ import mob_grinding_utils.attachments.MGUAttachments;
 import mob_grinding_utils.blocks.BlockSpikes;
 import mob_grinding_utils.client.ModelLayers;
 import mob_grinding_utils.client.RenderStateModifier;
-import mob_grinding_utils.components.FluidContents;
 import mob_grinding_utils.components.MGUComponents;
-import mob_grinding_utils.components.MGUStaticTooltip;
+import mob_grinding_utils.components.MGUTooltipProvider;
 import mob_grinding_utils.config.ServerConfig;
 import mob_grinding_utils.datagen.Generator;
 import mob_grinding_utils.events.*;
@@ -176,16 +175,11 @@ public class MobGrindingUtils {
 	}
 
     private static void componentTooltips(final ItemTooltipEvent event) {
-        if (event.getItemStack().has(MGUComponents.STATIC_TOOLTIP)) {
-            MGUStaticTooltip staticTooltip = event.getItemStack().get(MGUComponents.STATIC_TOOLTIP);
-            if (staticTooltip != null)
-                staticTooltip.addToTooltip(event.getContext(), event.getToolTip()::add, event.getFlags(), event.getItemStack().getComponents());
-        }
-        if (event.getItemStack().has(MGUComponents.FLUID)) {
-            FluidContents fluidContents = event.getItemStack().get(MGUComponents.FLUID);
-            if (fluidContents != null)
-                fluidContents.addToTooltip(event.getContext(), event.getToolTip()::add, event.getFlags(), event.getItemStack().getComponents());
-        } //TODO i dont know if this system is worth it.
+        event.getItemStack().getComponents().stream().forEach(component -> {
+            if (component.value() instanceof MGUTooltipProvider tooltipProvider) {
+                tooltipProvider.addToTooltip(event.getContext(), event.getToolTip()::add, event.getFlags(), event.getItemStack().getComponents());
+            }
+        });
     }
 
 	private void menuScreenEvent(final RegisterMenuScreensEvent event) {
