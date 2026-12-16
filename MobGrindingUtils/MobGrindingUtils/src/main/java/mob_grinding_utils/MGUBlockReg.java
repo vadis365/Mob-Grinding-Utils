@@ -33,7 +33,7 @@ public class MGUBlockReg<B extends Block,I extends Item, T extends BlockEntity> 
     public MGUBlockReg(String name, Function<Identifier, B> blockSupplier, BiFunction<B, Item.Properties, I> itemSupplier, BlockEntityType.BlockEntitySupplier<T> tileSupplier) {
         this.name = name;
         block = ModBlocks.BLOCKS.register(name, blockSupplier);
-        item = ModItems.ITEMS.registerItem(name, $ -> itemSupplier.apply(block.get(), $));
+        item = ModItems.ITEMS.registerItem(name, $ -> itemSupplier.apply(block.get(), $.useBlockDescriptionPrefix()));
         tile = ModBlocks.TILE_ENTITIES.register(name, () -> new BlockEntityType<>(tileSupplier, block.get()));
     }
 

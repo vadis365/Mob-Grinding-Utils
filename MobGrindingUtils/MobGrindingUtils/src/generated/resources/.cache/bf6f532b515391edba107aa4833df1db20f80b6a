@@ -1,4 +1,4 @@
-// 26.1.2	2026-12-15T16:38:26.8106646	Model Definitions - mob_grinding_utils
+// 26.1.2	2026-12-16T09:15:11.6255173	Model Definitions - mob_grinding_utils
 7741ec3e785a62979e7c4cd6dc9978cda0e42c82 assets/mob_grinding_utils/blockstates/absorption_hopper.json
 dd0d13f97f0f94be3e543c952801d89305df7a5f assets/mob_grinding_utils/blockstates/dark_oak_stone.json
 f11291805d1f5ba6dc234395a484ff8016d48713 assets/mob_grinding_utils/blockstates/delightful_dirt.json
@@ -38,7 +38,7 @@ ea0dff387cba4b5010f4692d1b800461be5dc103 assets/mob_grinding_utils/items/mob_swa
 524e99bc3b1397b8914362f93b75a9ebad26bac7 assets/mob_grinding_utils/items/null_sword.json
 9f424d644543f058d0baf82cdce37fc464f636aa assets/mob_grinding_utils/items/nutritious_chicken_feed.json
 8671b35ca09b2128efbb78e40cf69a7d32f595c4 assets/mob_grinding_utils/items/rotten_egg.json
-1fac506c92214fdd69ea93d7bfb8573ba7521fcf assets/mob_grinding_utils/items/saw.json
+5205bba2338a7442ac244d776c353ab3485562f1 assets/mob_grinding_utils/items/saw.json
 a2912bbdaf754fe000f4299aff21721fbbb33add assets/mob_grinding_utils/items/saw_upgrade_arthropod.json
 f68ff3839d919e2b817c4075ad88174122a53838 assets/mob_grinding_utils/items/saw_upgrade_beheading.json
 ba78761d467281e7e5d58f237c508fcd12d717a7 assets/mob_grinding_utils/items/saw_upgrade_fire.json

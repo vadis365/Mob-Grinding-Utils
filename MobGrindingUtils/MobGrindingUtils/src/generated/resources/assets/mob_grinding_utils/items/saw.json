@@ -1,6 +1,9 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "mob_grinding_utils:block/saw"
+    "type": "minecraft:special",
+    "base": "mob_grinding_utils:item/saw",
+    "model": {
+      "type": "mob_grinding_utils:item/saw_stack"
+    }
   }
 }

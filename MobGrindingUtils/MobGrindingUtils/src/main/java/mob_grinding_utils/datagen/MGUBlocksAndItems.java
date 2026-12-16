@@ -8,6 +8,7 @@ import mob_grinding_utils.blocks.BlockDragonMuffler;
 import mob_grinding_utils.blocks.BlockSpikes;
 import mob_grinding_utils.blocks.BlockWitherMuffler;
 import mob_grinding_utils.blocks.BlockXPSolidifier;
+import mob_grinding_utils.client.render.TileSawStackItemRenderer;
 import mob_grinding_utils.util.RL;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
@@ -16,6 +17,7 @@ import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.renderer.item.SpecialModelWrapper;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.data.DataGenerator;
@@ -23,12 +25,13 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
 import javax.annotation.Nonnull;
+import java.util.Optional;
 import java.util.Set;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 
-public class MGUBlockStates extends ModelProvider {
-    public MGUBlockStates(DataGenerator gen) {
+public class MGUBlocksAndItems extends ModelProvider {
+    public MGUBlocksAndItems(DataGenerator gen) {
         super(gen.getPackOutput(), Reference.MOD_ID);
     }
 
@@ -68,7 +71,10 @@ public class MGUBlockStates extends ModelProvider {
         blocks.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.XPSOLIDIFIER.getBlock())
                 .with(PropertyDispatch.initial(BlockXPSolidifier.FACING).generate(dir -> existingModel("blank"))));
 
+        generateItems(blocks, items);
+    }
 
+    private void generateItems(@Nonnull BlockModelGenerators blocks, @Nonnull ItemModelGenerators items) {
         simpleItem(items, ModItems.ABSORPTION_DOWNGRADE);
         simpleItem(items, ModItems.ABSORPTION_UPGRADE);
         simpleItem(items, ModItems.FAN_UPGRADE_HEIGHT);
@@ -96,6 +102,9 @@ public class MGUBlockStates extends ModelProvider {
         simpleItem(items, ModItems.SOLID_XP_BABY);
         simpleItem(items, ModItems.XP_SOLIDIFIER_UPGRADE);
         simpleItem(items, ModItems.MONOCLE);
+
+        blocks.itemModelOutput.accept(ModBlocks.SAW.getItem(),
+                new SpecialModelWrapper.Unbaked(RL.mgu("item/saw"), Optional.empty(), new TileSawStackItemRenderer.UnbakedCodec()));
     }
 
     private void simpleItem(ItemModelGenerators items, Supplier<? extends Item> itemSupplier) {

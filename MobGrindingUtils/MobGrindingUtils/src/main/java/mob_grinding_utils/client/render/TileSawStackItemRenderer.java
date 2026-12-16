@@ -2,6 +2,7 @@ package mob_grinding_utils.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import com.mojang.serialization.MapCodec;
 import mob_grinding_utils.client.ModelLayers;
 import mob_grinding_utils.models.ModelSawBase;
 import mob_grinding_utils.models.ModelSawBlade;
@@ -75,5 +76,19 @@ public class TileSawStackItemRenderer implements NoDataSpecialModelRenderer {
     @Override
     public void getExtents(@Nonnull Consumer<Vector3fc> output) {
         saw_base.base.getExtentsForGui(new PoseStack(), output);
+    }
+
+    public static class UnbakedCodec implements NoDataSpecialModelRenderer.Unbaked {
+        public static final MapCodec<Unbaked> CODEC = MapCodec.unit(new UnbakedCodec());
+        @Override
+        public TileSawStackItemRenderer bake(@Nonnull BakingContext context) {
+            return new TileSawStackItemRenderer(context);
+        }
+
+        @Nonnull
+        @Override
+        public MapCodec<Unbaked> type() {
+            return CODEC;
+        }
     }
 }
