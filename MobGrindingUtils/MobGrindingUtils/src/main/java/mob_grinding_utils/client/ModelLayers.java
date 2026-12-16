@@ -21,7 +21,7 @@ public class ModelLayers {
         bus.addListener(ModelLayers::registerLayerDefinitions);
     }
     public static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerBlockEntityRenderer(ModBlocks.FAN.getTileEntityType(), TileEntityFanRenderer::new);
+        event.registerBlockEntityRenderer(ModBlocks.FAN.getTileEntityType(), BlockEntityFanRenderer::new);
         event.registerBlockEntityRenderer(ModBlocks.SAW.getTileEntityType(), TileEntitySawRenderer::new);
         event.registerBlockEntityRenderer(ModBlocks.ABSORPTION_HOPPER.getTileEntityType(), TileEntityAbsorptionRenderer::new);
         event.registerBlockEntityRenderer(ModBlocks.TANK.getTileEntityType(), TileEntityTankRenderer::new);

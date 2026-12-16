@@ -14,9 +14,9 @@ import net.minecraft.world.phys.Vec3;
 
 import javax.annotation.Nonnull;
 
-public class TileEntityFanRenderer implements BlockEntityRenderer<BlockEntityFan, TileEntityFanRenderer.FanRenderState> {
+public class BlockEntityFanRenderer implements BlockEntityRenderer<BlockEntityFan, BlockEntityFanRenderer.FanRenderState> {
 
-    public TileEntityFanRenderer(BlockEntityRendererProvider.Context context) {
+    public BlockEntityFanRenderer(BlockEntityRendererProvider.Context context) {
     }
 
     @Override
