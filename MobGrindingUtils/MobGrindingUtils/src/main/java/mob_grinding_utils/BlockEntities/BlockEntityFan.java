@@ -24,6 +24,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.AirBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -50,6 +51,12 @@ public class BlockEntityFan extends BlockEntity implements MenuProvider, BEGuiCl
                 case 2 -> resource.is(ModItems.FAN_UPGRADE_SPEED.get());
                 default -> resource.getItem() instanceof ItemFanUpgrade;
             };
+        }
+
+        @Override
+        protected void onContentsChanged(int index, ItemStack previousContents) {
+            super.onContentsChanged(index, previousContents);
+            BlockEntityFan.this.setChanged();
         }
     };
     public boolean showRenderBox;
