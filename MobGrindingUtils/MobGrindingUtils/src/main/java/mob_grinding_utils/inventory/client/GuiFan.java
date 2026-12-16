@@ -35,6 +35,6 @@ public class GuiFan extends MGUScreen<ContainerFan> {
     protected void extractLabels(@Nonnull GuiGraphicsExtractor gg, int mouseX, int mouseY) {
         super.extractLabels(gg, mouseX, mouseY);
 
-        gg.text(font, !tile.showRenderBox ? "Show Area" : "Hide Area", imageWidth - 88 - font.width(!tile.showRenderBox ? "Show Area" : "Hide Area") / 2, 46, 14737632, true);
+        gg.text(font, !tile.showRenderBox ? "Show Area" : "Hide Area", imageWidth - 88 - font.width(!tile.showRenderBox ? "Show Area" : "Hide Area") / 2, 46, 0xFFE0E0E0, true);
     }
 }

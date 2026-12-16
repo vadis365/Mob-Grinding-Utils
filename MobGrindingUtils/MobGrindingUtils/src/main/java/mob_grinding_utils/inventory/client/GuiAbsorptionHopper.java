@@ -81,7 +81,7 @@ public class GuiAbsorptionHopper extends MGUScreen<ContainerAbsorptionHopper> {
         gg.text(font, Component.translatable("block.mob_grinding_utils.absorption_hopper_n_s").getString(), 174, 48, 4210752, false);
         gg.text(font, Component.translatable("block.mob_grinding_utils.absorption_hopper_w_e").getString(), 174, 82, 4210752, false);
 
-        gg.text(font, !tile.showRenderBox ? "Show Area" : "Hide Area", 207 - font.width(!tile.showRenderBox ? "Show Area" : "Hide Area") / 2, 117, 14737632, true);
+        gg.text(font, !tile.showRenderBox ? "Show Area" : "Hide Area", 207 - font.width(!tile.showRenderBox ? "Show Area" : "Hide Area") / 2, 117, 0xFFE0E0E0, true);
 
         EnumStatus DOWN = tile.getSideStatus(Direction.DOWN);
         EnumStatus UP = tile.getSideStatus(Direction.UP);

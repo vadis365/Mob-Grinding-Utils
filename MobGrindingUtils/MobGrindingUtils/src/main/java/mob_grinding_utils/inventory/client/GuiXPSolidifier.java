@@ -42,9 +42,9 @@ public class GuiXPSolidifier extends MGUScreen<ContainerXPSolidifier> {
 
     @Override
     protected void extractLabels(@Nonnull GuiGraphicsExtractor gg, int x, int y) {
-        gg.text(font, Component.translatable("block.mob_grinding_utils.xpsolidifier"), 7, 6, 0x404040, false);
-        gg.text(font, Component.translatable("container.inventory"), 8, this.imageHeight - 96 + 2, 4210752, false);
-        gg.text(font, tile.isOn ? "On" : "Off", 158 - font.width(tile.isOn ? "On" : "Off") / 2, 12, 14737632, true);
+        gg.text(font, Component.translatable("block.mob_grinding_utils.xpsolidifier"), 7, 6, 0xFF404040, false);
+        gg.text(font, Component.translatable("container.inventory"), 8, this.imageHeight - 96 + 2, 0xFF404040, false);
+        gg.text(font, tile.isOn ? "On" : "Off", 158 - font.width(tile.isOn ? "On" : "Off") / 2, 12, 0xFFE0E0E0, true);
     }
 
     @Override
@@ -52,7 +52,7 @@ public class GuiXPSolidifier extends MGUScreen<ContainerXPSolidifier> {
         int zLevel = 0;
         gg.blit(TEX, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256,256);
 
-        gg.text(font, tile.outputDirection.getSerializedName(), leftPos + 124 - font.width(tile.outputDirection.getSerializedName()) / 2, topPos + 76, 5285857, false);
+        gg.text(font, tile.outputDirection.getSerializedName(), leftPos + 124 - font.width(tile.outputDirection.getSerializedName()) / 2, topPos + 76, 0xFF50A7E1, false);
 
         gg.blit(TEX, leftPos + 7, topPos + 17 , 178, 0, 6, 71, 256, 256);
 
