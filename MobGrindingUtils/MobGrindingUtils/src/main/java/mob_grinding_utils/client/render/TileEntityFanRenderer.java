@@ -28,7 +28,7 @@ public class TileEntityFanRenderer implements BlockEntityRenderer<BlockEntityFan
         poseStack.translate(-0.0005D, -0.0005D, -0.0005D);
         poseStack.scale(0.999F, 0.999F, 0.999F);
 
-        submitNodeCollector.submitCustomGeometry(poseStack, RenderTypes.lines(), (poses, nodes) -> LineBoxRenderer.render(poses, nodes, state.AABBForRender, 0x0000FFFF));
+        submitNodeCollector.submitCustomGeometry(poseStack, RenderTypes.lines(), (poses, nodes) -> LineBoxRenderer.render(poses, nodes, state.AABBForRender, 0xFF00FFFF));
         poseStack.popPose();
 
     }
