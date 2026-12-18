@@ -21,14 +21,14 @@ import net.minecraft.world.phys.Vec3;
 
 import javax.annotation.Nonnull;
 
-public class TileEntitySawRenderer implements BlockEntityRenderer<BlockEntitySaw, TileEntitySawRenderer.SawRenderState> {
+public class BlockEntitySawRenderer implements BlockEntityRenderer<BlockEntitySaw, BlockEntitySawRenderer.SawRenderState> {
 
     private static final Identifier BASE_TEXTURE = RL.mgu("textures/tiles/saw_base.png");
     private static final Identifier BLADE_TEXTURE = RL.mgu("textures/tiles/saw_blade.png");
     private final ModelSawBase saw_base;
     private final ModelSawBlade saw_blade;
 
-    public TileEntitySawRenderer(Context context) {
+    public BlockEntitySawRenderer(Context context) {
         saw_base = new ModelSawBase(context.bakeLayer(ModelLayers.SAW_BASE));
         saw_blade = new ModelSawBlade(context.bakeLayer(ModelLayers.SAW_BLADE));
     }

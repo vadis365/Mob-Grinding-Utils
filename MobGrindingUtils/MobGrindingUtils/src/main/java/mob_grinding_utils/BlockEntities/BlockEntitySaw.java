@@ -59,6 +59,12 @@ public class BlockEntitySaw extends BlockEntity implements MenuProvider {
         protected int getCapacity(int index, @Nonnull ItemResource resource) {
             return ServerConfig.MASHER_MAX_UPGRADES.get();
         }
+
+        @Override
+        protected void onContentsChanged(int index, ItemStack previousContents) {
+            super.onContentsChanged(index, previousContents);
+            BlockEntitySaw.this.setChanged();
+        }
     };
 
     public ItemStacksResourceHandler getUpgradeHandler(@Nullable Direction side) {
