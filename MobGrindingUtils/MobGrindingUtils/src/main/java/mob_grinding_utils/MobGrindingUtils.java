@@ -20,6 +20,8 @@ import mob_grinding_utils.recipe.FluidIngredient;
 import mob_grinding_utils.recipe.SolidifyRecipe;
 import mob_grinding_utils.util.FakePlayerHandler;
 import mob_grinding_utils.util.RL;
+import net.minecraft.client.renderer.block.FluidModel;
+import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -47,6 +49,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
+import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -126,6 +129,7 @@ public class MobGrindingUtils {
 			//modBus.addListener(ModColourManager::registerItemHandlers); //TODO dont think we need this anymore.
             modBus.addListener(RenderStateModifier::onRegisterRenderStateModifiers);
             modBus.addListener(MobGrindingUtils::registerSpecialModels);
+            modBus.addListener(MobGrindingUtils::registerFluidModels);
 		}
 
 		modBus.addListener(this::setup);
@@ -262,6 +266,11 @@ public class MobGrindingUtils {
 		evt.registerBlockEntity(Capabilities.Fluid.BLOCK, ModBlocks.ABSORPTION_HOPPER.getTileEntityType(), BlockEntityAbsorptionHopper::getTank);
         evt.registerBlockEntity(Capabilities.Item.BLOCK, ModBlocks.SAW.getTileEntityType(), BlockEntitySaw::getUpgradeHandler);
 	}
+
+    public static void registerFluidModels(final RegisterFluidModelsEvent event) {
+        var text = new Material(RL.mgu("block/fluid_xp"));
+        event.register(new FluidModel.Unbaked(text, text, text, $ -> 0xFFFFFFFF), ModBlocks.FLUID_XP, ModBlocks.FLUID_XP_FLOWING);
+    }
 
 	public void effectApplicable(MobEffectEvent.Applicable event) {
 		//Makes it so that the mob masher cant have effects applied to it

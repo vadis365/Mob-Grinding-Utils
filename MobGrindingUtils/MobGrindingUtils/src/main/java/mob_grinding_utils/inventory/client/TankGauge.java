@@ -36,7 +36,7 @@ public class TankGauge extends AbstractWidget {
 
         if (fluidLevel > 0) {
             FluidModel fluidModel = Minecraft.getInstance().getModelManager().getFluidStateModelSet().get(tank.getResource(0).getFluid().defaultFluidState());
-            int color = fluidModel.fluidTintSource().color(stack.getFluid().defaultFluidState());
+            int color = fluidModel.fluidTintSource() != null? fluidModel.fluidTintSource().color(stack.getFluid().defaultFluidState()) : 0xFFFFFFFF;
 
             if (this.sprite == null || this.oldFluid != stack.getFluid()) {
                 this.oldFluid = stack.getFluid();
@@ -45,21 +45,15 @@ public class TankGauge extends AbstractWidget {
             }
 
             if (this.sprite != null) {
-                float minU = sprite.getU0();
-                float maxU = sprite.getU1();
-                float minV = sprite.getV0();
-                float maxV = sprite.getV1();
-                float deltaV = maxV - minV;
-
                 double tankLevel = fluidLevel * height;
 
-                int count = 1 + ((int) Math.ceil(tankLevel)) / 16;
+                int count = ((int) Math.ceil(tankLevel)) / 16;
+                guiGraphics.enableScissor(getX(), getY() + height - (int) tankLevel,getX() + width, getY() + height);
                 for (int i = 0; i < count; i++) {
-                    float subHeight = (float) Math.min(16.0f, tankLevel - (16.0f * i));
-                    double offsetY = height - 16.0 * i - subHeight;
-                    guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, getX(), (int)(getY() + offsetY), width, (int)subHeight, color); //TODO this probably is wrong
-                    //drawQuad(getX(), (float)(getY() + offsetY), width, subHeight, minU, (float) (maxV - deltaV * (subHeight / 16.0)), maxU, maxV);
+                    double offsetY = height - 16.0 * (i + 1);
+                    guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, getX(), (int)(getY() + offsetY), width, 16, color);
                 }
+                guiGraphics.disableScissor();
             }
         }
     }
