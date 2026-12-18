@@ -17,6 +17,7 @@ public class MGUScreen<T extends AbstractContainerMenu> extends AbstractContaine
 
     @Override
     public void extractBackground(GuiGraphicsExtractor gg, int mouseX, int mouseY, float partialTicks) {
+        super.extractBackground(gg, mouseX, mouseY, partialTicks);
         gg.blit(RenderPipelines.GUI_TEXTURED, TEX, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
     }
 
