@@ -5,13 +5,13 @@ import mob_grinding_utils.ModContainers;
 import mob_grinding_utils.items.ItemAbsorptionUpgrade;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
 
 import javax.annotation.Nonnull;
 
@@ -33,7 +33,7 @@ public class ContainerAbsorptionHopper extends AbstractContainerMenu {
 
         for (j = 0; j < numRows; ++j)
             for (k = 0; k < 8; ++k)
-                addSlot(new Slot((Container) tile, 1 + k + j * 8, 8 + k * 18, 94 + j * 18));
+                addSlot(new ResourceHandlerSlot(hopper.itemHandler, hopper.itemHandler::set,k + j * 8, 8 + k * 18, 94 + j * 18));
 
         for (j = 0; j < 3; ++j)
             for (k = 0; k < 9; ++k)

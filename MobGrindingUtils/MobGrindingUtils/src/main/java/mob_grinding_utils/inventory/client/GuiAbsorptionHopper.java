@@ -24,7 +24,7 @@ public class GuiAbsorptionHopper extends MGUScreen<ContainerAbsorptionHopper> {
     private final BlockEntityAbsorptionHopper tile;
     private TankGauge tankGauge;
     public GuiAbsorptionHopper(ContainerAbsorptionHopper container, Inventory playerInventory, Component title) {
-        super(container, playerInventory, title, RL.mgu("textures/gui/absorption_hopper_gui.png"), 226, 248);
+        super(container, playerInventory, title, RL.mgu("textures/gui/absorption_hopper_gui.png"), 248, 226);
         this.container = container;
         this.tile = this.container.hopper;
     }
@@ -75,11 +75,11 @@ public class GuiAbsorptionHopper extends MGUScreen<ContainerAbsorptionHopper> {
 
     @Override
     protected void extractLabels(GuiGraphicsExtractor gg, int mouseX, int mouseY) {
-        gg.text(font, getTitle(), 8, 6, 4210752, false);
+        gg.text(font, getTitle(), 8, 6, 0xFF404040, false);
 
-        gg.text(font, Component.translatable("block.mob_grinding_utils.absorption_hopper_d_u").getString(), 174, 14, 4210752, false);
-        gg.text(font, Component.translatable("block.mob_grinding_utils.absorption_hopper_n_s").getString(), 174, 48, 4210752, false);
-        gg.text(font, Component.translatable("block.mob_grinding_utils.absorption_hopper_w_e").getString(), 174, 82, 4210752, false);
+        gg.text(font, Component.translatable("block.mob_grinding_utils.absorption_hopper_d_u").getString(), 174, 14, 0xFF404040, false);
+        gg.text(font, Component.translatable("block.mob_grinding_utils.absorption_hopper_n_s").getString(), 174, 48, 0xFF404040, false);
+        gg.text(font, Component.translatable("block.mob_grinding_utils.absorption_hopper_w_e").getString(), 174, 82, 0xFF404040, false);
 
         gg.text(font, !tile.showRenderBox ? "Show Area" : "Hide Area", 207 - font.width(!tile.showRenderBox ? "Show Area" : "Hide Area") / 2, 117, 0xFFE0E0E0, true);
 
@@ -96,9 +96,9 @@ public class GuiAbsorptionHopper extends MGUScreen<ContainerAbsorptionHopper> {
         drawCenteredString(gg, SOUTH.getSerializedName(), 133, 21, getModeColour(SOUTH.ordinal()));
         drawCenteredString(gg, WEST.getSerializedName(), 133, 38, getModeColour(WEST.ordinal()));
         drawCenteredString(gg, EAST.getSerializedName(), 133, 55, getModeColour(EAST.ordinal()));
-        drawCenteredString(gg, String.valueOf(tile.getoffsetY()), 207, 29, 5285857);//NS
-        drawCenteredString(gg, String.valueOf(tile.getoffsetZ()), 207, 63, 5285857);//WE
-        drawCenteredString(gg, String.valueOf(tile.getoffsetX()), 207, 97, 5285857);//DU
+        drawCenteredString(gg, String.valueOf(tile.getoffsetY()), 207, 29, 0xFF50A7E1);//NS
+        drawCenteredString(gg, String.valueOf(tile.getoffsetZ()), 207, 63, 0xFF50A7E1);//WE
+        drawCenteredString(gg, String.valueOf(tile.getoffsetX()), 207, 97, 0xFF50A7E1);//DU
     }
 
     @Override
@@ -109,10 +109,10 @@ public class GuiAbsorptionHopper extends MGUScreen<ContainerAbsorptionHopper> {
 
     public int getModeColour(int index) {
         return switch (index) {
-            case 0 -> 16711680;
-            case 1 -> 5285857;
-            case 2 -> 16776960;
-            default -> 16776960;
+            case 0 -> 0xFFFF0000;
+            case 1 -> 0xFF50A7E1;
+            case 2 -> 0xFFFFFF00;
+            default -> 0xFFFFFF00;
         };
     }
 }

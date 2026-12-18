@@ -16,14 +16,14 @@ import org.joml.Vector3fc;
 import javax.annotation.Nonnull;
 import java.util.function.Consumer;
 
-public class TileSawStackItemRenderer implements NoDataSpecialModelRenderer {
+public class SawStackItemRenderer implements NoDataSpecialModelRenderer {
 
     private static final Identifier BASE_TEXTURE = RL.mgu("textures/tiles/saw_base.png");
     private static final Identifier BLADE_TEXTURE = RL.mgu("textures/tiles/saw_blade.png");
     private final ModelSawBase saw_base;
     private final ModelSawBlade saw_blade;
 
-    public TileSawStackItemRenderer(SpecialModelRenderer.BakingContext context) {
+    public SawStackItemRenderer(SpecialModelRenderer.BakingContext context) {
         saw_base = new ModelSawBase(context.entityModelSet().bakeLayer(ModelLayers.SAW_BASE));
         saw_blade = new ModelSawBlade(context.entityModelSet().bakeLayer(ModelLayers.SAW_BLADE));
     }
@@ -81,8 +81,8 @@ public class TileSawStackItemRenderer implements NoDataSpecialModelRenderer {
     public static class UnbakedCodec implements NoDataSpecialModelRenderer.Unbaked {
         public static final MapCodec<Unbaked> CODEC = MapCodec.unit(new UnbakedCodec());
         @Override
-        public TileSawStackItemRenderer bake(@Nonnull BakingContext context) {
-            return new TileSawStackItemRenderer(context);
+        public SawStackItemRenderer bake(@Nonnull BakingContext context) {
+            return new SawStackItemRenderer(context);
         }
 
         @Nonnull

@@ -1,4 +1,4 @@
-// 26.1.2	2026-12-16T09:15:11.6255173	Model Definitions - mob_grinding_utils
+// 26.1.2	2026-12-18T09:24:31.7435812	Model Definitions - mob_grinding_utils
 7741ec3e785a62979e7c4cd6dc9978cda0e42c82 assets/mob_grinding_utils/blockstates/absorption_hopper.json
 dd0d13f97f0f94be3e543c952801d89305df7a5f assets/mob_grinding_utils/blockstates/dark_oak_stone.json
 f11291805d1f5ba6dc234395a484ff8016d48713 assets/mob_grinding_utils/blockstates/delightful_dirt.json
@@ -13,7 +13,7 @@ afed731098edf808c749d54c674fb3c731c7c87a assets/mob_grinding_utils/blockstates/s
 bb381984f14a7e5f22f666902090cd5337645e05 assets/mob_grinding_utils/blockstates/wither_muffler.json
 f01d7cb8c6058e7fa7f50fe17df0f4c77332cecc assets/mob_grinding_utils/blockstates/xpsolidifier.json
 4d963221724f300b5d0534a3c48b9dc79ca699c3 assets/mob_grinding_utils/items/absorption_downgrade.json
-bb548775115c4668526f572d6f5f1e3db0326291 assets/mob_grinding_utils/items/absorption_hopper.json
+502e8a6fc95978ef2ffe0097fb77cec70c2688af assets/mob_grinding_utils/items/absorption_hopper.json
 65156b7104a92e41c38747daf4ef41603ae3ef09 assets/mob_grinding_utils/items/absorption_upgrade.json
 82be723d8f122b655d5799e61c11ca71af6f692c assets/mob_grinding_utils/items/dark_oak_stone.json
 da2a95fcb63bfd72e06742276028fe106022c239 assets/mob_grinding_utils/items/delightful_dirt.json

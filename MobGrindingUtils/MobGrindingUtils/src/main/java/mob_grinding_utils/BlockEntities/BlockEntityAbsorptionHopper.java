@@ -46,14 +46,32 @@ import java.util.Optional;
 
 
 public class BlockEntityAbsorptionHopper extends BlockEntity implements MenuProvider, BEGuiClickable {
-    public FluidStacksResourceHandler tank = new FluidStacksResourceHandler(1, 1000 *  16);
+    public FluidStacksResourceHandler tank = new FluidStacksResourceHandler(1, 1000 *  16){
+        @Override
+        protected void onContentsChanged(int index, FluidStack previousContents) {
+            super.onContentsChanged(index, previousContents);
+            BlockEntityAbsorptionHopper.this.setChanged();
+        }
+    };
     public ItemStacksResourceHandler upgradeHandler = new ItemStacksResourceHandler(1) {
         @Override
         public boolean isValid(int index, ItemResource resource) {
             return resource.getItem() instanceof ItemAbsorptionUpgrade;
         }
+
+        @Override
+        protected void onContentsChanged(int index, ItemStack previousContents) {
+            super.onContentsChanged(index, previousContents);
+            BlockEntityAbsorptionHopper.this.setChanged();
+        }
     };
-    public ItemStacksResourceHandler itemHandler = new ItemStacksResourceHandler(16);
+    public ItemStacksResourceHandler itemHandler = new ItemStacksResourceHandler(16) {
+        @Override
+        protected void onContentsChanged(int index, ItemStack previousContents) {
+            super.onContentsChanged(index, previousContents);
+            BlockEntityAbsorptionHopper.this.setChanged();
+        }
+    };
     public int prevTankAmount;
     public BlockEntityAbsorptionHopper(BlockPos pos, BlockState state) {
         super(ModBlocks.ABSORPTION_HOPPER.getTileEntityType(), pos, state);
@@ -137,9 +155,7 @@ public class BlockEntityAbsorptionHopper extends BlockEntity implements MenuProv
         offsetY = input.getIntOr("offsetY", 0);
         offsetZ = input.getIntOr("offsetZ", 0);
 
-        input.read("tank", FluidStack.CODEC)
-                .ifPresent(fluidStack -> tank.set(0, FluidResource.of(fluidStack.getFluid()), fluidStack.amount()));
-
+        input.child("tank").ifPresent(tank::deserialize);
         input.child("upgrade").ifPresent(upgradeHandler::deserialize);
         input.child("contents").ifPresent(itemHandler::deserialize);
     }
@@ -158,8 +174,7 @@ public class BlockEntityAbsorptionHopper extends BlockEntity implements MenuProv
         output.putInt("offsetY", offsetY);
         output.putInt("offsetZ", offsetZ);
 
-        output.store("tank", FluidStack.CODEC, tank.getResource(0).toStack(tank.getAmountAsInt(0)));
-
+        tank.serialize(output.child("tank"));
         upgradeHandler.serialize(output.child("upgrade"));
         itemHandler.serialize(output.child("contents"));
     }

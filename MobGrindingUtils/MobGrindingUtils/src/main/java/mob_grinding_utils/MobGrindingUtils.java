@@ -5,7 +5,7 @@ import mob_grinding_utils.attachments.MGUAttachments;
 import mob_grinding_utils.blocks.BlockSpikes;
 import mob_grinding_utils.client.ModelLayers;
 import mob_grinding_utils.client.RenderStateModifier;
-import mob_grinding_utils.client.render.TileSawStackItemRenderer;
+import mob_grinding_utils.client.render.SawStackItemRenderer;
 import mob_grinding_utils.components.MGUComponents;
 import mob_grinding_utils.components.MGUTooltipProvider;
 import mob_grinding_utils.config.ServerConfig;
@@ -202,7 +202,7 @@ public class MobGrindingUtils {
 	}
 
     private static void registerSpecialModels(final RegisterSpecialModelRendererEvent event) {
-        event.register(RL.mgu("item/saw_stack"), TileSawStackItemRenderer.UnbakedCodec.CODEC);
+        event.register(RL.mgu("item/saw_stack"), SawStackItemRenderer.UnbakedCodec.CODEC);
     }
 
 	private void playerConnected(final PlayerEvent.PlayerLoggedInEvent event) {

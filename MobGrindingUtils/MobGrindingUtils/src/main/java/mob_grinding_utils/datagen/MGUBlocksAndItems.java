@@ -8,7 +8,7 @@ import mob_grinding_utils.blocks.BlockDragonMuffler;
 import mob_grinding_utils.blocks.BlockSpikes;
 import mob_grinding_utils.blocks.BlockWitherMuffler;
 import mob_grinding_utils.blocks.BlockXPSolidifier;
-import mob_grinding_utils.client.render.TileSawStackItemRenderer;
+import mob_grinding_utils.client.render.SawStackItemRenderer;
 import mob_grinding_utils.util.RL;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
@@ -16,6 +16,7 @@ import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
+import net.minecraft.client.data.models.model.ItemModelUtils;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.renderer.item.SpecialModelWrapper;
 import net.minecraft.core.Direction;
@@ -104,7 +105,10 @@ public class MGUBlocksAndItems extends ModelProvider {
         simpleItem(items, ModItems.MONOCLE);
 
         blocks.itemModelOutput.accept(ModBlocks.SAW.getItem(),
-                new SpecialModelWrapper.Unbaked(RL.mgu("item/saw"), Optional.empty(), new TileSawStackItemRenderer.UnbakedCodec()));
+                new SpecialModelWrapper.Unbaked(RL.mgu("item/saw"), Optional.empty(), new SawStackItemRenderer.UnbakedCodec()));
+
+        blocks.itemModelOutput.accept(ModBlocks.ABSORPTION_HOPPER.getItem(),
+                ItemModelUtils.plainModel(RL.mgu("item/absorption_hopper")));
     }
 
     private void simpleItem(ItemModelGenerators items, Supplier<? extends Item> itemSupplier) {
