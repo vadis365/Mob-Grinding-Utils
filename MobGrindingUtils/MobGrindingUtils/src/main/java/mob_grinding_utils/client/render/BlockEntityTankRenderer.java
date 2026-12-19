@@ -26,18 +26,18 @@ import net.neoforged.neoforge.transfer.fluid.FluidResource;
 
 import javax.annotation.Nonnull;
 
-public class TileEntityTankRenderer implements BlockEntityRenderer<BlockEntityTank, TileEntityTankRenderer.TankRenderState> {
+public class BlockEntityTankRenderer implements BlockEntityRenderer<BlockEntityTank, BlockEntityTankRenderer.TankRenderState> {
     private static final Identifier TANK_TEXTURE = RL.mgu("textures/tiles/tank.png");
     private static final Identifier TANK_SINK_TEXTURE = RL.mgu("textures/tiles/tank_sink.png");
     private static final Identifier TANK_JUMBO_TEXTURE = RL.mgu("textures/tiles/tank_jumbo.png");
     private final ModelTankBlock tank_model;
 
-    public TileEntityTankRenderer(Context context) {
+    public BlockEntityTankRenderer(Context context) {
         tank_model = new ModelTankBlock(context.bakeLayer(ModelLayers.TANK));
     }
 
     @Override
-    public void submit(TileEntityTankRenderer.TankRenderState state, PoseStack poseStack, @Nonnull SubmitNodeCollector nodeCollector, @Nonnull CameraRenderState camera) {
+    public void submit(BlockEntityTankRenderer.TankRenderState state, PoseStack poseStack, @Nonnull SubmitNodeCollector nodeCollector, @Nonnull CameraRenderState camera) {
         poseStack.pushPose();
         poseStack.translate(0.5D, 1.5D, 0.5D);
         poseStack.scale(-0.9999F, -0.9999F, 0.9999F); //don't want to cull, but also don't want z-fighty nonsense

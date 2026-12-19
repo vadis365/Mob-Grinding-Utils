@@ -53,7 +53,7 @@ public class FluidContents implements MGUTooltipProvider {
     public void addToTooltip(@Nonnull Item.TooltipContext context, @Nonnull Consumer<Component> consumer, @Nonnull TooltipFlag flag, @Nonnull DataComponentGetter components) {
         if (!inner.isEmpty()) {
             int capacity = components.getOrDefault(MGUComponents.FLUID_CAPACITY, 0);
-            consumer.accept(Component.literal("Contains: " + inner.getHoverName()).withStyle(ChatFormatting.GREEN));
+            consumer.accept(Component.literal("Contains: " + inner.getHoverName().getString()).withStyle(ChatFormatting.GREEN));
             if(capacity > 0)
                 consumer.accept(Component.literal(String.format("%dMb / %dMb", inner.getAmount(), capacity)).withStyle(ChatFormatting.BLUE));
             else

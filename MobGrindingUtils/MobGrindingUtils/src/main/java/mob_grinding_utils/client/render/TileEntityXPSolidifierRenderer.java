@@ -135,7 +135,7 @@ public class TileEntityXPSolidifierRenderer implements BlockEntityRenderer<Block
         xMin = 0.015625F;
         zMin = 0.015625F;
         yMin = 0.015625F;
-        TileEntityTankRenderer.renderFluidCube(poseStack, nodeCollector, state.fluid, xMax, xMin, yMin, height, zMin, zMax, state.lightCoords);
+        BlockEntityTankRenderer.renderFluidCube(poseStack, nodeCollector, state.fluid, xMax, xMin, yMin, height, zMin, zMax, state.lightCoords);
         poseStack.popPose();
 
         if(state.ticks > 20F && state.ticks < 60 && state.hasMould) {
@@ -161,7 +161,7 @@ public class TileEntityXPSolidifierRenderer implements BlockEntityRenderer<Block
             xMin = 0.38F;
             zMin = 0.25F;
             yMin = 0.6875F;
-            TileEntityTankRenderer.renderFluidCube(poseStack, nodeCollector, state.fluid, xMax, xMin, yMin, 0.6875F + state.ticks * 0.000625F, zMin, zMax, state.lightCoords);
+            BlockEntityTankRenderer.renderFluidCube(poseStack, nodeCollector, state.fluid, xMax, xMin, yMin, 0.6875F + state.ticks * 0.000625F, zMin, zMax, state.lightCoords);
             poseStack.popPose();
         }
 

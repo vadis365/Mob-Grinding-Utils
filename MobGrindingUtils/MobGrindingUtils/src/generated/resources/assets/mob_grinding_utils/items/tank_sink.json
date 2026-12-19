@@ -1,6 +1,9 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "mob_grinding_utils:block/tank_sink"
+    "type": "minecraft:special",
+    "base": "mob_grinding_utils:item/tank_sink",
+    "model": {
+      "type": "mob_grinding_utils:item/tank_stack"
+    }
   }
 }

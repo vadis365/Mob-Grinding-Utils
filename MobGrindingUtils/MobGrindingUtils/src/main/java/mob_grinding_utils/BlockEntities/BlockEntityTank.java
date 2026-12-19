@@ -25,7 +25,14 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 public class BlockEntityTank extends BlockEntity {
-    public FluidStacksResourceHandler tank = new FluidStacksResourceHandler(1, 1000 *  32);
+    public FluidStacksResourceHandler tank = new FluidStacksResourceHandler(1, 1000 *  32)
+        {
+            @Override
+            protected void onContentsChanged(int index, FluidStack previousContents) {
+                super.onContentsChanged(index, previousContents);
+                BlockEntityTank.this.setChanged();
+            }
+        };
     public int prevTankAmount;
 
     public BlockEntityTank(BlockPos pos, BlockState state) {

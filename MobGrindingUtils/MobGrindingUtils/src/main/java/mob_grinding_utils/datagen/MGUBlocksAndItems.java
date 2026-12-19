@@ -8,7 +8,8 @@ import mob_grinding_utils.blocks.BlockDragonMuffler;
 import mob_grinding_utils.blocks.BlockSpikes;
 import mob_grinding_utils.blocks.BlockWitherMuffler;
 import mob_grinding_utils.blocks.BlockXPSolidifier;
-import mob_grinding_utils.client.render.SawStackItemRenderer;
+import mob_grinding_utils.client.render.StackSawItemRenderer;
+import mob_grinding_utils.client.render.StackTankItemRenderer;
 import mob_grinding_utils.util.RL;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
@@ -105,7 +106,16 @@ public class MGUBlocksAndItems extends ModelProvider {
         simpleItem(items, ModItems.MONOCLE);
 
         blocks.itemModelOutput.accept(ModBlocks.SAW.getItem(),
-                new SpecialModelWrapper.Unbaked(RL.mgu("item/saw"), Optional.empty(), new SawStackItemRenderer.UnbakedCodec()));
+                new SpecialModelWrapper.Unbaked(RL.mgu("item/saw"), Optional.empty(), new StackSawItemRenderer.UnbakedCodec()));
+
+        blocks.itemModelOutput.accept(ModBlocks.TANK.getItem(),
+                new SpecialModelWrapper.Unbaked(RL.mgu("item/tank"), Optional.empty(), new StackTankItemRenderer.UnbakedCodec()));
+
+        blocks.itemModelOutput.accept(ModBlocks.JUMBO_TANK.getItem(),
+                new SpecialModelWrapper.Unbaked(RL.mgu("item/jumbo_tank"), Optional.empty(), new StackTankItemRenderer.UnbakedCodec()));
+
+        blocks.itemModelOutput.accept(ModBlocks.TANK_SINK.getItem(),
+                new SpecialModelWrapper.Unbaked(RL.mgu("item/tank_sink"), Optional.empty(), new StackTankItemRenderer.UnbakedCodec()));
 
         blocks.itemModelOutput.accept(ModBlocks.ABSORPTION_HOPPER.getItem(),
                 ItemModelUtils.plainModel(RL.mgu("item/absorption_hopper")));

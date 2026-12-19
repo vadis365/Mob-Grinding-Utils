@@ -18,7 +18,7 @@ import org.joml.Vector3fc;
 import javax.annotation.Nonnull;
 import java.util.function.Consumer;
 
-public class TileXPSolidifierStackItemRenderer implements SpecialModelRenderer<TileTankStackItemRenderer.Data> {
+public class TileXPSolidifierStackItemRenderer implements SpecialModelRenderer<StackTankItemRenderer.Data> {
 
 	private static final Identifier TEXTURE = RL.mgu("textures/tiles/xp_solidifier_no_push.png");
 	private final ModelXPSolidifier xp_solidifier_model;
@@ -29,7 +29,7 @@ public class TileXPSolidifierStackItemRenderer implements SpecialModelRenderer<T
 	}
 
 	@Override
-    public void submit(TileTankStackItemRenderer.Data argument, @Nonnull PoseStack poseStack, @Nonnull SubmitNodeCollector nodeCollector, int lightCoords, int overlayCoords, boolean hasFoil, int outlineColor) {
+    public void submit(StackTankItemRenderer.Data argument, @Nonnull PoseStack poseStack, @Nonnull SubmitNodeCollector nodeCollector, int lightCoords, int overlayCoords, boolean hasFoil, int outlineColor) {
 		poseStack.pushPose();
 		poseStack.translate(0.5D, 1.5D, 0.5D);
 		poseStack.scale(-0.9999F, -0.9999F, 0.9999F);
@@ -54,7 +54,7 @@ public class TileXPSolidifierStackItemRenderer implements SpecialModelRenderer<T
 		xMin = 0.015625F;
 		zMin = 0.015625F;
 		yMin = 0.015625F;
-        TileEntityTankRenderer.renderFluidCube(poseStack, nodeCollector, argument.fluidStack().getFluid(), xMax, xMin, yMin, height, zMin, zMax, lightCoords);
+        BlockEntityTankRenderer.renderFluidCube(poseStack, nodeCollector, argument.fluidStack().getFluid(), xMax, xMin, yMin, height, zMin, zMax, lightCoords);
 		poseStack.popPose();
 	}
 
@@ -64,7 +64,7 @@ public class TileXPSolidifierStackItemRenderer implements SpecialModelRenderer<T
     }
 
     @Override
-    public TileTankStackItemRenderer.Data extractArgument(ItemStack stack) {
-        return new TileTankStackItemRenderer.Data(stack.getOrDefault(MGUComponents.FLUID, FluidContents.EMPTY).get(), stack.copy());
+    public StackTankItemRenderer.Data extractArgument(ItemStack stack) {
+        return new StackTankItemRenderer.Data(stack.getOrDefault(MGUComponents.FLUID, FluidContents.EMPTY).get(), stack.copy());
     }
 }

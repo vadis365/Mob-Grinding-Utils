@@ -1,6 +1,7 @@
 package mob_grinding_utils.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.serialization.MapCodec;
 import mob_grinding_utils.ModBlocks;
 import mob_grinding_utils.client.ModelLayers;
 import mob_grinding_utils.components.FluidContents;
@@ -21,7 +22,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.util.function.Consumer;
 
-public class TileTankStackItemRenderer implements SpecialModelRenderer<TileTankStackItemRenderer.Data> {
+public class StackTankItemRenderer implements SpecialModelRenderer<StackTankItemRenderer.Data> {
 
     private static final Identifier TANK_TEXTURE = RL.mgu("textures/tiles/tank.png");
     private static final Identifier TANK_SINK_TEXTURE = RL.mgu("textures/tiles/tank_sink.png");
@@ -29,7 +30,7 @@ public class TileTankStackItemRenderer implements SpecialModelRenderer<TileTankS
     private final ModelTankBlock tank_model;
     private FluidStack fluidStack;
 
-    public TileTankStackItemRenderer(SpecialModelRenderer.BakingContext context) {
+    public StackTankItemRenderer(SpecialModelRenderer.BakingContext context) {
         tank_model = new ModelTankBlock(context.entityModelSet().bakeLayer(ModelLayers.TANK));
     }
 
@@ -59,7 +60,7 @@ public class TileTankStackItemRenderer implements SpecialModelRenderer<TileTankS
         xMin = 0.015625F;
         zMin = 0.015625F;
         yMin = 0.015625F;
-        TileEntityTankRenderer.renderFluidCube(poseStack, nodeCollector, fluidStack.getFluid(), xMax, xMin, yMin, height, zMin, zMax, lightCoords);
+        BlockEntityTankRenderer.renderFluidCube(poseStack, nodeCollector, fluidStack.getFluid(), xMax, xMin, yMin, height, zMin, zMax, lightCoords);
         poseStack.popPose();
     }
 
@@ -78,4 +79,18 @@ public class TileTankStackItemRenderer implements SpecialModelRenderer<TileTankS
     }
 
     public record Data(FluidStack fluidStack, ItemStack item) {}
+
+    public record UnbakedCodec() implements SpecialModelRenderer.Unbaked<StackTankItemRenderer.Data> {
+        public static final MapCodec<SpecialModelRenderer.Unbaked<StackTankItemRenderer.Data>> CODEC = MapCodec.unit(new StackTankItemRenderer.UnbakedCodec());
+        @Override
+        public StackTankItemRenderer bake(@Nonnull BakingContext context) {
+            return new StackTankItemRenderer(context);
+        }
+
+        @Nonnull
+        @Override
+        public MapCodec<SpecialModelRenderer.Unbaked<StackTankItemRenderer.Data>> type() {
+            return CODEC;
+        }
+    }
 }
