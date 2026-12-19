@@ -5,6 +5,7 @@ import mob_grinding_utils.ModContainers;
 import mob_grinding_utils.items.ItemAbsorptionUpgrade;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -14,6 +15,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
 
 import javax.annotation.Nonnull;
+import java.util.List;
 
 public class ContainerAbsorptionHopper extends AbstractContainerMenu {
 
@@ -34,7 +36,12 @@ public class ContainerAbsorptionHopper extends AbstractContainerMenu {
                     if ($.getItem() instanceof ItemAbsorptionUpgrade upgrade)
                         return upgrade.isUpgrade() ? 6 : 3;
                     return 0;
-                }));
+                }) {
+            @Override
+            public List<Component> getEmptySlotTooltip() {
+                return List.of(Component.translatable("block.mob_grinding_utils.absorption_hopper.upgrade_slot"));
+            }
+        });
 
         for (j = 0; j < numRows; ++j)
             for (k = 0; k < 8; ++k)
@@ -95,24 +102,24 @@ public class ContainerAbsorptionHopper extends AbstractContainerMenu {
                 slot = this.slots.get(slotIndex);
                 slotstack = slot.getItem();
 
-                if (!slotstack.isEmpty() && slotstack.getItem() == stack.getItem() && stack.getDamageValue() == slotstack.getDamageValue() && ItemStack.isSameItemSameComponents(stack, slotstack) && slotstack.getCount() < slot.getMaxStackSize()) {
-                    int mergedStackSize = stack.getCount() + Math.min(slotstack.getCount(), slot.getMaxStackSize());
+                if (!slotstack.isEmpty() && slotstack.getItem() == stack.getItem() && stack.getDamageValue() == slotstack.getDamageValue() && ItemStack.isSameItemSameComponents(stack, slotstack) && slotstack.getCount() < slot.getMaxStackSize(stack)) {
+                    int mergedStackSize = stack.getCount() + Math.min(slotstack.getCount(), slot.getMaxStackSize(stack));
 
-                    if (mergedStackSize <= stack.getMaxStackSize() && mergedStackSize <= slot.getMaxStackSize()) {
+                    if (mergedStackSize <= stack.getMaxStackSize() && mergedStackSize <= slot.getMaxStackSize(stack)) {
                         stack.setCount(0);
                         slotstack.setCount(mergedStackSize);
                         slot.setChanged();
                         merged = true;
-                    } else if (slotstack.getCount() < stack.getMaxStackSize() && slotstack.getCount() < slot.getMaxStackSize()) {
-                        if (slot.getMaxStackSize() >= stack.getMaxStackSize()) {
+                    } else if (slotstack.getCount() < stack.getMaxStackSize() && slotstack.getCount() < slot.getMaxStackSize(stack)) {
+                        if (slot.getMaxStackSize(stack) >= stack.getMaxStackSize()) {
                             stack.shrink(stack.getMaxStackSize() - slotstack.getCount());
                             slotstack.setCount(stack.getMaxStackSize());
                             slot.setChanged();
                             merged = true;
                         }
-                        else if (slot.getMaxStackSize() < stack.getMaxStackSize()) {
-                            stack.shrink(slot.getMaxStackSize() - slotstack.getCount());
-                            slotstack.setCount(slot.getMaxStackSize());
+                        else if (slot.getMaxStackSize(stack) < stack.getMaxStackSize()) {
+                            stack.shrink(slot.getMaxStackSize(stack) - slotstack.getCount());
+                            slotstack.setCount(slot.getMaxStackSize(stack));
                             slot.setChanged();
                             merged = true;
                         }
@@ -135,10 +142,10 @@ public class ContainerAbsorptionHopper extends AbstractContainerMenu {
             while (!reverseDirection && slotIndex < endIndex || reverseDirection && slotIndex >= startIndex) {
                 slot = this.slots.get(slotIndex);
                 slotstack = slot.getItem();
-                if (slotstack.isEmpty() && slot.mayPlace(stack) && slot.getMaxStackSize() < stack.getCount()) {
+                if (slotstack.isEmpty() && slot.mayPlace(stack) && slot.getMaxStackSize(stack) < stack.getCount()) {
                     ItemStack copy = stack.copy();
-                    copy.setCount(slot.getMaxStackSize());
-                    stack.shrink(slot.getMaxStackSize());
+                    copy.setCount(slot.getMaxStackSize(stack));
+                    stack.shrink(slot.getMaxStackSize(stack));
                     slot.set(copy);
                     slot.setChanged();
                     merged = true;

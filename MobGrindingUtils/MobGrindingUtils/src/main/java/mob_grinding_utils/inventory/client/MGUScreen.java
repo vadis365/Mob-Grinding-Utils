@@ -1,5 +1,6 @@
 package mob_grinding_utils.inventory.client;
 
+import mob_grinding_utils.inventory.server.EmptySlotTooltip;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -24,6 +25,14 @@ public class MGUScreen<T extends AbstractContainerMenu> extends AbstractContaine
     @Override
     protected void extractLabels(GuiGraphicsExtractor gg, int mouseX, int mouseY) {
         gg.text(font, getTitle(), imageWidth / 2 - font.width(getTitle()) / 2, 6, 4210752, false);
+    }
+
+    @Override
+    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+        super.extractTooltip(graphics, mouseX, mouseY);
+        if (hoveredSlot != null && !hoveredSlot.hasItem() && hoveredSlot instanceof EmptySlotTooltip tooltip) {
+            graphics.setComponentTooltipForNextFrame(font, tooltip.getEmptySlotTooltip(), mouseX, mouseY);
+        }
     }
 
     protected void drawCenteredString(GuiGraphicsExtractor gg, Component text, int x, int y, int color) {

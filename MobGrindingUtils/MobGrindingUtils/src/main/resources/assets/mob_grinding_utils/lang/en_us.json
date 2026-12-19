@@ -95,6 +95,7 @@
   "block.mob_grinding_utils.absorption_hopper.tooltip_4": "Range is increased by Absorption Radius Upgrades.",
   "block.mob_grinding_utils.absorption_hopper.tooltip_5": "Area of Effect can be toggled in it's gui.",
   "block.mob_grinding_utils.absorption_hopper.tooltip_6": "Position can be offset in it's gui.",
+  "block.mob_grinding_utils.absorption_hopper.upgrade_slot": "Radius Upgrades/Downgrades",
 
   "block.mob_grinding_utils.spikes.tooltip_1": "Basic spikes - will also drop Mob's XP.",
   "block.mob_grinding_utils.spikes.tooltip_2": "Mobs killed by spikes DO NOT count as Player Kills.",
