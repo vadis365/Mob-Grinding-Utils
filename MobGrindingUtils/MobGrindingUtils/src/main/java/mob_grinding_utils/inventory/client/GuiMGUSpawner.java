@@ -48,21 +48,21 @@ public class GuiMGUSpawner extends MGUScreen<ContainerMGUSpawner> {
 
     @Override
     protected void extractLabels(@Nonnull GuiGraphicsExtractor gg, int mouseX, int mouseY) {
-        gg.text(font, title, 8, imageHeight - 220, 4210752, false);
+        gg.text(font, title, 8, imageHeight - 220, 0xFF404040, false);
 
-        gg.text(font, Component.translatable("block.mob_grinding_utils.absorption_hopper_d_u"), 102, 14, 4210752, false);
+        gg.text(font, Component.translatable("block.mob_grinding_utils.absorption_hopper_d_u"), 102, 14, 0xFF404040, false);
 
-        gg.text(font, Component.translatable("block.mob_grinding_utils.absorption_hopper_n_s"), 102, 48, 4210752, false);
-        gg.text(font, Component.translatable("block.mob_grinding_utils.absorption_hopper_w_e"), 102, 82, 4210752, false);
+        gg.text(font, Component.translatable("block.mob_grinding_utils.absorption_hopper_n_s"), 102, 48, 0xFF404040, false);
+        gg.text(font, Component.translatable("block.mob_grinding_utils.absorption_hopper_w_e"), 102, 82, 0xFF404040, false);
 
-        drawCenteredString(gg, !tile.showRenderBox ? "Show Area" : "Hide Area", 135, 117, 14737632);
+        drawCenteredString(gg, !tile.showRenderBox ? "Show Area" : "Hide Area", 135, 117, 0xFFE0E0E0, true);
 
         if(tile.getProgress() > 0)
-            drawCenteredString(gg, "Attempting Spawn", 52, 98, 4210752);
+            drawCenteredString(gg, "Attempting Spawn", 52, 98, 0xFF404040, false);
 
-        drawCenteredString(gg, String.valueOf(tile.getoffsetY()), 135, 29, 5285857);//NS
-        drawCenteredString(gg, String.valueOf(tile.getoffsetZ()), 135, 63, 5285857);//WE
-        drawCenteredString(gg, String.valueOf(tile.getoffsetX()), 135, 97, 5285857);//DU
+        drawCenteredString(gg, String.valueOf(tile.getOffsetY()), 135, 29, 0xFF50A7E1, false);//NS
+        drawCenteredString(gg, String.valueOf(tile.getOffsetZ()), 135, 63, 0xFF50A7E1, false);//WE
+        drawCenteredString(gg, String.valueOf(tile.getOffsetX()), 135, 97, 0xFF50A7E1, false);//DU
     }
 
     @Override

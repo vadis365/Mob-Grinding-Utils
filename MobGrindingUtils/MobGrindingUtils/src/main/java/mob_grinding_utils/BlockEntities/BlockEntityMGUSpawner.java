@@ -42,7 +42,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class BlockEntityMGUSpawner extends BlockEntity implements MenuProvider, BEGuiClickable {
-
 	public int spawning_progress = 0;
 	public int MAX_SPAWNING_TIME = 100;
 	public boolean isOn = false;
@@ -51,12 +50,23 @@ public class BlockEntityMGUSpawner extends BlockEntity implements MenuProvider, 
         @Override
         public boolean isValid(int slot, @Nonnull ItemResource stack) {
             return stack.getItem() instanceof SpawnEggItem;
-        }};
+        }
+        @Override
+        protected void onContentsChanged(int index, ItemStack previousContents) {
+            super.onContentsChanged(index, previousContents);
+            BlockEntityMGUSpawner.this.setChanged();
+        }
+    };
 	public ItemStacksResourceHandler fuelSlot = new ItemStacksResourceHandler(1) {
 		@Override
 		public boolean isValid(int slot, @Nonnull ItemResource stack) {
 			return stack.getItem() == ModItems.SOLID_XP_BABY.get();
 		}
+        @Override
+        protected void onContentsChanged(int index, ItemStack previousContents) {
+            super.onContentsChanged(index, previousContents);
+            BlockEntityMGUSpawner.this.setChanged();
+        }
 	};
     public ItemStacksResourceHandler upgrades = new ItemStacksResourceHandler(3) {
         @Override
@@ -67,6 +77,11 @@ public class BlockEntityMGUSpawner extends BlockEntity implements MenuProvider, 
                 case 2 -> stack.getItem() == ModItems.XP_SOLIDIFIER_UPGRADE.get();
                 default -> false;
             };
+        }
+        @Override
+        protected void onContentsChanged(int index, ItemStack previousContents) {
+            super.onContentsChanged(index, previousContents);
+            BlockEntityMGUSpawner.this.setChanged();
         }
     };
 
@@ -179,28 +194,28 @@ public class BlockEntityMGUSpawner extends BlockEntity implements MenuProvider, 
 	public void toggleOffset(int direction) {
 		switch (direction) {
 			case 1:
-				if (getoffsetY() >= -1 - getHeightModifierAmount())
-					offsetY = getoffsetY() - 1;
+				if (getOffsetY() >= -1 - getHeightModifierAmount())
+					offsetY = getOffsetY() - 1;
 				break;
 			case 2:
-				if (getoffsetY() <= 1 + getHeightModifierAmount())
-					offsetY = getoffsetY() + 1;
+				if (getOffsetY() <= 1 + getHeightModifierAmount())
+					offsetY = getOffsetY() + 1;
 				break;
 			case 3:
-				if (getoffsetZ() >= -1 - getWidthModifierAmount())
-					offsetZ = getoffsetZ() - 1;
+				if (getOffsetZ() >= -1 - getWidthModifierAmount())
+					offsetZ = getOffsetZ() - 1;
 				break;
 			case 4:
-				if (getoffsetZ() <= 1 + getWidthModifierAmount())
-					offsetZ = getoffsetZ() + 1;
+				if (getOffsetZ() <= 1 + getWidthModifierAmount())
+					offsetZ = getOffsetZ() + 1;
 				break;
 			case 5:
-				if (getoffsetX() >= -1 - getWidthModifierAmount())
-					offsetX = getoffsetX() - 1;
+				if (getOffsetX() >= -1 - getWidthModifierAmount())
+					offsetX = getOffsetX() - 1;
 				break;
 			case 6:
-				if (getoffsetX() <= 1 + getWidthModifierAmount())
-					offsetX = getoffsetX() + 1;
+				if (getOffsetX() <= 1 + getWidthModifierAmount())
+					offsetX = getOffsetX() + 1;
 				break;
 		}
 		setChanged();
@@ -223,49 +238,49 @@ public class BlockEntityMGUSpawner extends BlockEntity implements MenuProvider, 
 	}
 
 	private boolean hasWidthUpgrade() {
-		return !upgrades.getResource(1).isEmpty() && upgrades.getResource(1).is(ModItems.SPAWNER_UPGRADE_WIDTH.get());
+		return !upgrades.getResource(0).isEmpty() && upgrades.getResource(0).is(ModItems.SPAWNER_UPGRADE_WIDTH.get());
 	}
 
 	public int getWidthModifierAmount() {
-		return hasWidthUpgrade() ? upgrades.getAmountAsInt(1) : 0;
+		return hasWidthUpgrade() ? upgrades.getAmountAsInt(0) : 0;
 	}
 
 	private boolean hasHeightUpgrade() {
-		return !upgrades.getResource(2).isEmpty() && upgrades.getResource(2).is(ModItems.SPAWNER_UPGRADE_HEIGHT.get());
+		return !upgrades.getResource(1).isEmpty() && upgrades.getResource(1).is(ModItems.SPAWNER_UPGRADE_HEIGHT.get());
 	}
 
 	public int getHeightModifierAmount() {
-		return hasHeightUpgrade() ? upgrades.getAmountAsInt(2) : 0;
+		return hasHeightUpgrade() ? upgrades.getAmountAsInt(1) : 0;
 	}
 
 	private boolean hasSpeedUpgrade() {
-		return !upgrades.getResource(3).isEmpty() && upgrades.getResource(3).is(ModItems.XP_SOLIDIFIER_UPGRADE.get());
+		return !upgrades.getResource(2).isEmpty() && upgrades.getResource(2).is(ModItems.XP_SOLIDIFIER_UPGRADE.get());
 	}
 
 	public int getSpeedModifierAmount() {
-		return hasSpeedUpgrade() ? upgrades.getAmountAsInt(3) : 0;
+		return hasSpeedUpgrade() ? upgrades.getAmountAsInt(2) : 0;
 	}
 
 	public AABB getAABBWithModifiers() {
 		double x = getBlockPos().getX() + 0.5D;
 		double y = getBlockPos().getY() + 0.5D;
 		double z = getBlockPos().getZ() + 0.5D;
-		return new AABB(x - 1.5D - getWidthModifierAmount(), y - 0.5D - getHeightModifierAmount(), z - 1.5D - getWidthModifierAmount(), x + 1.5D + getWidthModifierAmount(), y + 0.5D + getHeightModifierAmount(), z + 1.5D + getWidthModifierAmount()).move(getoffsetX(), getoffsetY(), getoffsetZ());
+		return new AABB(x - 1.5D - getWidthModifierAmount(), y - 0.5D - getHeightModifierAmount(), z - 1.5D - getWidthModifierAmount(), x + 1.5D + getWidthModifierAmount(), y + 0.5D + getHeightModifierAmount(), z + 1.5D + getWidthModifierAmount()).move(getOffsetX(), getOffsetY(), getOffsetZ());
 	}
     
 	public AABB getAABBForRender() {
-		return new AABB(- 1D - getWidthModifierAmount(), - 0D - getHeightModifierAmount(), - 1D - getWidthModifierAmount(), 2D + getWidthModifierAmount(), 1D + getHeightModifierAmount(), 2D + getWidthModifierAmount()).move(getoffsetX(), getoffsetY(), getoffsetZ());
+		return new AABB(- 1D - getWidthModifierAmount(), - 0D - getHeightModifierAmount(), - 1D - getWidthModifierAmount(), 2D + getWidthModifierAmount(), 1D + getHeightModifierAmount(), 2D + getWidthModifierAmount()).move(getOffsetX(), getOffsetY(), getOffsetZ());
 	}
 
-	public int getoffsetX() {
+	public int getOffsetX() {
 		return Math.max(- 2 - getWidthModifierAmount(), Math.min(offsetX, 2 + getWidthModifierAmount()));
 	}
 
-	public int getoffsetY() {
+	public int getOffsetY() {
 		return Math.max(- 1 - getHeightModifierAmount(), Math.min(offsetY, 1 + getHeightModifierAmount()));
 	}
 
-	public int getoffsetZ() {
+	public int getOffsetZ() {
 		return Math.max(- 2 - getWidthModifierAmount(), Math.min(offsetZ, 2 + getWidthModifierAmount()));
 	}
 

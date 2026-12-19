@@ -35,10 +35,10 @@ public class MGUScreen<T extends AbstractContainerMenu> extends AbstractContaine
         }
     }
 
-    protected void drawCenteredString(GuiGraphicsExtractor gg, Component text, int x, int y, int color) {
-        gg.text(font, text, x - font.width(text) / 2, y, color, false);
+    protected void drawCenteredString(GuiGraphicsExtractor gg, Component text, int x, int y, int color, boolean shadow) {
+        gg.text(font, text, x - font.width(text) / 2, y, color, shadow);
     }
-    protected void drawCenteredString(GuiGraphicsExtractor gg, String text, int x, int y, int color) {
-        gg.text(font, text, x - font.width(text) / 2, y, color, false);
+    protected void drawCenteredString(GuiGraphicsExtractor gg, String text, int x, int y, int color, boolean shadow) {
+        gg.text(font, text, x - font.width(text) / 2, y, color, shadow);
     }
 }

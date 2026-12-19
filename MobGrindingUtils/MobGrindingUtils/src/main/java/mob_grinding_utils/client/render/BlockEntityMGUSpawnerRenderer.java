@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import mob_grinding_utils.BlockEntities.BlockEntityMGUSpawner;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Context;
@@ -18,9 +19,9 @@ import net.minecraft.world.phys.Vec3;
 
 import javax.annotation.Nonnull;
 
-public class TileEntityMGUSpawnerRenderer implements BlockEntityRenderer<BlockEntityMGUSpawner, TileEntityMGUSpawnerRenderer.MGUSpawnerRenderState> {
+public class BlockEntityMGUSpawnerRenderer implements BlockEntityRenderer<BlockEntityMGUSpawner, BlockEntityMGUSpawnerRenderer.MGUSpawnerRenderState> {
 
-    public TileEntityMGUSpawnerRenderer(Context context) {
+    public BlockEntityMGUSpawnerRenderer(Context context) {
     }
 
     @Override
@@ -58,7 +59,7 @@ public class TileEntityMGUSpawnerRenderer implements BlockEntityRenderer<BlockEn
 
     @Override
     public MGUSpawnerRenderState createRenderState() {
-        return null;
+        return new MGUSpawnerRenderState();
     }
 
     @Override
@@ -70,8 +71,10 @@ public class TileEntityMGUSpawnerRenderer implements BlockEntityRenderer<BlockEn
         state.partialTicks = partialTicks;
         state.hasSpawnEggItem = blockEntity.hasSpawnEggItem();
         Entity entityToRender = blockEntity.getEntityToRender();
-        if (entityToRender != null)
+        if (entityToRender != null && blockEntity.getLevel() != null) {
             state.entityToRender = Minecraft.getInstance().getEntityRenderDispatcher().extractEntity(entityToRender, partialTicks);
+            state.entityToRender.lightCoords = LevelRenderer.getLightCoords(blockEntity.getLevel(), blockEntity.getBlockPos().above());
+        }
         state.shouldRender = blockEntity.isOn && state.hasSpawnEggItem && entityToRender != null;
     }
 

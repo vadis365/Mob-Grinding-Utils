@@ -28,7 +28,7 @@ public class ModelLayers {
         event.registerBlockEntityRenderer(ModBlocks.TANK_SINK.getTileEntityType(), BlockEntityTankRenderer::new);
         event.registerBlockEntityRenderer(ModBlocks.JUMBO_TANK.getTileEntityType(), BlockEntityTankRenderer::new);
         event.registerBlockEntityRenderer(ModBlocks.XPSOLIDIFIER.getTileEntityType(), TileEntityXPSolidifierRenderer::new);
-        event.registerBlockEntityRenderer(ModBlocks.ENTITY_SPAWNER.getTileEntityType(), TileEntityMGUSpawnerRenderer::new);
+        event.registerBlockEntityRenderer(ModBlocks.ENTITY_SPAWNER.getTileEntityType(), BlockEntityMGUSpawnerRenderer::new);
     }
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(SAW_BASE, ModelSawBase::createBodyLayer);

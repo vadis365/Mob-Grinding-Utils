@@ -49,19 +49,19 @@ public class ContainerMGUSpawner extends AbstractContainerMenu {
                 .builder(tile.fuelSlot, 0, 44, 76)
                 .itemFilter(i -> i.getItem() == ModItems.SOLID_XP_BABY.get())
                 .maxItems(64).build());
-        ////Upgrade Area Width
+        //Upgrade Area Width
         this.addSlot(RestrictedHandlerSlot
-                .builder(tile.inputSlots, 1, 8, 112)
+                .builder(tile.upgrades, 0, 8, 112)
                 .itemFilter(i -> i.getItem() == ModItems.SPAWNER_UPGRADE_WIDTH.get())
                 .maxItems(5).build());
         //Upgrade Area Height
         this.addSlot(RestrictedHandlerSlot
-                .builder(tile.inputSlots, 2, 44, 112)
+                .builder(tile.upgrades, 1, 44, 112)
                 .itemFilter(i -> i.getItem() == ModItems.SPAWNER_UPGRADE_HEIGHT.get())
                 .maxItems(5).build());
         //Upgrade Speed
         this.addSlot(RestrictedHandlerSlot
-                .builder(tile.inputSlots, 3, 80, 112)
+                .builder(tile.upgrades, 2, 80, 112)
                 .itemFilter(i -> i.getItem() == ModItems.XP_SOLIDIFIER_UPGRADE.get())
                 .maxItems(5).build());
 

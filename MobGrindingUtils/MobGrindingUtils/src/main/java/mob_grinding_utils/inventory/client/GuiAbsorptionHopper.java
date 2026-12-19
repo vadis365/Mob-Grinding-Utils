@@ -90,15 +90,15 @@ public class GuiAbsorptionHopper extends MGUScreen<ContainerAbsorptionHopper> {
         EnumStatus WEST = tile.getSideStatus(Direction.WEST);
         EnumStatus EAST = tile.getSideStatus(Direction.EAST);
 
-        drawCenteredString(gg, DOWN.getSerializedName(), 58, 21, getModeColour(DOWN.ordinal()));
-        drawCenteredString(gg, UP.getSerializedName(), 58, 38, getModeColour(UP.ordinal()));
-        drawCenteredString(gg, NORTH.getSerializedName(), 58, 55, getModeColour(NORTH.ordinal()));
-        drawCenteredString(gg, SOUTH.getSerializedName(), 133, 21, getModeColour(SOUTH.ordinal()));
-        drawCenteredString(gg, WEST.getSerializedName(), 133, 38, getModeColour(WEST.ordinal()));
-        drawCenteredString(gg, EAST.getSerializedName(), 133, 55, getModeColour(EAST.ordinal()));
-        drawCenteredString(gg, String.valueOf(tile.getOffsetY()), 207, 29, 0xFF50A7E1);//NS
-        drawCenteredString(gg, String.valueOf(tile.getOffsetZ()), 207, 63, 0xFF50A7E1);//WE
-        drawCenteredString(gg, String.valueOf(tile.getOffsetX()), 207, 97, 0xFF50A7E1);//DU
+        drawCenteredString(gg, DOWN.getSerializedName(), 58, 21, getModeColour(DOWN.ordinal()), false);
+        drawCenteredString(gg, UP.getSerializedName(), 58, 38, getModeColour(UP.ordinal()), false);
+        drawCenteredString(gg, NORTH.getSerializedName(), 58, 55, getModeColour(NORTH.ordinal()), false);
+        drawCenteredString(gg, SOUTH.getSerializedName(), 133, 21, getModeColour(SOUTH.ordinal()), false);
+        drawCenteredString(gg, WEST.getSerializedName(), 133, 38, getModeColour(WEST.ordinal()), false);
+        drawCenteredString(gg, EAST.getSerializedName(), 133, 55, getModeColour(EAST.ordinal()), false);
+        drawCenteredString(gg, String.valueOf(tile.getOffsetY()), 207, 29, 0xFF50A7E1, false);//NS
+        drawCenteredString(gg, String.valueOf(tile.getOffsetZ()), 207, 63, 0xFF50A7E1, false);//WE
+        drawCenteredString(gg, String.valueOf(tile.getOffsetX()), 207, 97, 0xFF50A7E1, false);//DU
     }
 
     @Override
