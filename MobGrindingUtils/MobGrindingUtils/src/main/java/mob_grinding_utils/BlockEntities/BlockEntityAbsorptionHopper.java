@@ -211,30 +211,31 @@ public class BlockEntityAbsorptionHopper extends BlockEntity implements MenuProv
     }
 
     public void toggleOffset(int direction) {
+        int modifierAmount = Math.abs(getModifierAmount());
         switch (direction) {
             case 7:
-                if (getoffsetY() >= -3 - getModifierAmount())
-                    offsetY = getoffsetY() - 1;
+                if (getOffsetY() >= -3 - modifierAmount)
+                    offsetY = getOffsetY() - 1;
                 break;
             case 8:
-                if (getoffsetY() <= 3 + getModifierAmount())
-                    offsetY = getoffsetY() + 1;
+                if (getOffsetY() <= 3 + modifierAmount)
+                    offsetY = getOffsetY() + 1;
                 break;
             case 9:
-                if (getoffsetZ() >= -3 - getModifierAmount())
-                    offsetZ = getoffsetZ() - 1;
+                if (getOffsetZ() >= - 3 - modifierAmount)
+                    offsetZ = getOffsetZ() - 1;
                 break;
             case 10:
-                if (getoffsetZ() <= 3 + getModifierAmount())
-                    offsetZ = getoffsetZ() + 1;
+                if (getOffsetZ() <= 3 + modifierAmount)
+                    offsetZ = getOffsetZ() + 1;
                 break;
             case 11:
-                if (getoffsetX() >= -3 - getModifierAmount())
-                    offsetX = getoffsetX() - 1;
+                if (getOffsetX() >= -3 - modifierAmount)
+                    offsetX = getOffsetX() - 1;
                 break;
             case 12:
-                if (getoffsetX() <= 3 + getModifierAmount())
-                    offsetX = getoffsetX() + 1;
+                if (getOffsetX() <= 3 + modifierAmount)
+                    offsetX = getOffsetX() + 1;
                 break;
         }
         setChanged();
@@ -371,23 +372,27 @@ public class BlockEntityAbsorptionHopper extends BlockEntity implements MenuProv
         double x = getBlockPos().getX() + 0.5D;
         double y = getBlockPos().getY() + 0.5D;
         double z = getBlockPos().getZ() + 0.5D;
-        return new AABB(x - 3.5D - getModifierAmount(), y - 3.5D - getModifierAmount(), z - 3.5D - getModifierAmount(), x + 3.5D + getModifierAmount(), y + 3.5D + getModifierAmount(), z + 3.5D + getModifierAmount()).move(getoffsetX(), getoffsetY(), getoffsetZ());
+        int radiusModifier = getModifierAmount();
+        return new AABB(x - 3.5D - radiusModifier, y - 3.5D - radiusModifier, z - 3.5D - radiusModifier, x + 3.5D + radiusModifier, y + 3.5D + radiusModifier, z + 3.5D + radiusModifier).move(getOffsetX(), getOffsetY(), getOffsetZ());
     }
 
     public AABB getAABBForRender() {
-        return new AABB(- 3D - getModifierAmount(), - 3D - getModifierAmount(), - 3D - getModifierAmount(), 4D + getModifierAmount(), 4D + getModifierAmount(), 4D + getModifierAmount()).move(getoffsetX(), getoffsetY(), getoffsetZ());
+        return new AABB(- 3D - getModifierAmount(), - 3D - getModifierAmount(), - 3D - getModifierAmount(), 4D + getModifierAmount(), 4D + getModifierAmount(), 4D + getModifierAmount()).move(getOffsetX(), getOffsetY(), getOffsetZ());
     }
 
-    public int getoffsetX() {
-        return Math.max(- 4 - getModifierAmount(), Math.min(offsetX, 4 + getModifierAmount()));
+    public int getOffsetX() {
+        int modifierAmount = Math.abs(getModifierAmount());
+        return Math.max(- 4 - modifierAmount, Math.min(offsetX, 4 + modifierAmount));
     }
 
-    public int getoffsetY() {
-        return Math.max(- 4 - getModifierAmount(), Math.min(offsetY, 4 + getModifierAmount()));
+    public int getOffsetY() {
+        int modifierAmount = Math.abs(getModifierAmount());
+        return Math.max(- 4 - modifierAmount, Math.min(offsetY, 4 + modifierAmount));
     }
 
-    public int getoffsetZ() {
-        return Math.max(- 4 - getModifierAmount(), Math.min(offsetZ, 4 + getModifierAmount()));
+    public int getOffsetZ() {
+        int modifierAmount = Math.abs(getModifierAmount());
+        return Math.max(- 4 - modifierAmount, Math.min(offsetZ, 4 + modifierAmount));
     }
 
     private boolean hasUpgrade() {

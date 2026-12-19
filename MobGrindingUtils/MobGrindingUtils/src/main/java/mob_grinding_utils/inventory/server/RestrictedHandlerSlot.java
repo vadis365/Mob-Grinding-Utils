@@ -5,36 +5,53 @@ import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
 import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
 
 import javax.annotation.Nonnull;
+import java.util.function.Function;
 import java.util.function.Predicate;
 
 public class RestrictedHandlerSlot extends ResourceHandlerSlot {
     Predicate<ItemStack> item;
-    int maxItems;
+    Function<ItemStack, Integer> maxItemsFunction;
 
-    public RestrictedHandlerSlot(ItemStacksResourceHandler itemHandler, int index, int xPosition, int yPosition, Predicate<ItemStack> itemStackPredicate, int max) {
+    public RestrictedHandlerSlot(ItemStacksResourceHandler itemHandler, int index, int xPosition, int yPosition, Predicate<ItemStack> itemStackPredicate, Function<ItemStack, Integer> maxItemsFunction) {
         super(itemHandler, itemHandler::set, index, xPosition, yPosition);
         item = itemStackPredicate;
-        maxItems = max;
+        this.maxItemsFunction = maxItemsFunction;
     }
-    public RestrictedHandlerSlot(ItemStacksResourceHandler itemHandler, int index, int xPosition, int yPosition, int maxItems) {
+
+    public RestrictedHandlerSlot(ItemStacksResourceHandler itemHandler, int index, int xPosition, int yPosition, Predicate<ItemStack> itemStackPredicate, int maxItems) {
         super(itemHandler, itemHandler::set, index, xPosition, yPosition);
-        this.maxItems = maxItems;
+        item = itemStackPredicate;
+        this.maxItemsFunction = $ -> maxItems;
+    }
+
+
+    public RestrictedHandlerSlot(ItemStacksResourceHandler itemHandler, int index, int xPosition, int yPosition, Function<ItemStack, Integer> maxItemsFunction) {
+        super(itemHandler, itemHandler::set, index, xPosition, yPosition);
+        this.maxItemsFunction = maxItemsFunction;
         item = $ -> true;
     }
 
-    @Override
+    public RestrictedHandlerSlot(ItemStacksResourceHandler itemHandler, int index, int xPosition, int yPosition, int maxItems) {
+        super(itemHandler, itemHandler::set, index, xPosition, yPosition);
+        this.maxItemsFunction = $ -> maxItems;
+        item = $ -> true;
+    }
+
+
+
+        @Override
     public boolean mayPlace(@Nonnull ItemStack stack) {
         return item.test(stack);
     }
 
     @Override
     public int getMaxStackSize(@Nonnull ItemStack stack) {
-        return maxItems;
+        return maxItemsFunction.apply(stack);
     }
 
     @Override
     public int getMaxStackSize() {
-        return maxItems;
+        return maxItemsFunction.apply(ItemStack.EMPTY);
     }
 
 

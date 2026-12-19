@@ -96,9 +96,9 @@ public class GuiAbsorptionHopper extends MGUScreen<ContainerAbsorptionHopper> {
         drawCenteredString(gg, SOUTH.getSerializedName(), 133, 21, getModeColour(SOUTH.ordinal()));
         drawCenteredString(gg, WEST.getSerializedName(), 133, 38, getModeColour(WEST.ordinal()));
         drawCenteredString(gg, EAST.getSerializedName(), 133, 55, getModeColour(EAST.ordinal()));
-        drawCenteredString(gg, String.valueOf(tile.getoffsetY()), 207, 29, 0xFF50A7E1);//NS
-        drawCenteredString(gg, String.valueOf(tile.getoffsetZ()), 207, 63, 0xFF50A7E1);//WE
-        drawCenteredString(gg, String.valueOf(tile.getoffsetX()), 207, 97, 0xFF50A7E1);//DU
+        drawCenteredString(gg, String.valueOf(tile.getOffsetY()), 207, 29, 0xFF50A7E1);//NS
+        drawCenteredString(gg, String.valueOf(tile.getOffsetZ()), 207, 63, 0xFF50A7E1);//WE
+        drawCenteredString(gg, String.valueOf(tile.getOffsetX()), 207, 97, 0xFF50A7E1);//DU
     }
 
     @Override

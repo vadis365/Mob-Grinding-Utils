@@ -29,7 +29,12 @@ public class ContainerAbsorptionHopper extends AbstractContainerMenu {
         int i = (numRows - 4) * 18;
         int j;
         int k;
-        addSlot(new RestrictedHandlerSlot(hopper.upgradeHandler, 0, 134, 72, $ -> $.getItem() instanceof ItemAbsorptionUpgrade, 6));
+        addSlot(new RestrictedHandlerSlot(hopper.upgradeHandler, 0, 134, 72, $ -> $.getItem() instanceof ItemAbsorptionUpgrade,
+                $ -> {
+                    if ($.getItem() instanceof ItemAbsorptionUpgrade upgrade)
+                        return upgrade.isUpgrade() ? 6 : 3;
+                    return 0;
+                }));
 
         for (j = 0; j < numRows; ++j)
             for (k = 0; k < 8; ++k)
