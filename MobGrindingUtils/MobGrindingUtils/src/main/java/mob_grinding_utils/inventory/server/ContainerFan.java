@@ -27,9 +27,16 @@ public class ContainerFan extends AbstractContainerMenu {
 		fan = (BlockEntityFan) tile;
 
 		int i = (numRows - 4) * 18;
-		addSlot(new RestrictedHandlerSlot(fan.upgrades, 0, 44, 18, $ -> $.is(ModItems.FAN_UPGRADE_WIDTH), 3));
-		addSlot(new RestrictedHandlerSlot(fan.upgrades, 1, 80, 18, $ -> $.is(ModItems.FAN_UPGRADE_HEIGHT), 3));
-		addSlot(new RestrictedHandlerSlot(fan.upgrades, 2, 116, 18, $ -> $.is(ModItems.FAN_UPGRADE_SPEED), 10));
+		addSlot(RestrictedHandlerSlot
+                .builder(fan.upgrades, 0, 44, 18)
+                .itemFilter($ -> $.is(ModItems.FAN_UPGRADE_WIDTH))
+                .maxItems(3).build());
+		addSlot(RestrictedHandlerSlot
+                .builder(fan.upgrades, 1, 80, 18)
+                .itemFilter($ -> $.is(ModItems.FAN_UPGRADE_HEIGHT))
+                .maxItems(3).build());
+		addSlot(RestrictedHandlerSlot.builder(fan.upgrades, 2, 116, 18).itemFilter($ -> $.is(ModItems.FAN_UPGRADE_SPEED))
+                .maxItems(10).build());
 
 		for (int j = 0; j < 3; j++)
 			for (int k = 0; k < 9; k++)

@@ -50,9 +50,15 @@ public class ContainerXPSolidifier extends AbstractContainerMenu {
             return false;
         };
         //Mould
-        this.addSlot(new RestrictedHandlerSlot(tile.inputSlots, 0, 62, 36, mouldPredicate, 1 ));
+        this.addSlot(RestrictedHandlerSlot
+                .builder(tile.inputSlots, 0, 62, 36)
+                .itemFilter(mouldPredicate)
+                .maxItems(1).build());
         //Upgrade
-        this.addSlot(new RestrictedHandlerSlot(tile.inputSlots, 1, 26, 72, i -> i.getItem() == ModItems.XP_SOLIDIFIER_UPGRADE.get(), 9));
+        this.addSlot(RestrictedHandlerSlot
+                .builder(tile.inputSlots, 1, 26, 72)
+                .itemFilter(i -> i.getItem() == ModItems.XP_SOLIDIFIER_UPGRADE.get())
+                .maxItems(9).build());
         //Output
         this.addSlot(new SlotSolidifierOutput(tile.outputSlot, 0, 130, 36, this));
 

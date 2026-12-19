@@ -40,15 +40,30 @@ public class ContainerMGUSpawner extends AbstractContainerMenu {
         int originY = 143;
 
         //Egg
-        this.addSlot(new RestrictedHandlerSlot(tile.inputSlots, 0, 44, 22, $ -> $.getItem() instanceof SpawnEggItem, 1));
+        this.addSlot(RestrictedHandlerSlot
+                .builder(tile.inputSlots, 0, 44, 22)
+                .itemFilter($ -> $.getItem() instanceof SpawnEggItem)
+                .maxItems(1).build());
         //Fuel
-        this.addSlot(new RestrictedHandlerSlot(tile.fuelSlot, 0, 44, 76, i -> i.getItem() == ModItems.SOLID_XP_BABY.get(), 64));
+        this.addSlot(RestrictedHandlerSlot
+                .builder(tile.fuelSlot, 0, 44, 76)
+                .itemFilter(i -> i.getItem() == ModItems.SOLID_XP_BABY.get())
+                .maxItems(64).build());
         ////Upgrade Area Width
-        this.addSlot(new RestrictedHandlerSlot(tile.inputSlots, 1, 8, 112, i -> i.getItem() == ModItems.SPAWNER_UPGRADE_WIDTH.get(), 5));
+        this.addSlot(RestrictedHandlerSlot
+                .builder(tile.inputSlots, 1, 8, 112)
+                .itemFilter(i -> i.getItem() == ModItems.SPAWNER_UPGRADE_WIDTH.get())
+                .maxItems(5).build());
         //Upgrade Area Height
-        this.addSlot(new RestrictedHandlerSlot(tile.inputSlots, 2, 44, 112, i -> i.getItem() == ModItems.SPAWNER_UPGRADE_HEIGHT.get(), 5));
+        this.addSlot(RestrictedHandlerSlot
+                .builder(tile.inputSlots, 2, 44, 112)
+                .itemFilter(i -> i.getItem() == ModItems.SPAWNER_UPGRADE_HEIGHT.get())
+                .maxItems(5).build());
         //Upgrade Speed
-        this.addSlot(new RestrictedHandlerSlot(tile.inputSlots, 3, 80, 112, i -> i.getItem() == ModItems.XP_SOLIDIFIER_UPGRADE.get(), 5));
+        this.addSlot(RestrictedHandlerSlot
+                .builder(tile.inputSlots, 3, 80, 112)
+                .itemFilter(i -> i.getItem() == ModItems.XP_SOLIDIFIER_UPGRADE.get())
+                .maxItems(5).build());
 
         //Player Inventory
         for (int row = 0; row < 3; row++) {

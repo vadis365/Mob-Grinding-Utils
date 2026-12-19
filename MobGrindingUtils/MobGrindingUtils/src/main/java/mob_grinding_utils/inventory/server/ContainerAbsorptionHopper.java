@@ -15,7 +15,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
 
 import javax.annotation.Nonnull;
-import java.util.List;
 
 public class ContainerAbsorptionHopper extends AbstractContainerMenu {
 
@@ -31,17 +30,12 @@ public class ContainerAbsorptionHopper extends AbstractContainerMenu {
         int i = (numRows - 4) * 18;
         int j;
         int k;
-        addSlot(new RestrictedHandlerSlot(hopper.upgradeHandler, 0, 134, 72, $ -> $.getItem() instanceof ItemAbsorptionUpgrade,
-                $ -> {
+        addSlot(new RestrictedHandlerSlot.Builder(hopper.upgradeHandler, 0, 134, 72).itemFilter($ -> $.getItem() instanceof ItemAbsorptionUpgrade)
+                .maxItems($ -> {
                     if ($.getItem() instanceof ItemAbsorptionUpgrade upgrade)
                         return upgrade.isUpgrade() ? 6 : 3;
                     return 0;
-                }) {
-            @Override
-            public List<Component> getEmptySlotTooltip() {
-                return List.of(Component.translatable("block.mob_grinding_utils.absorption_hopper.upgrade_slot"));
-            }
-        });
+                }).emptySlotTooltip(Component.translatable("block.mob_grinding_utils.absorption_hopper.upgrade_slot")).build());
 
         for (j = 0; j < numRows; ++j)
             for (k = 0; k < 8; ++k)

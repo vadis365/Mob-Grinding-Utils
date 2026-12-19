@@ -29,12 +29,12 @@ public class ContainerSaw extends AbstractContainerMenu {
 		saw = (BlockEntitySaw) tile;
 		int i = (numRows - 4) * 18;
 
-		addSlot(new RestrictedHandlerSlot(saw.upgradeHandler, 0, 18, 18, $ -> $.is(ModItems.SAW_UPGRADE_SHARPNESS), ServerConfig.MASHER_MAX_UPGRADES.get()));
-		addSlot(new RestrictedHandlerSlot(saw.upgradeHandler, 1, 43, 18, $ -> $.is(ModItems.SAW_UPGRADE_LOOTING), ServerConfig.MASHER_MAX_UPGRADES.get()));
-		addSlot(new RestrictedHandlerSlot(saw.upgradeHandler, 2, 68, 18, $ -> $.is(ModItems.SAW_UPGRADE_FIRE), ServerConfig.MASHER_MAX_UPGRADES.get()));
-		addSlot(new RestrictedHandlerSlot(saw.upgradeHandler, 3, 93, 18, $ -> $.is(ModItems.SAW_UPGRADE_SMITE), ServerConfig.MASHER_MAX_UPGRADES.get()));
-		addSlot(new RestrictedHandlerSlot(saw.upgradeHandler, 4, 118, 18, $ -> $.is(ModItems.SAW_UPGRADE_ARTHROPOD), ServerConfig.MASHER_MAX_UPGRADES.get()));
-		addSlot(new RestrictedHandlerSlot(saw.upgradeHandler, 5, 143, 18, $ -> $.is(ModItems.SAW_UPGRADE_BEHEADING), ServerConfig.MASHER_MAX_UPGRADES.get()));
+		addSlot(RestrictedHandlerSlot.builder(saw.upgradeHandler, 0, 18, 18).itemFilter($ -> $.is(ModItems.SAW_UPGRADE_SHARPNESS)).maxItems(ServerConfig.MASHER_MAX_UPGRADES.get()).build());
+		addSlot(RestrictedHandlerSlot.builder(saw.upgradeHandler, 1, 43, 18).itemFilter($ -> $.is(ModItems.SAW_UPGRADE_LOOTING)).maxItems(ServerConfig.MASHER_MAX_UPGRADES.get()).build());
+		addSlot(RestrictedHandlerSlot.builder(saw.upgradeHandler, 2, 68, 18).itemFilter($ -> $.is(ModItems.SAW_UPGRADE_FIRE)).maxItems(ServerConfig.MASHER_MAX_UPGRADES.get()).build());
+		addSlot(RestrictedHandlerSlot.builder(saw.upgradeHandler, 3, 93, 18).itemFilter($ -> $.is(ModItems.SAW_UPGRADE_SMITE)).maxItems(ServerConfig.MASHER_MAX_UPGRADES.get()).build());
+		addSlot(RestrictedHandlerSlot.builder(saw.upgradeHandler, 4, 118, 18).itemFilter($ -> $.is(ModItems.SAW_UPGRADE_ARTHROPOD)).maxItems(ServerConfig.MASHER_MAX_UPGRADES.get()).build());
+		addSlot(RestrictedHandlerSlot.builder(saw.upgradeHandler, 5, 143, 18).itemFilter($ -> $.is(ModItems.SAW_UPGRADE_BEHEADING)).maxItems(ServerConfig.MASHER_MAX_UPGRADES.get()).build());
 
 		for (int j = 0; j < 3; j++)
 			for (int k = 0; k < 9; k++)
