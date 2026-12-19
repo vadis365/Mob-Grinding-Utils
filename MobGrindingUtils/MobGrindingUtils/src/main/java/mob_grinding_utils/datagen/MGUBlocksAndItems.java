@@ -1,6 +1,7 @@
 package mob_grinding_utils.datagen;
 
 import com.google.common.collect.ImmutableSet;
+import mob_grinding_utils.MGUBlockReg;
 import mob_grinding_utils.ModBlocks;
 import mob_grinding_utils.ModItems;
 import mob_grinding_utils.Reference;
@@ -23,6 +24,7 @@ import net.minecraft.client.renderer.item.SpecialModelWrapper;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.data.DataGenerator;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
@@ -117,8 +119,13 @@ public class MGUBlocksAndItems extends ModelProvider {
         blocks.itemModelOutput.accept(ModBlocks.TANK_SINK.getItem(),
                 new SpecialModelWrapper.Unbaked(RL.mgu("item/tank_sink"), Optional.empty(), new StackTankItemRenderer.UnbakedCodec()));
 
-        blocks.itemModelOutput.accept(ModBlocks.ABSORPTION_HOPPER.getItem(),
-                ItemModelUtils.plainModel(RL.mgu("item/absorption_hopper")));
+        existingBlockItem(blocks, ModBlocks.ABSORPTION_HOPPER, RL.mgu("item/absorption_hopper"));
+        existingBlockItem(blocks, ModBlocks.XP_TAP, RL.mgu("item/xp_tap"));
+    }
+
+    private void existingBlockItem(BlockModelGenerators blocks, MGUBlockReg<?,?,?> blockItem, Identifier identifier) {
+        blocks.itemModelOutput.accept(blockItem.getItem(),
+                ItemModelUtils.plainModel(identifier));
     }
 
     private void simpleItem(ItemModelGenerators items, Supplier<? extends Item> itemSupplier) {
