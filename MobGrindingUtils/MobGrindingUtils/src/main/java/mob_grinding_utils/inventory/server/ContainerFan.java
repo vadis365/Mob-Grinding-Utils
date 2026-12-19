@@ -35,8 +35,10 @@ public class ContainerFan extends AbstractContainerMenu {
                 .builder(fan.upgrades, 1, 80, 18)
                 .itemFilter($ -> $.is(ModItems.FAN_UPGRADE_HEIGHT))
                 .maxItems(3).build());
-		addSlot(RestrictedHandlerSlot.builder(fan.upgrades, 2, 116, 18).itemFilter($ -> $.is(ModItems.FAN_UPGRADE_SPEED))
-                .maxItems(10).build());
+		addSlot(RestrictedHandlerSlot.builder(fan.upgrades, 2, 116, 18)
+                .itemFilter($ -> ($.is(ModItems.FAN_UPGRADE_SPEED) || $.is(ModItems.FAN_DOWNGRADE_SLOW)))
+                .maxItems($ -> $.is(ModItems.FAN_UPGRADE_SPEED) ? 10 : 4)
+                .build());
 
 		for (int j = 0; j < 3; j++)
 			for (int k = 0; k < 9; k++)
@@ -65,7 +67,7 @@ public class ContainerFan extends AbstractContainerMenu {
 				if (stack1.getItem() == ModItems.FAN_UPGRADE_HEIGHT.get())
 					if (!moveItemStackTo(stack1, 1, 2, false))
 						return ItemStack.EMPTY;
-				if (stack1.getItem() == ModItems.FAN_UPGRADE_SPEED.get())
+				if (stack1.is(ModItems.FAN_UPGRADE_SPEED.get()) || stack1.is(ModItems.FAN_DOWNGRADE_SLOW.get()))
 					if (!moveItemStackTo(stack1, 2, 3, false))
 						return ItemStack.EMPTY;
 			} else if (!moveItemStackTo(stack1, 3, slots.size(), false))
@@ -98,24 +100,24 @@ public class ContainerFan extends AbstractContainerMenu {
 				slot = this.slots.get(slotIndex);
 				slotstack = slot.getItem();
 
-				if (!slotstack.isEmpty() && slotstack.getItem() == stack.getItem() && stack.getDamageValue() == slotstack.getDamageValue() && ItemStack.isSameItemSameComponents(stack, slotstack) && slotstack.getCount() < slot.getMaxStackSize()) {
-					int mergedStackSize = stack.getCount() + Math.min(slotstack.getCount(), slot.getMaxStackSize());
+				if (!slotstack.isEmpty() && slotstack.getItem() == stack.getItem() && stack.getDamageValue() == slotstack.getDamageValue() && ItemStack.isSameItemSameComponents(stack, slotstack) && slotstack.getCount() < slot.getMaxStackSize(stack)) {
+					int mergedStackSize = stack.getCount() + Math.min(slotstack.getCount(), slot.getMaxStackSize(stack));
 
-					if (mergedStackSize <= stack.getMaxStackSize() && mergedStackSize <= slot.getMaxStackSize()) {
+					if (mergedStackSize <= stack.getMaxStackSize() && mergedStackSize <= slot.getMaxStackSize(stack)) {
 						stack.setCount(0);
 						slotstack.setCount(mergedStackSize);
 						slot.setChanged();
 						merged = true;
-					} else if (slotstack.getCount() < stack.getMaxStackSize() && slotstack.getCount() < slot.getMaxStackSize()) {
-						if (slot.getMaxStackSize() >= stack.getMaxStackSize()) {
+					} else if (slotstack.getCount() < stack.getMaxStackSize() && slotstack.getCount() < slot.getMaxStackSize(stack)) {
+						if (slot.getMaxStackSize(stack) >= stack.getMaxStackSize()) {
 							stack.shrink(stack.getMaxStackSize() - slotstack.getCount());
 							slotstack.setCount(stack.getMaxStackSize());
 							slot.setChanged();
 							merged = true;
 						}
-						else if (slot.getMaxStackSize() < stack.getMaxStackSize()) {
-							stack.shrink(slot.getMaxStackSize() - slotstack.getCount());
-							slotstack.setCount(slot.getMaxStackSize());
+						else if (slot.getMaxStackSize(stack) < stack.getMaxStackSize()) {
+							stack.shrink(slot.getMaxStackSize(stack) - slotstack.getCount());
+							slotstack.setCount(slot.getMaxStackSize(stack));
 							slot.setChanged();
 							merged = true;
 						}
@@ -138,10 +140,10 @@ public class ContainerFan extends AbstractContainerMenu {
 			while (!reverseDirection && slotIndex < endIndex || reverseDirection && slotIndex >= startIndex) {
 				slot = this.slots.get(slotIndex);
 				slotstack = slot.getItem();
-				if (slotstack.isEmpty() && slot.mayPlace(stack) && slot.getMaxStackSize() < stack.getCount()) {
+				if (slotstack.isEmpty() && slot.mayPlace(stack) && slot.getMaxStackSize(stack) < stack.getCount()) {
 					ItemStack copy = stack.copy();
-					copy.setCount(slot.getMaxStackSize());
-					stack.shrink(slot.getMaxStackSize());
+					copy.setCount(slot.getMaxStackSize(stack));
+					stack.shrink(slot.getMaxStackSize(stack));
 					slot.set(copy);
 					slot.setChanged();
 					merged = true;

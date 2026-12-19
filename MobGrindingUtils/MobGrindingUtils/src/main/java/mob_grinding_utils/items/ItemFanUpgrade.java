@@ -12,7 +12,7 @@ import java.util.function.Consumer;
 
 public class ItemFanUpgrade extends Item {
 	public enum UpgradeType {
-		WIDTH, HEIGHT, SPEED
+		WIDTH, HEIGHT, SPEED, SLOW
 	}
 	public final UpgradeType upgradeType;
 
@@ -23,12 +23,12 @@ public class ItemFanUpgrade extends Item {
 
 	@Override
 	public void appendHoverText(@Nonnull ItemStack stack, @Nonnull TooltipContext context, @Nonnull TooltipDisplay display, @Nonnull Consumer<Component> builder, @Nonnull TooltipFlag tooltipFlag) {
-		if (upgradeType == UpgradeType.WIDTH)
-			builder.accept(Component.translatable("tooltip.fanupgrade_width").withStyle(ChatFormatting.YELLOW));
-		if (upgradeType == UpgradeType.HEIGHT)
-            builder.accept(Component.translatable("tooltip.fanupgrade_height").withStyle(ChatFormatting.YELLOW));
-		if (upgradeType == UpgradeType.SPEED)
-            builder.accept(Component.translatable("tooltip.fanupgrade_distance").withStyle(ChatFormatting.YELLOW));
+        builder.accept(switch(upgradeType) {
+            case WIDTH -> Component.translatable("tooltip.fanupgrade_width").withStyle(ChatFormatting.YELLOW);
+            case HEIGHT -> Component.translatable("tooltip.fanupgrade_height").withStyle(ChatFormatting.YELLOW);
+            case SPEED -> Component.translatable("tooltip.fanupgrade_distance").withStyle(ChatFormatting.YELLOW);
+            case SLOW -> Component.translatable("tooltip.fandowngrade_distance").withStyle(ChatFormatting.YELLOW);
+        });
 	}
 
 }

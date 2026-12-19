@@ -50,6 +50,7 @@
   "item.mob_grinding_utils.fan_upgrade_width": "Mob Fan Width Upgrade",
   "item.mob_grinding_utils.fan_upgrade_height": "Mob Fan Height Upgrade",
   "item.mob_grinding_utils.fan_upgrade_speed": "Mob Fan Distance Upgrade",
+  "item.mob_grinding_utils.fan_downgrade_speed": "Mob Fan Distance Downgrade",
   "item.mob_grinding_utils.absorption_upgrade": "Absorption Radius Upgrade",
   "item.mob_grinding_utils.absorption_downgrade": "Absorption Radius Downgrade",
   "item.mob_grinding_utils.saw_upgrade_sharpness": "Mob Masher Upgrade Sharpness",
@@ -156,6 +157,7 @@
   "tooltip.fanupgrade_width": "Width Modifier: +1. Max of 3.",
   "tooltip.fanupgrade_height": "Height Modifier: +1. Max of 3.",
   "tooltip.fanupgrade_distance": "Distance Modifier: +1. Max of 10.",
+  "tooltip.fandowngrade_distance": "Distance Modifier: -1. Min of 1.",
 
   "tooltip.chickenfeed_1": "Feed to Chickens.",
   "tooltip.chickenfeed_2": "Single use for the Chicken...",

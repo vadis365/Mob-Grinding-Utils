@@ -83,6 +83,7 @@ public class MGUBlocksAndItems extends ModelProvider {
         simpleItem(items, ModItems.ABSORPTION_UPGRADE);
         simpleItem(items, ModItems.FAN_UPGRADE_HEIGHT);
         simpleItem(items, ModItems.FAN_UPGRADE_SPEED);
+        simpleItem(items, ModItems.FAN_DOWNGRADE_SLOW);
         simpleItem(items, ModItems.FAN_UPGRADE_WIDTH);
         simpleItem(items, ModItems.SPAWNER_UPGRADE_HEIGHT);
         simpleItem(items, ModItems.SPAWNER_UPGRADE_WIDTH);

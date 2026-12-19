@@ -48,8 +48,22 @@ public class BlockEntityFan extends BlockEntity implements MenuProvider, BEGuiCl
             return switch (index) {
                 case 0 -> resource.is(ModItems.FAN_UPGRADE_WIDTH.get());
                 case 1 -> resource.is(ModItems.FAN_UPGRADE_HEIGHT.get());
-                case 2 -> resource.is(ModItems.FAN_UPGRADE_SPEED.get());
+                case 2 -> (resource.is(ModItems.FAN_UPGRADE_SPEED.get()) || resource.is(ModItems.FAN_DOWNGRADE_SLOW.get()));
                 default -> resource.getItem() instanceof ItemFanUpgrade;
+            };
+        }
+
+        @Override
+        protected int getCapacity(int index, @Nonnull ItemResource resource) {
+            return switch (index) {
+                case 0, 1 -> 3;
+                case 2 -> {
+                    if (resource.is(ModItems.FAN_UPGRADE_SPEED.get()))
+                        yield 10;
+                    else
+                        yield 4;
+                }
+                default -> 0;
             };
         }
 
@@ -87,7 +101,14 @@ public class BlockEntityFan extends BlockEntity implements MenuProvider, BEGuiCl
     }
 
     public int getSpeedModifier() {
-        return hasSpeedUpgrade() ? upgrades.getAmountAsInt(2) : 0;
+        if (hasSpeedUpgrade()) {
+            int count = upgrades.getAmountAsInt(2);
+            if (upgrades.getResource(2).is(ModItems.FAN_UPGRADE_SPEED.get()))
+                return count;
+            else if (upgrades.getResource(2).is(ModItems.FAN_DOWNGRADE_SLOW.get()))
+                return -count;
+        }
+        return 0;
     }
 
     public void setAABBWithModifiers() {
@@ -205,7 +226,7 @@ public class BlockEntityFan extends BlockEntity implements MenuProvider, BEGuiCl
     }
 
     private boolean hasSpeedUpgrade() {
-        return !upgrades.getResource(2).isEmpty() && upgrades.getResource(2).is(ModItems.FAN_UPGRADE_SPEED.get());
+        return !upgrades.getResource(2).isEmpty() && (upgrades.getResource(2).is(ModItems.FAN_UPGRADE_SPEED.get()) || upgrades.getResource(2).is(ModItems.FAN_DOWNGRADE_SLOW.get()));
     }
 
     @Override

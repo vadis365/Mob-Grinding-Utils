@@ -1,4 +1,4 @@
-// 26.1.2	2026-12-18T22:55:51.8883636	Model Definitions - mob_grinding_utils
+// 26.1.2	2026-12-19T14:55:32.2561584	Model Definitions - mob_grinding_utils
 7741ec3e785a62979e7c4cd6dc9978cda0e42c82 assets/mob_grinding_utils/blockstates/absorption_hopper.json
 dd0d13f97f0f94be3e543c952801d89305df7a5f assets/mob_grinding_utils/blockstates/dark_oak_stone.json
 f11291805d1f5ba6dc234395a484ff8016d48713 assets/mob_grinding_utils/blockstates/delightful_dirt.json
@@ -24,6 +24,7 @@ c0baa81736da3c5eafe74aadf365eafe6591cb3e assets/mob_grinding_utils/items/ender_i
 a3323a5607f06f53dcae0d63d07ca69b114b9b2a assets/mob_grinding_utils/items/entity_conveyor.json
 c98f1696efe721cdbe073206dfdb85aa5e4abd0f assets/mob_grinding_utils/items/entity_spawner.json
 46595f42a89a2304e7f2c6d1012abbbd2784b1b6 assets/mob_grinding_utils/items/fan.json
+93576442749a01e5306646982439922988348735 assets/mob_grinding_utils/items/fan_downgrade_slow.json
 91a3cdc8e4b8fe8bb0d29c9b16308524cc6a3d3b assets/mob_grinding_utils/items/fan_upgrade_height.json
 6ee5a8455a0e774f0818e2a96d51cd1d8112e4f0 assets/mob_grinding_utils/items/fan_upgrade_speed.json
 4d57947cb6a3e630f71af2638777c78ff1a3218a assets/mob_grinding_utils/items/fan_upgrade_width.json
@@ -61,6 +62,7 @@ c1b4febbcf45e026f938d5ea06887de7c784a017 assets/mob_grinding_utils/items/xp_soli
 000ebb23964f045fe18246323f909981625de328 assets/mob_grinding_utils/items/xp_tap.json
 3a7db88be6ae79696ca2b165be0eb3057ceddcda assets/mob_grinding_utils/models/item/absorption_downgrade.json
 ae1c233bf97c6b5f4f50d1367e75b6f959dae501 assets/mob_grinding_utils/models/item/absorption_upgrade.json
+a47a8cafebbcce8738d06569c4250b2088940323 assets/mob_grinding_utils/models/item/fan_downgrade_slow.json
 a806b132a7fe013ee863fee7ab90109dd285859c assets/mob_grinding_utils/models/item/fan_upgrade_height.json
 53287f855ceb02c39c5135cd8eb3bd6cd7feb427 assets/mob_grinding_utils/models/item/fan_upgrade_speed.json
 0a7cbda28885138c5fd795011fbc1ee72cf6927d assets/mob_grinding_utils/models/item/fan_upgrade_width.json

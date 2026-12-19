@@ -403,7 +403,7 @@ public class BlockEntityAbsorptionHopper extends BlockEntity implements MenuProv
         if (hasUpgrade()) {
             int count = upgradeHandler.getAmountAsInt(0);
             if (upgradeHandler.getResource(0).getItem() instanceof ItemAbsorptionUpgrade upgrade)
-                return upgrade.isUpgrade() ? count : -count; //TODO MAaaayyybeeee
+                return upgrade.isUpgrade() ? count : -count;
         }
         return 0;
     }
