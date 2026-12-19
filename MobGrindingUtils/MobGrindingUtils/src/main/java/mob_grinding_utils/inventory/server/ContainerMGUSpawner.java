@@ -1,10 +1,12 @@
 package mob_grinding_utils.inventory.server;
 
+import mob_grinding_utils.BlockEntities.BlockEntityMGUSpawner;
 import mob_grinding_utils.ModContainers;
 import mob_grinding_utils.ModItems;
-import mob_grinding_utils.BlockEntities.BlockEntityMGUSpawner;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -43,27 +45,37 @@ public class ContainerMGUSpawner extends AbstractContainerMenu {
         this.addSlot(RestrictedHandlerSlot
                 .builder(tile.inputSlots, 0, 44, 22)
                 .itemFilter($ -> $.getItem() instanceof SpawnEggItem)
-                .maxItems(1).build());
+                .maxItems(1)
+                .emptySlotTooltip(Component.translatable("block.mob_grinding_utils.entity_spawner.egg_slot").withStyle(style -> style.withColor(ChatFormatting.GRAY)))
+                .build());
         //Fuel
         this.addSlot(RestrictedHandlerSlot
                 .builder(tile.fuelSlot, 0, 44, 76)
                 .itemFilter(i -> i.getItem() == ModItems.SOLID_XP_BABY.get())
-                .maxItems(64).build());
+                .maxItems(64)
+                .emptySlotTooltip(Component.translatable("item.mob_grinding_utils.solid_xp_baby").withStyle(style -> style.withColor(ChatFormatting.GRAY)))
+                .build());
         //Upgrade Area Width
         this.addSlot(RestrictedHandlerSlot
                 .builder(tile.upgrades, 0, 8, 112)
                 .itemFilter(i -> i.getItem() == ModItems.SPAWNER_UPGRADE_WIDTH.get())
-                .maxItems(5).build());
+                .maxItems(5)
+                .emptySlotTooltip(Component.translatable("item.mob_grinding_utils.spawner_upgrade_width").withStyle(style -> style.withColor(ChatFormatting.GRAY)))
+                .build());
         //Upgrade Area Height
         this.addSlot(RestrictedHandlerSlot
                 .builder(tile.upgrades, 1, 44, 112)
                 .itemFilter(i -> i.getItem() == ModItems.SPAWNER_UPGRADE_HEIGHT.get())
-                .maxItems(5).build());
+                .maxItems(5)
+                .emptySlotTooltip(Component.translatable("item.mob_grinding_utils.spawner_upgrade_height").withStyle(style -> style.withColor(ChatFormatting.GRAY)))
+                .build());
         //Upgrade Speed
         this.addSlot(RestrictedHandlerSlot
                 .builder(tile.upgrades, 2, 80, 112)
                 .itemFilter(i -> i.getItem() == ModItems.XP_SOLIDIFIER_UPGRADE.get())
-                .maxItems(5).build());
+                .maxItems(5)
+                .emptySlotTooltip(Component.translatable("item.mob_grinding_utils.xp_solidifier_upgrade").withStyle(style -> style.withColor(ChatFormatting.GRAY)))
+                .build());
 
         //Player Inventory
         for (int row = 0; row < 3; row++) {
