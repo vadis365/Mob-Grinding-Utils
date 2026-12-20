@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "mob_grinding_utils:item/fan_downgrade_slow"
+    "layer0": "mob_grinding_utils:item/fan_downgrade_speed"
   }
 }

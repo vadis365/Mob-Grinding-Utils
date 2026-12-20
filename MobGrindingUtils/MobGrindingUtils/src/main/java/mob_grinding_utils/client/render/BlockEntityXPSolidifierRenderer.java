@@ -27,13 +27,13 @@ import net.neoforged.neoforge.transfer.fluid.FluidResource;
 
 import javax.annotation.Nonnull;
 
-public class TileEntityXPSolidifierRenderer implements BlockEntityRenderer<BlockEntityXPSolidifier, TileEntityXPSolidifierRenderer.XPSolidifierRenderState> {
+public class BlockEntityXPSolidifierRenderer implements BlockEntityRenderer<BlockEntityXPSolidifier, BlockEntityXPSolidifierRenderer.XPSolidifierRenderState> {
     private static final Identifier TEXTURE = RL.mgu("textures/tiles/xp_solidifier.png");
     private static final Identifier TEXTURE_NO_PUSH = RL.mgu("textures/tiles/xp_solidifier_no_push.png");
     private final ModelXPSolidifier xp_solidifier_model;
     private final ItemModelResolver itemModelRenderer;
 
-    public TileEntityXPSolidifierRenderer(Context context) {
+    public BlockEntityXPSolidifierRenderer(Context context) {
         xp_solidifier_model = new ModelXPSolidifier(context.bakeLayer(ModelLayers.XPSOLIDIFIER));
         itemModelRenderer = context.itemModelResolver();
     }

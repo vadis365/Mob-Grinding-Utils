@@ -1,6 +1,9 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "mob_grinding_utils:block/xpsolidifier"
+    "type": "minecraft:special",
+    "base": "mob_grinding_utils:item/xpsolidifier",
+    "model": {
+      "type": "mob_grinding_utils:item/xp_solidifier_stack"
+    }
   }
 }

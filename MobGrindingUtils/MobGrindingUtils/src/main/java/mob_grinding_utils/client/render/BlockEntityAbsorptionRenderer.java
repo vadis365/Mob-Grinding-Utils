@@ -22,12 +22,12 @@ import net.minecraft.world.phys.Vec3;
 
 import javax.annotation.Nonnull;
 
-public class TileEntityAbsorptionRenderer implements BlockEntityRenderer<BlockEntityAbsorptionHopper, TileEntityAbsorptionRenderer.AHRenderState> {
+public class BlockEntityAbsorptionRenderer implements BlockEntityRenderer<BlockEntityAbsorptionHopper, BlockEntityAbsorptionRenderer.AHRenderState> {
     private static final Identifier ITEM_TEXTURE = RL.mgu("textures/tiles/absorption_hopper_connects_items.png");
     private static final Identifier FLUID_TEXTURE = RL.mgu("textures/tiles/absorption_hopper_connects_fluids.png");
     private final ModelAHConnect connectionModel;
 
-    public TileEntityAbsorptionRenderer(Context context) {
+    public BlockEntityAbsorptionRenderer(Context context) {
         connectionModel = new ModelAHConnect(context.bakeLayer(ModelLayers.ABSORPTION_HOPPER));
     }
 

@@ -11,6 +11,7 @@ import mob_grinding_utils.blocks.BlockWitherMuffler;
 import mob_grinding_utils.blocks.BlockXPSolidifier;
 import mob_grinding_utils.client.render.StackSawItemRenderer;
 import mob_grinding_utils.client.render.StackTankItemRenderer;
+import mob_grinding_utils.client.render.StackXPSolidifierRenderer;
 import mob_grinding_utils.util.RL;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
@@ -119,6 +120,9 @@ public class MGUBlocksAndItems extends ModelProvider {
 
         blocks.itemModelOutput.accept(ModBlocks.TANK_SINK.getItem(),
                 new SpecialModelWrapper.Unbaked(RL.mgu("item/tank_sink"), Optional.empty(), new StackTankItemRenderer.UnbakedCodec()));
+
+        blocks.itemModelOutput.accept(ModBlocks.XPSOLIDIFIER.getItem(),
+                new SpecialModelWrapper.Unbaked(RL.mgu("item/xpsolidifier"), Optional.empty(), new StackXPSolidifierRenderer.UnbakedCodec()));
 
         existingBlockItem(blocks, ModBlocks.ABSORPTION_HOPPER, RL.mgu("item/absorption_hopper"));
         existingBlockItem(blocks, ModBlocks.XP_TAP, RL.mgu("item/xp_tap"));

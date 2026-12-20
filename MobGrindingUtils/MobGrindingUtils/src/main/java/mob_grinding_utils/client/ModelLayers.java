@@ -23,11 +23,11 @@ public class ModelLayers {
     public static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlocks.FAN.getTileEntityType(), BlockEntityFanRenderer::new);
         event.registerBlockEntityRenderer(ModBlocks.SAW.getTileEntityType(), BlockEntitySawRenderer::new);
-        event.registerBlockEntityRenderer(ModBlocks.ABSORPTION_HOPPER.getTileEntityType(), TileEntityAbsorptionRenderer::new);
+        event.registerBlockEntityRenderer(ModBlocks.ABSORPTION_HOPPER.getTileEntityType(), BlockEntityAbsorptionRenderer::new);
         event.registerBlockEntityRenderer(ModBlocks.TANK.getTileEntityType(), BlockEntityTankRenderer::new);
         event.registerBlockEntityRenderer(ModBlocks.TANK_SINK.getTileEntityType(), BlockEntityTankRenderer::new);
         event.registerBlockEntityRenderer(ModBlocks.JUMBO_TANK.getTileEntityType(), BlockEntityTankRenderer::new);
-        event.registerBlockEntityRenderer(ModBlocks.XPSOLIDIFIER.getTileEntityType(), TileEntityXPSolidifierRenderer::new);
+        event.registerBlockEntityRenderer(ModBlocks.XPSOLIDIFIER.getTileEntityType(), BlockEntityXPSolidifierRenderer::new);
         event.registerBlockEntityRenderer(ModBlocks.ENTITY_SPAWNER.getTileEntityType(), BlockEntityMGUSpawnerRenderer::new);
     }
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
