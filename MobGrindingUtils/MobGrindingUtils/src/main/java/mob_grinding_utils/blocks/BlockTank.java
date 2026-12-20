@@ -26,6 +26,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.fluid.FluidUtil;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -79,11 +80,16 @@ public class BlockTank extends BaseEntityBlock {
         if (tileentity instanceof BlockEntityTank) {
             Optional<ResourceHandler<FluidResource>> fluidHandler = CapHelper.getFluidHandler(world, pos, hit.getDirection());
             fluidHandler.ifPresent((handler) -> {
-                if (player.getItemInHand(hand).isEmpty() || !FluidUtil.interactWithFluidHandler(player, hand, world, pos, hit.getDirection())) {
-                    if (handler.getAmountAsInt(0) != 0)
-                        player.sendOverlayMessage(Component.literal(handler.getResource(0).getHoverName().getString() + ": " + handler.getAmountAsInt(0) + "/" + handler.getCapacityAsInt(0, FluidResource.EMPTY)));
+                try(Transaction transaction = Transaction.openRoot()) {
+                    if (player.getItemInHand(hand).isEmpty() || !FluidUtil.interactWithFluidHandler(player, hand, world, pos, hit.getDirection(), transaction)) {
+                        transaction.close();
+                        if (handler.getAmountAsInt(0) != 0)
+                            player.sendOverlayMessage(Component.literal(handler.getResource(0).getHoverName().getString() + ": " + handler.getAmountAsInt(0) + "/" + handler.getCapacityAsInt(0, FluidResource.EMPTY)));
+                        else
+                            player.sendOverlayMessage(Component.literal("Empty: 0/" + handler.getCapacityAsInt(0, FluidResource.EMPTY)));
+                    }
                     else
-                        player.sendOverlayMessage(Component.literal("Empty: 0/" + handler.getCapacityAsInt(0, FluidResource.EMPTY)));
+                        transaction.commit();
                 }
             });
             return InteractionResult.SUCCESS;

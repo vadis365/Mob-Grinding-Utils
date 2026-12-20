@@ -28,6 +28,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.fluid.FluidUtil;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -100,7 +101,13 @@ public class BlockXPSolidifier extends BaseEntityBlock {
                         if (player.getItemInHand(hand).isEmpty() && handler.getAmountAsInt(0) != 0)
                             player.sendOverlayMessage(Component.translatable(handler.getResource(0).getHoverName().getString() + ": "+ handler.getAmountAsInt(0)+"/"+handler.getCapacityAsInt(0, handler.getResource(0))));
                         else
-                            FluidUtil.interactWithFluidHandler(player, hand, level, pos, hit.getDirection());
+                            try(Transaction transaction = Transaction.openRoot()) {
+                                if(FluidUtil.interactWithFluidHandler(player, hand, level, pos, hit.getDirection(),transaction)) {
+                                    transaction.commit();
+                                } else {
+                                    transaction.close();
+                                }
+                            }
                     });
                     return InteractionResult.SUCCESS;
                 }
