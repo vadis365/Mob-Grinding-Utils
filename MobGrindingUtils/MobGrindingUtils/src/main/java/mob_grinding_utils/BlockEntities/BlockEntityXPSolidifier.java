@@ -48,15 +48,31 @@ import javax.annotation.Nullable;
 import java.util.Optional;
 
 public class BlockEntityXPSolidifier extends BlockEntity implements MenuProvider, BEGuiClickable {
-    public FluidStacksResourceHandler tank = new FluidStacksResourceHandler(1, 1000 *  16);
+    public FluidStacksResourceHandler tank = new FluidStacksResourceHandler(1, 1000 *  16){
+        @Override
+        protected void onContentsChanged(int index, FluidStack previousContents) {
+            super.onContentsChanged(index, previousContents);
+            BlockEntityXPSolidifier.this.setChanged();
+        }
+    };
     private int prevFluidLevel = 0;
     public int moulding_progress = 0;
     public int MAX_MOULDING_TIME = 100;
     public boolean isOn = false;
     private RecipeHolder<SolidifyRecipe> currentRecipe = null;
 
-    public ItemStacksResourceHandler inputSlots = new ItemStacksResourceHandler(2);
-    public ItemStacksResourceHandler outputSlot = new ItemStacksResourceHandler(1);
+    public ItemStacksResourceHandler inputSlots = new ItemStacksResourceHandler(2){
+        @Override
+        protected void onContentsChanged(int index, ItemStack previousContents) {
+            super.onContentsChanged(index, previousContents);
+        }
+    };
+    public ItemStacksResourceHandler outputSlot = new ItemStacksResourceHandler(1){
+        @Override
+        protected void onContentsChanged(int index, ItemStack previousContents) {
+            super.onContentsChanged(index, previousContents);
+        }
+    };
 
     public boolean active;
     public int animationTicks, prevAnimationTicks;
@@ -150,13 +166,13 @@ public class BlockEntityXPSolidifier extends BlockEntity implements MenuProvider
                     tile.setProgress(tile.getProgress() + 1 + tile.getModifierAmount());
                     if (tile.getProgress() >= tile.MAX_MOULDING_TIME) {
                         tile.setActive(false);
-                        Transaction transaction = Transaction.openRoot();
-                        if(tile.tank.extract(0, tile.tank.getResource(0), tile.currentRecipe.value().fluidAmount(), transaction) == tile.currentRecipe.value().fluidAmount()) {
-                            tile.outputSlot.set(0, ItemResource.of(tile.currentRecipe.value().result()), 1);
-                            transaction.commit();
+                        try(Transaction transaction = Transaction.openRoot()) {
+                            if (tile.tank.extract(0, tile.tank.getResource(0), tile.currentRecipe.value().fluidAmount(), transaction) == tile.currentRecipe.value().fluidAmount()) {
+                                tile.outputSlot.set(0, ItemResource.of(tile.currentRecipe.value().result()), 1);
+                                transaction.commit();
+                            } else
+                                transaction.close();
                         }
-                        else
-                            transaction.close();
                         return;
                     }
                 } else {
@@ -173,31 +189,31 @@ public class BlockEntityXPSolidifier extends BlockEntity implements MenuProvider
                         handlerOptional.ifPresent((handler) -> {
                             if (!tile.outputSlot.getResource(0).isEmpty()) {
                                 ItemResource stack = tile.outputSlot.getResource(0);
-                                Transaction transaction = Transaction.openRoot();
-                                if(handler.insert(stack, 1, transaction) == 1 && tile.outputSlot.extract(0, stack, 1, transaction) == 1) {
-                                    transaction.commit();
-                                    tile.setChanged();
-                                } else
-                                    transaction.close();
+                                try(Transaction transaction = Transaction.openRoot()) {
+                                    if (handler.insert(stack, 1, transaction) == 1 && tile.outputSlot.extract(0, stack, 1, transaction) == 1) {
+                                        transaction.commit();
+                                        tile.setChanged();
+                                    } else
+                                        transaction.close();
+                                }
                             }
                         });
                     } else if (otherTile instanceof Container iInventory) {
                         if (tile.isOtherInventoryFull(iInventory, tile.getOutputFacing()))
                             return;
                         if (!tile.outputSlot.getResource(0).isEmpty()) {
-                            Transaction transaction = Transaction.openRoot();
-                            ItemResource stack = tile.outputSlot.getResource(0);
-                            if(tile.outputSlot.extract(0, stack, 1, transaction) == 1) {
-                                ItemStack result = putStackInInventoryAllSlots(iInventory, stack.toStack(), tile.getOutputFacing().getOpposite());
-                                if (result.isEmpty() || result.getCount() == 0) {
-                                    iInventory.setChanged();
-                                    transaction.commit();
-                                }
-                                else
+                            try(Transaction transaction = Transaction.openRoot()) {
+                                ItemResource stack = tile.outputSlot.getResource(0);
+                                if (tile.outputSlot.extract(0, stack, 1, transaction) == 1) {
+                                    ItemStack result = putStackInInventoryAllSlots(iInventory, stack.toStack(), tile.getOutputFacing().getOpposite());
+                                    if (result.isEmpty() || result.getCount() == 0) {
+                                        iInventory.setChanged();
+                                        transaction.commit();
+                                    } else
+                                        transaction.close();
+                                } else
                                     transaction.close();
                             }
-                            else
-                                transaction.close();
                         }
                     }
                 }

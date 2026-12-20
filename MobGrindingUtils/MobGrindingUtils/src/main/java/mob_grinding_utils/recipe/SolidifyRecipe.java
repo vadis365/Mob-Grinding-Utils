@@ -25,7 +25,6 @@ public record SolidifyRecipe(Ingredient mould, ItemStackTemplate result, int flu
     public static final StreamCodec<RegistryFriendlyByteBuf, SolidifyRecipe> STREAM_CODEC = StreamCodec.of(
             SolidifyRecipe::toNetwork, SolidifyRecipe::fromNetwork
     );
-    public static final RecipeSerializer<SolidifyRecipe> SERIALIZER = new RecipeSerializer<>(CODEC, STREAM_CODEC);
 
     @Override
     public boolean matches(@Nonnull RecipeInput inv, @Nonnull Level worldIn) {

@@ -7,7 +7,6 @@ import net.minecraft.world.item.crafting.RecipeManager;
 
 import javax.annotation.Nonnull;
 
-@SuppressWarnings("deprecation")
 public class ServerResourceReloader implements ResourceManagerReloadListener {
     private final ReloadableServerResources dataPackRegistries;
     public ServerResourceReloader(ReloadableServerResources dataPackRegistries) {

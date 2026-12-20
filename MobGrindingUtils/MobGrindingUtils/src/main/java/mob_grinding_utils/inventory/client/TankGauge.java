@@ -26,7 +26,6 @@ public class TankGauge extends AbstractWidget {
 
     @Override
     protected void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        // Byscos fix from AA
         float fluidLevel = getFluidLevel();
 
         if (tank == null)
@@ -47,8 +46,8 @@ public class TankGauge extends AbstractWidget {
             if (this.sprite != null) {
                 double tankLevel = fluidLevel * height;
 
-                int count = ((int) Math.ceil(tankLevel)) / 16;
-                guiGraphics.enableScissor(getX(), getY() + height - (int) tankLevel,getX() + width, getY() + height);
+                int count = 1 + ((int) Math.ceil(tankLevel)) / 16;
+                guiGraphics.enableScissor(getX(), getY() + height - ((int) tankLevel),getX() + width, getY() + height);
                 for (int i = 0; i < count; i++) {
                     double offsetY = height - 16.0 * (i + 1);
                     guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, getX(), (int)(getY() + offsetY), width, 16, color);

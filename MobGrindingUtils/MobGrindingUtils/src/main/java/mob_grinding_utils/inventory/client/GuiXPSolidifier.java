@@ -5,6 +5,7 @@ import mob_grinding_utils.inventory.server.ContainerXPSolidifier;
 import mob_grinding_utils.network.BEGuiClick;
 import mob_grinding_utils.util.RL;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
@@ -49,14 +50,11 @@ public class GuiXPSolidifier extends MGUScreen<ContainerXPSolidifier> {
 
     @Override
     public void extractBackground(@Nonnull GuiGraphicsExtractor gg, int mouseX, int mouseY, float partialTicks) {
-        int zLevel = 0;
-        gg.blit(TEX, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256,256);
-
+        super.extractBackground(gg, mouseX, mouseY, partialTicks);
+        gg.blit(RenderPipelines.GUI_TEXTURED, TEX, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256,256);
         gg.text(font, tile.outputDirection.getSerializedName(), leftPos + 124 - font.width(tile.outputDirection.getSerializedName()) / 2, topPos + 76, 0xFF50A7E1, false);
-
-        gg.blit(TEX, leftPos + 7, topPos + 17 , 178, 0, 6, 71, 256, 256);
-
-        gg.blit(TEX, leftPos + 91, topPos + 36, 178, 73, tile.getProgressScaled(24), 17, 256, 256);
+        gg.blit(RenderPipelines.GUI_TEXTURED, TEX, leftPos + 7, topPos + 17 , 178, 0, 6, 71, 256, 256);
+        gg.blit(RenderPipelines.GUI_TEXTURED, TEX, leftPos + 91, topPos + 36, 178, 73, tile.getProgressScaled(24), 17, 256, 256);
     }
 
     @Override

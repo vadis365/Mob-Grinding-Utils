@@ -58,6 +58,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.crafting.IngredientType;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
+import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -103,8 +104,8 @@ public class MobGrindingUtils {
 
 	public static final List<RecipeHolder<SolidifyRecipe>> SOLIDIFIER_RECIPES = new ArrayList<>();
 	public static final List<RecipeHolder<BeheadingRecipe>> BEHEADING_RECIPES = new ArrayList<>();
-	public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<SolidifyRecipe>> SOLIDIFIER_RECIPE = RECIPES.register(SolidifyRecipe.NAME, () -> SolidifyRecipe.SERIALIZER);
-	public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BeheadingRecipe>> BEHEADING_RECIPE = RECIPES.register(BeheadingRecipe.NAME, () -> BeheadingRecipe.SERIALIZER);
+	public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<SolidifyRecipe>> SOLIDIFIER_RECIPE = RECIPES.register(SolidifyRecipe.NAME, () -> new RecipeSerializer<>(SolidifyRecipe.CODEC, SolidifyRecipe.STREAM_CODEC));
+	public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BeheadingRecipe>> BEHEADING_RECIPE = RECIPES.register(BeheadingRecipe.NAME, () -> new RecipeSerializer<>(BeheadingRecipe.CODEC, BeheadingRecipe.STREAM_CODEC));
 	public static final DeferredHolder<RecipeType<?>, RecipeType<SolidifyRecipe>> SOLIDIFIER_TYPE = RECIPE_TYPES.register("solidify", RecipeType::simple);
 	public static final DeferredHolder<RecipeType<?>, RecipeType<BeheadingRecipe>> BEHEADING_TYPE = RECIPE_TYPES.register("beheading", RecipeType::simple);
 
@@ -132,6 +133,7 @@ public class MobGrindingUtils {
             modBus.addListener(RenderStateModifier::onRegisterRenderStateModifiers);
             modBus.addListener(MobGrindingUtils::registerSpecialModels);
             modBus.addListener(MobGrindingUtils::registerFluidModels);
+            neoBus.addListener(this::clientRecipeReload);
 		}
 
 		modBus.addListener(this::setup);
@@ -152,7 +154,7 @@ public class MobGrindingUtils {
 		neoBus.addListener(this::playerRespawn);
 		neoBus.addListener(this::cloneEvent);
 		neoBus.addListener(this::serverReloadListener);
-		neoBus.addListener(this::clientRecipeReload);
+        neoBus.addListener(this::onDataPackSync);
 		neoBus.addListener(this::effectApplicable);
 		modBus.addListener(this::registerCaps);
 
@@ -202,6 +204,11 @@ public class MobGrindingUtils {
 	private void serverReloadListener(final AddServerReloadListenersEvent event) {
 		event.addListener(RL.mgu("recipe_cache"), new ServerResourceReloader(event.getServerResources()));
 	}
+
+    public void onDataPackSync(final OnDatapackSyncEvent event) {
+        event.sendRecipes(MobGrindingUtils.SOLIDIFIER_TYPE.get());
+    }
+
 	private void clientRecipeReload(final RecipesReceivedEvent event) {
 		SOLIDIFIER_RECIPES.clear();
 		SOLIDIFIER_RECIPES.addAll(event.getRecipeMap().byType(SOLIDIFIER_TYPE.get()));
