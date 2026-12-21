@@ -39,7 +39,7 @@ public class ChickenFuseEvent {
             Level world = entity.level();
             if (world instanceof ServerLevel serverLevel) {
                 CompoundTag nbt = entity.getPersistentData();
-                if (nbt.contains("shouldExplode") && nbt.contains("countDown") && nbt.contains("mguMobName")) {
+                if (entity.getData(MGUAttachments.CHICKEN_SHOULD_EXPLODE)) {
                     int startTime = event.getEntity().getPersistentData().getIntOr("countDown", 0);
 
                     if (startTime <= 19) {
@@ -49,12 +49,14 @@ public class ChickenFuseEvent {
                     }
 
                     if (startTime >= 20) {
-                        Optional<EntityType<?>> entityMob = EntityType.byString(event.getEntity().getPersistentData().getStringOr("mguMobName", ""));
-                        entityMob.ifPresent((mob) -> {
-                            ItemStack eggItem = getSpawnEgg(mob);
-                            if (eggItem != ItemStack.EMPTY)
-                                entity.spawnAtLocation(serverLevel, eggItem, 0.0F);
-                        });
+                        if (nbt.contains("mguMobName")) {
+                            Optional<EntityType<?>> entityMob = EntityType.byString(event.getEntity().getPersistentData().getStringOr("mguMobName", ""));
+                            entityMob.ifPresent((mob) -> {
+                                ItemStack eggItem = getSpawnEgg(mob);
+                                if (eggItem != ItemStack.EMPTY)
+                                    entity.spawnAtLocation(serverLevel, eggItem, 0.0F);
+                            });
+                        }
 
                         if (nbt.getBooleanOr("nutritious", false))
                             entity.spawnAtLocation(serverLevel, new ItemStack(ModItems.GOLDEN_EGG.get()), 0.0F);

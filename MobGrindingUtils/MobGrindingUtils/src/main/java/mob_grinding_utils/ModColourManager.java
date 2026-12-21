@@ -1,5 +1,7 @@
 package mob_grinding_utils;
 
+import mob_grinding_utils.blocks.BlockDelightfulDirt;
+import mob_grinding_utils.blocks.BlockDreadfulDirt;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.color.block.BlockTintSources;
@@ -11,8 +13,8 @@ import java.util.List;
 public class ModColourManager {
     private static final Minecraft MINECRAFT = Minecraft.getInstance();
 
-    private static final BlockTintSource DREADFUL_DIRT_COLOUR = BlockTintSources.constant(new Color(153, 50, 153).getRGB(), new Color(153, 50, 153).getRGB());
-    private static final BlockTintSource DELIGHTFUL_DIRT_COLOUR = BlockTintSources.constant(new Color(190, 255, 0).getRGB(), new Color(190, 255, 0).getRGB());
+    private static final BlockTintSource DREADFUL_DIRT_COLOUR = BlockTintSources.constant(BlockDreadfulDirt.TINTCOLOR, BlockDreadfulDirt.TINTCOLOR);
+    private static final BlockTintSource DELIGHTFUL_DIRT_COLOUR = BlockTintSources.constant(BlockDelightfulDirt.TINTCOLOR, BlockDelightfulDirt.TINTCOLOR);
 
     public static void registerBlockHandlers(RegisterColorHandlersEvent.BlockTintSources event) {
         event.register(List.of(DREADFUL_DIRT_COLOUR), ModBlocks.DREADFUL_DIRT.getBlock());

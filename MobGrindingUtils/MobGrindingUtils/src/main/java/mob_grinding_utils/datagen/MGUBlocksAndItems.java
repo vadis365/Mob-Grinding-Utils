@@ -5,10 +5,7 @@ import mob_grinding_utils.MGUBlockReg;
 import mob_grinding_utils.ModBlocks;
 import mob_grinding_utils.ModItems;
 import mob_grinding_utils.Reference;
-import mob_grinding_utils.blocks.BlockDragonMuffler;
-import mob_grinding_utils.blocks.BlockSpikes;
-import mob_grinding_utils.blocks.BlockWitherMuffler;
-import mob_grinding_utils.blocks.BlockXPSolidifier;
+import mob_grinding_utils.blocks.*;
 import mob_grinding_utils.client.render.StackSawItemRenderer;
 import mob_grinding_utils.client.render.StackTankItemRenderer;
 import mob_grinding_utils.client.render.StackXPSolidifierRenderer;
@@ -20,6 +17,7 @@ import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.ItemModelUtils;
+import net.minecraft.client.data.models.model.ModelLocationUtils;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.renderer.item.SpecialModelWrapper;
 import net.minecraft.core.Direction;
@@ -126,6 +124,9 @@ public class MGUBlocksAndItems extends ModelProvider {
 
         existingBlockItem(blocks, ModBlocks.ABSORPTION_HOPPER, RL.mgu("item/absorption_hopper"));
         existingBlockItem(blocks, ModBlocks.XP_TAP, RL.mgu("item/xp_tap"));
+
+        blocks.registerSimpleTintedItemModel(ModBlocks.DREADFUL_DIRT.getBlock(), ModelLocationUtils.getModelLocation(ModBlocks.DREADFUL_DIRT.getBlock()), ItemModelUtils.constantTint(BlockDreadfulDirt.TINTCOLOR));
+        blocks.registerSimpleTintedItemModel(ModBlocks.DELIGHTFUL_DIRT.getBlock(), ModelLocationUtils.getModelLocation(ModBlocks.DELIGHTFUL_DIRT.getBlock()), ItemModelUtils.constantTint(BlockDelightfulDirt.TINTCOLOR));
     }
 
     private void existingBlockItem(BlockModelGenerators blocks, MGUBlockReg<?,?,?> blockItem, Identifier identifier) {

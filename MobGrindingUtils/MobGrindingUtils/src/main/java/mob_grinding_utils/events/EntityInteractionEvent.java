@@ -37,10 +37,8 @@ public class EntityInteractionEvent {
                 if (!eventItem.isEmpty() && eventItem.getItem() instanceof ItemGMChickenFeed) {
                     if (!world.isClientSide()) {
                         CompoundTag nbt = entity.getPersistentData();
-                        if (!nbt.contains("shouldExplode")) {
+                        if (!entity.getData(MGUAttachments.CHICKEN_SHOULD_EXPLODE)) {
                             entity.setInvulnerable(true);
-                            nbt.putBoolean("shouldExplode", true);
-                            nbt.putInt("countDown", 0);
                             entity.setData(MGUAttachments.CHICKEN_SHOULD_EXPLODE, true);
                             entity.setData(MGUAttachments.CHICKEN_SWELL_COUNTDOWN, 0);
                             if (eventItem.has(MGUComponents.MOB_DNA))

@@ -34,6 +34,7 @@ import org.jspecify.annotations.Nullable;
 import javax.annotation.Nonnull;
 import java.util.List;
 public class BlockDelightfulDirt extends BlockDirtSpawner {
+    public static final int TINTCOLOR = 0xBEFF00; //190, 255, 0
     public BlockDelightfulDirt(Identifier id) {
         this(Block.Properties.of()
                 .mapColor(MapColor.COLOR_LIGHT_GREEN)
