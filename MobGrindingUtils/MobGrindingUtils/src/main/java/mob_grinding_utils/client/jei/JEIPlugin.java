@@ -13,13 +13,11 @@ import mob_grinding_utils.ModItems;
 import mob_grinding_utils.Reference;
 import mob_grinding_utils.recipe.SolidifyRecipe;
 import mob_grinding_utils.util.RL;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.level.Level;
 
 import javax.annotation.Nonnull;
 
@@ -42,7 +40,7 @@ public class JEIPlugin implements IModPlugin {
                 registration.addIngredientInfo(new ItemStack(item.get()), VanillaTypes.ITEM_STACK, Component.translatable(key));
             }
         });
-        Level level = Minecraft.getInstance().level;
+
         registration.addRecipes(SOLIDIFY_TYPE, MobGrindingUtils.SOLIDIFIER_RECIPES.stream().map(RecipeHolder::value).toList());
     }
 
@@ -55,4 +53,19 @@ public class JEIPlugin implements IModPlugin {
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addCraftingStation(SOLIDIFY_TYPE, new ItemStack(ModBlocks.XPSOLIDIFIER.getItem()));
     }
+
+/*    @Override
+    public void registerVanillaCategoryExtensions(IVanillaCategoryExtensionRegistration registration) {
+        registration.getCraftingCategory().addExtension(ChickenFeedRecipe.class, new ICraftingCategoryExtension<ChickenFeedRecipe>() {
+            @Override
+            public List<SlotDisplay> getIngredients(RecipeHolder<ChickenFeedRecipe> recipeHolder) {
+                for (RecipeDisplay display : recipeHolder.value().display()) {
+                    if (display instanceof ShapelessCraftingRecipeDisplay) {
+                        return ((ShapelessCraftingRecipeDisplay) display).ingredients();
+                    }
+                }
+                return List.of();
+            }
+        });
+    }*/
 }

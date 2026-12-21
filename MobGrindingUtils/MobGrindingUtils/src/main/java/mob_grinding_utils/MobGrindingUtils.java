@@ -129,7 +129,6 @@ public class MobGrindingUtils {
 			modBus.addListener(this::menuScreenEvent);
 
 			modBus.addListener(ModColourManager::registerBlockHandlers);
-			//modBus.addListener(ModColourManager::registerItemHandlers); //TODO dont think we need this anymore.
             modBus.addListener(RenderStateModifier::onRegisterRenderStateModifiers);
             modBus.addListener(MobGrindingUtils::registerSpecialModels);
             modBus.addListener(MobGrindingUtils::registerFluidModels);

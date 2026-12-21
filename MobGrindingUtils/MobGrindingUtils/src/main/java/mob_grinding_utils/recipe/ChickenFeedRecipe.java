@@ -5,13 +5,16 @@ import com.mojang.serialization.MapCodec;
 import mob_grinding_utils.MobGrindingUtils;
 import mob_grinding_utils.ModItems;
 import mob_grinding_utils.components.MGUComponents;
+import net.minecraft.core.NonNullList;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.level.Level;
 
 import javax.annotation.Nonnull;
+import java.util.List;
 
 
 public class ChickenFeedRecipe implements CraftingRecipe {
@@ -98,4 +101,29 @@ public class ChickenFeedRecipe implements CraftingRecipe {
         return inner.group();
     }
 
+    @Nonnull
+    @Override
+    public RecipeType<CraftingRecipe> getType() {
+        return inner.getType();
+    }
+
+    @Override
+    public boolean isSpecial() {
+        return inner.isSpecial();
+    }
+
+    @Override
+    public NonNullList<ItemStack> getRemainingItems(CraftingInput input) {
+        return inner.getRemainingItems(input);
+    }
+
+    @Override
+    public RecipeBookCategory recipeBookCategory() {
+        return inner.recipeBookCategory();
+    }
+
+    @Override
+    public List<RecipeDisplay> display() {
+        return inner.display();
+    }
 }
