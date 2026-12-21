@@ -30,11 +30,13 @@ neoForge {
         client {
             client()
             systemProperty 'neoforge.enabledGameTestNamespaces', "mob_grinding_utils"
+            systemProperty('neoforge.warnings.mods.info.description.hide', 'true')
             programArguments.addAll('--width', '1280', '--height', '720')
         }
         client2 {
             client()
             systemProperty 'neoforge.enabledGameTestNamespaces', "mob_grinding_utils"
+            systemProperty('neoforge.warnings.mods.info.description.hide', 'true')
             programArguments.addAll('--width', '1280', '--height', '720')
             programArguments.addAll('--username', 'Dev2')
         }
