@@ -17,5 +17,6 @@ public class Generator {
         gen.addProvider(true, new MGUBiomeTags(gen, event.getLookupProvider()));
         gen.addProvider(true, new MGUDamageType(gen.getPackOutput(), event.getLookupProvider()));
         gen.addProvider(true, new MGUDamageTags(gen.getPackOutput(), event.getLookupProvider()));
+        gen.addProvider(true, new MGUEquipment(gen.getPackOutput()));
     }
 }

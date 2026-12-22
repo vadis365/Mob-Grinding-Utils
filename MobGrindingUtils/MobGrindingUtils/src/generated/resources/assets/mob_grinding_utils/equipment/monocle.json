@@ -1,0 +1,9 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "mob_grinding_utils:monocle_armour"
+      }
+    ]
+  }
+}

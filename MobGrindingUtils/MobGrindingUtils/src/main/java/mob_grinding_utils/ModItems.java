@@ -4,14 +4,20 @@ import com.google.common.collect.ImmutableSet;
 import mob_grinding_utils.components.MGUComponents;
 import mob_grinding_utils.components.MGUStaticTooltip;
 import mob_grinding_utils.items.*;
+import mob_grinding_utils.util.RL;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.equipment.ArmorMaterials;
-import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.EquipmentAsset;
+import net.minecraft.world.item.equipment.EquipmentAssets;
+import net.minecraft.world.item.equipment.Equippable;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -24,6 +30,8 @@ public class ModItems {
         ITEMS.register(bus);
     }
     public static DeferredRegister.Items ITEMS = DeferredRegister.createItems(Reference.MOD_ID);
+
+    public static final ResourceKey<EquipmentAsset> MONOCLE_ASSET = ResourceKey.create(EquipmentAssets.ROOT_ID, RL.mgu("monocle"));
 
     public static DeferredItem<Item> FAN_UPGRADE_WIDTH = ITEMS.registerItem("fan_upgrade_width", $ -> new ItemFanUpgrade($.stacksTo(64), ItemFanUpgrade.UpgradeType.WIDTH));
     public static DeferredItem<Item> FAN_UPGRADE_HEIGHT = ITEMS.registerItem("fan_upgrade_height", $ -> new ItemFanUpgrade($.stacksTo(64), ItemFanUpgrade.UpgradeType.HEIGHT));
@@ -52,7 +60,8 @@ public class ModItems {
     public static DeferredItem<Item> XP_SOLIDIFIER_UPGRADE = ITEMS.registerItem("xp_solidifier_upgrade", $ -> new ItemSolidifierUpgrade($.stacksTo(64)));
     public static DeferredItem<Item> SPAWNER_UPGRADE_WIDTH = ITEMS.registerItem("spawner_upgrade_width", $ -> new ItemSpawnerUpgrade($.stacksTo(64), ItemSpawnerUpgrade.SpawnerUpgrade.WIDTH));
     public static DeferredItem<Item> SPAWNER_UPGRADE_HEIGHT = ITEMS.registerItem("spawner_upgrade_height", $ -> new ItemSpawnerUpgrade($.stacksTo(64), ItemSpawnerUpgrade.SpawnerUpgrade.HEIGHT));
-    public static DeferredItem<Item> MONOCLE = ITEMS.registerItem("monocle", $ -> new ItemMonocle($.stacksTo(1).durability(256).humanoidArmor(ArmorMaterials.CHAINMAIL, ArmorType.HELMET)));
+    public static DeferredItem<Item> MONOCLE = ITEMS.registerItem("monocle", $ -> new ItemMonocle($.stacksTo(1).durability(256).component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD)
+                    .setAsset(MONOCLE_ASSET).setEquipSound(ArmorMaterials.CHAINMAIL.equipSound()).build()).repairable(Items.IRON_INGOT)));
     //public static RegistryObject<Item> SPAWNEGG = ITEMS.register("witheregg", () -> new SpawnEggItem(EntityType.WITHER, 0x0, 0xffffff, new Item.Properties().group(MobGrindingUtils.TAB)));
 
     public static final Set<DeferredItem<Item>> TAB_ORDER = ImmutableSet.of(
