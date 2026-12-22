@@ -1,6 +1,7 @@
 package mob_grinding_utils.client;
 
 import com.google.common.reflect.TypeToken;
+import mob_grinding_utils.attachments.ChickenData;
 import mob_grinding_utils.attachments.MGUAttachments;
 import mob_grinding_utils.util.RL;
 import net.minecraft.client.renderer.entity.ChickenRenderer;
@@ -14,10 +15,10 @@ public class RenderStateModifier {
     public static void onRegisterRenderStateModifiers(RegisterRenderStateModifiersEvent event) {
         event.registerEntityModifier(
                 new TypeToken<ChickenRenderer>() {}, (chicken, renderState) -> {
-                    if (chicken.getData(MGUAttachments.CHICKEN_SHOULD_EXPLODE)) {
-                        int time = chicken.getData(MGUAttachments.CHICKEN_SWELL_COUNTDOWN);
+                    if (chicken.hasData(MGUAttachments.CHICKEN_DATA)) {
+                        ChickenData data = chicken.getData(MGUAttachments.CHICKEN_DATA);
                         renderState.setRenderData(SHOULD_EXPLODE, true);
-                        renderState.setRenderData(SWELL_COUNTDOWN, time);
+                        renderState.setRenderData(SWELL_COUNTDOWN, data.timer());
                     }
                 }
         );

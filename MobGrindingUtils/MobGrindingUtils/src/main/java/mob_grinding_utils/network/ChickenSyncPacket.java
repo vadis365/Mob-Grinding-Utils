@@ -8,7 +8,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-public record ChickenSyncPacket(int chickenID, CompoundTag nbt) implements CustomPacketPayload {
+public record ChickenSyncPacket(int chickenID, CompoundTag nbt) implements CustomPacketPayload { // Toss once everything is confirmed working with the new system.
     public static final Type<ChickenSyncPacket> TYPE = new Type<>(RL.mgu("chicken_sync"));
     public static final StreamCodec<FriendlyByteBuf, ChickenSyncPacket> STREAM_CODEC = CustomPacketPayload.codec(
             ChickenSyncPacket::write,

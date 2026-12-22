@@ -10,7 +10,7 @@ import net.minecraft.world.entity.animal.chicken.Chicken;
 import net.minecraft.world.level.Level;
 
 public class MGUClientPackets {
-    public static void HandleChickenSync(ChickenSyncPacket message) {
+    public static void HandleChickenSync(ChickenSyncPacket message) { // Toss once the new system is confirmed working.
         Level world = Minecraft.getInstance().level;
 
         if (world == null)
@@ -36,6 +36,16 @@ public class MGUClientPackets {
             } else {
                 // LogManager.getLogger().info("WHY THE CLUCK IS THE CHICKEN NULL!!!!?");
             }
+        }
+    }
+    public static void spawnChickenExplosionParticles(Level level, double x, double y, double z) {
+        RandomSource random = level.getRandom();
+        for (int k = 0; k < 20; ++k) {
+            double xSpeed = random.nextGaussian() * 0.02D;
+            double ySpeed = random.nextGaussian() * 0.02D;
+            double zSpeed = random.nextGaussian() * 0.02D;
+            level.addParticle(ParticleTypes.EXPLOSION, x + (double) (random.nextFloat() * .8F) - 0.4F, y + (double) (random.nextFloat() * 0.8F) - 0.4F, z + (double) (random.nextFloat() * .8F) - .4F, xSpeed, ySpeed, zSpeed);
+            level.addParticle(ParticleTypes.LAVA, x + (double) (random.nextFloat() * .8F) - .4F, y + (double) (random.nextFloat() * .8F) - .4F, z + (double) (random.nextFloat() * .8F) - .4F, xSpeed, ySpeed, zSpeed);;
         }
     }
 

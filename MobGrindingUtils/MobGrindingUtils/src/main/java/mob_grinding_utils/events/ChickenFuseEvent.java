@@ -3,14 +3,14 @@ package mob_grinding_utils.events;
 import mob_grinding_utils.ModItems;
 import mob_grinding_utils.ModSounds;
 import mob_grinding_utils.attachments.MGUAttachments;
-import mob_grinding_utils.network.ChickenSyncPacket;
-import net.minecraft.nbt.CompoundTag;
+import mob_grinding_utils.items.ItemGMChickenFeed;
+import mob_grinding_utils.network.ChickenExplosionPacket;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.chicken.Chicken;
 import net.minecraft.world.entity.animal.chicken.ChickenSoundVariants;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -33,43 +33,38 @@ public class ChickenFuseEvent {
     }
 
     @SubscribeEvent
-    public void startChickenFuse(EntityTickEvent.Post event) { // TODO uh oh? is this right?!
+    public void startChickenFuse(EntityTickEvent.Post event) {
         Entity entity = event.getEntity();
         if (entity instanceof Chicken) {
             Level world = entity.level();
             if (world instanceof ServerLevel serverLevel) {
-                CompoundTag nbt = entity.getPersistentData();
-                if (entity.getData(MGUAttachments.CHICKEN_SHOULD_EXPLODE)) {
-                    int startTime = event.getEntity().getPersistentData().getIntOr("countDown", 0);
+                if (entity.hasData(MGUAttachments.CHICKEN_DATA)) {
+                    var chickenData = entity.getData(MGUAttachments.CHICKEN_DATA);
+                    int startTime = chickenData.timer();
 
                     if (startTime <= 19) {
-                        entity.setData(MGUAttachments.CHICKEN_SWELL_COUNTDOWN, startTime + 1);
-                        nbt.putInt("countDown", nbt.getIntOr("countDown", 0) + 1);
-                        PacketDistributor.sendToAllPlayers(new ChickenSyncPacket((LivingEntity) entity, nbt));
+                        entity.setData(MGUAttachments.CHICKEN_DATA, chickenData.tickTimer());
                     }
-
-                    if (startTime >= 20) {
-                        if (nbt.contains("mguMobName")) {
-                            Optional<EntityType<?>> entityMob = EntityType.byString(event.getEntity().getPersistentData().getStringOr("mguMobName", ""));
-                            entityMob.ifPresent((mob) -> {
-                                ItemStack eggItem = getSpawnEgg(mob);
-                                if (eggItem != ItemStack.EMPTY)
-                                    entity.spawnAtLocation(serverLevel, eggItem, 0.0F);
+                    else {
+                        if(chickenData.feedType() == ItemGMChickenFeed.FeedType.MOB) {
+                            chickenData.mobDNA().ifPresent(id -> {
+                                Optional<EntityType<?>> entityMob = BuiltInRegistries.ENTITY_TYPE.getOptional(id);
+                                entityMob.ifPresent((mob) -> {
+                                    ItemStack eggItem = getSpawnEgg(mob);
+                                    if (eggItem != ItemStack.EMPTY)
+                                        entity.spawnAtLocation(serverLevel, eggItem, 0.0F);
+                                });
                             });
-                        }
-
-                        if (nbt.getBooleanOr("nutritious", false))
+                            entity.playSound(SoundEvents.CHICKEN_SOUNDS.get(ChickenSoundVariants.SoundSet.CLASSIC).adultSounds().deathSound().value(), 1F, 1F);
+                            entity.playSound(ModSounds.CHICKEN_RISE.get(), 0.5F, 1F);
+                        } else if (chickenData.feedType() == ItemGMChickenFeed.FeedType.NUTRITIOUS) {
                             entity.spawnAtLocation(serverLevel, new ItemStack(ModItems.GOLDEN_EGG.get()), 0.0F);
-
-                        if (nbt.getBooleanOr("cursed", false)) {
+                        } else if (chickenData.feedType() == ItemGMChickenFeed.FeedType.CURSED) {
                             entity.spawnAtLocation(serverLevel, new ItemStack(ModItems.ROTTEN_EGG.get()), 0.0F);
                             entity.playSound(ModSounds.SPOOPY_CHANGE.get(), 1F, 1F);
                         }
-                        else {
-                            entity.playSound(SoundEvents.CHICKEN_SOUNDS.get(ChickenSoundVariants.SoundSet.CLASSIC).adultSounds().deathSound().value(), 1F, 1F);
-                            entity.playSound(ModSounds.CHICKEN_RISE.get(), 0.5F, 1F);
-                        }
 
+                        PacketDistributor.sendToPlayersNear(serverLevel, null, entity.getX(), entity.getY(), entity.getZ(), 32, new ChickenExplosionPacket(entity.blockPosition()));
                         for (int k = 0; k < 4; ++k) {
                             ItemStack stack = new ItemStack(Items.FEATHER);
                             RandomSource random = world.getRandom();
