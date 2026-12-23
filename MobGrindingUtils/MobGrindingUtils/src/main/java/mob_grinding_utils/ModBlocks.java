@@ -129,6 +129,7 @@ public class ModBlocks {
             .canConvertToSource(false)
             .canDrown(false)
             .canSwim(true)
+            .isWaterLike(true)
             .descriptionId("mob_grinding_utils.fluid_xp")
             .sound(SoundActions.BUCKET_EMPTY, SoundEvents.EXPERIENCE_ORB_PICKUP)
             .sound(SoundActions.BUCKET_FILL, SoundEvents.PLAYER_LEVELUP))

@@ -26,6 +26,7 @@
 
   "_comment": "Fluids",
   "mob_grinding_utils.fluid_xp": "Fluid XP",
+  "block.mob_grinding_utils.fluid_xp": "Fluid XP",
   "mob_grinding_utils.jei.any_experience": "accepts any: forge:experience",
 
   "_comment": "JEI Titles",
