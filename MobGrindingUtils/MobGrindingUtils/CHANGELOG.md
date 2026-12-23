@@ -1,3 +1,10 @@
+### [ 1.2.00+26.1.2]
+- Initial port to 26.1.2
+- Added Radius downgrade to the absorption hopper.
+- Added Range downgrade to the Fan.
+- Added tooltips to some empty slots in blocks.
+- Much internal refactoring and cleanup.
+
 ### [ 1.1.11+1.21.1 ]
 - Fixed Dreadful/Delightful dirt RenderType issues.
 
