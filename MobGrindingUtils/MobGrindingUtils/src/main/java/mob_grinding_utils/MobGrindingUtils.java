@@ -177,11 +177,6 @@ public class MobGrindingUtils {
 		neoBus.register(new BossBarHidingEvent());
 		neoBus.addListener(this::worldUnload);
         neoBus.addListener(MobGrindingUtils::componentTooltips);
-
-//		ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUID_XP_FLOWING.get(), RenderType.translucent());
-//		ItemBlockRenderTypes.setRenderLayer(ModBlocks.FLUID_XP.get(), RenderType.translucent()); //TODO fluid rendertypes?
-
-		//event.enqueueWork(ModColourManager::registerColourHandlers);
 	}
 
     private static void componentTooltips(final ItemTooltipEvent event) {
