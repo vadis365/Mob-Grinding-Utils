@@ -23,6 +23,7 @@ public class GuiAbsorptionHopper extends MGUScreen<ContainerAbsorptionHopper> {
     protected final ContainerAbsorptionHopper container;
     private final BlockEntityAbsorptionHopper tile;
     private TankGauge tankGauge;
+    private GuiMGUButton modeButton;
     public GuiAbsorptionHopper(ContainerAbsorptionHopper container, Inventory playerInventory, Component title) {
         super(container, playerInventory, title, RL.mgu("textures/gui/absorption_hopper_gui.png"), 248, 226);
         this.container = container;
@@ -60,6 +61,8 @@ public class GuiAbsorptionHopper extends MGUScreen<ContainerAbsorptionHopper> {
         addRenderableWidget(new GuiMGUButton(leftPos + 225, topPos + 59, GuiMGUButton.Size.SMALL, 10, Component.literal("+"), message));
         addRenderableWidget(new GuiMGUButton(leftPos + 173, topPos + 93, GuiMGUButton.Size.SMALL, 11, Component.literal("-"), message));
         addRenderableWidget(new GuiMGUButton(leftPos + 225, topPos + 93, GuiMGUButton.Size.SMALL, 12, Component.literal("+"), message));
+
+        modeButton = addRenderableWidget(new GuiMGUButton(leftPos + 7, topPos + 72, GuiMGUButton.Size.MEDIUM, 13, Component.translatable("redstone_mode.button"), message));
     }
 
     @Override
@@ -70,6 +73,13 @@ public class GuiAbsorptionHopper extends MGUScreen<ContainerAbsorptionHopper> {
             tooltip.add(tile.tank.getResource(0).getHoverName());
             tooltip.add(Component.literal(tile.tank.getAmountAsInt(0) + "/" + tile.tank.getCapacityAsInt(0, FluidResource.EMPTY)));
             gg.setComponentTooltipForNextFrame(font, tooltip, x, y);
+        }
+        if (modeButton.isHovered()) {
+            gg.setComponentTooltipForNextFrame(font, List.of(switch (tile.getRedstoneMode()) {
+                case ACTIVE_LOW -> Component.translatable("redstone_mode.active_low.tooltip");
+                case ACTIVE_HIGH -> Component.translatable("redstone_mode.active_high.tooltip");
+                case IGNORED -> Component.translatable("redstone_mode.ignored.tooltip");
+            }), x, y);
         }
     }
 
@@ -82,6 +92,8 @@ public class GuiAbsorptionHopper extends MGUScreen<ContainerAbsorptionHopper> {
         gg.text(font, Component.translatable("block.mob_grinding_utils.absorption_hopper_w_e").getString(), 174, 82, 0xFF404040, false);
 
         gg.text(font, !tile.showRenderBox ? "Show Area" : "Hide Area", 207 - font.width(!tile.showRenderBox ? "Show Area" : "Hide Area") / 2, 117, 0xFFE0E0E0, true);
+
+        gg.text(font, tile.getRedstoneMode().getDisplayText(), 42, 76, 0xFF404040, false);
 
         EnumStatus DOWN = tile.getSideStatus(Direction.DOWN);
         EnumStatus UP = tile.getSideStatus(Direction.UP);
@@ -111,7 +123,6 @@ public class GuiAbsorptionHopper extends MGUScreen<ContainerAbsorptionHopper> {
         return switch (index) {
             case 0 -> 0xFFFF0000;
             case 1 -> 0xFF50A7E1;
-            case 2 -> 0xFFFFFF00;
             default -> 0xFFFFFF00;
         };
     }

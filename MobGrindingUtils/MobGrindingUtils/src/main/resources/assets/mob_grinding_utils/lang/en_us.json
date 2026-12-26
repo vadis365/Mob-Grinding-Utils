@@ -193,5 +193,13 @@
   "tooltip.spawner_upgrade_width": "Width Modifier: +1. Max of 5.",
   "tooltip.spawner_upgrade_height": "Height Modifier: +1. Max of 5.",
 
-  "tooltip.monocle": "What-ho? Spiffy, old bean!"
+  "tooltip.monocle": "What-ho? Spiffy, old bean!",
+
+  "redstone_mode.active_low": "Active Low",
+  "redstone_mode.active_high": "Active High",
+  "redstone_mode.ignored": "Ignored",
+  "redstone_mode.active_low.tooltip": "Active only when no redstone signal is present.",
+  "redstone_mode.active_high.tooltip": "Active only when a redstone signal is present.",
+  "redstone_mode.ignored.tooltip": "Always active.",
+  "redstone_mode.button": "Mode"
 }

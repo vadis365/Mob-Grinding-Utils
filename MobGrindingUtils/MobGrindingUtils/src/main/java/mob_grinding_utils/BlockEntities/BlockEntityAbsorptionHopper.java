@@ -83,7 +83,9 @@ public class BlockEntityAbsorptionHopper extends BlockEntity implements MenuProv
             case 0,1,2,3,4,5 -> toggleMode(Direction.values()[buttonID]);
             case 6 -> toggleRenderBox();
             case 7,8,9,10,11,12 -> toggleOffset(buttonID);
+            case 13 -> IncRedstoneMode();
         };
+        setChanged();
         updateBlock();
     }
 
@@ -115,7 +117,24 @@ public class BlockEntityAbsorptionHopper extends BlockEntity implements MenuProv
     public EnumStatus[] status = new EnumStatus[] { EnumStatus.STATUS_NONE, EnumStatus.STATUS_NONE, EnumStatus.STATUS_NONE, EnumStatus.STATUS_NONE, EnumStatus.STATUS_NONE, EnumStatus.STATUS_NONE };
     public boolean showRenderBox;
     public int offsetX, offsetY, offsetZ;
+    private RedstoneMode redstoneMode = RedstoneMode.ACTIVE_LOW;
 
+    public RedstoneMode getRedstoneMode() {
+        return redstoneMode;
+    }
+
+    public void setRedstoneMode(RedstoneMode redstoneMode) {
+        this.redstoneMode = redstoneMode;
+    }
+
+    public RedstoneMode IncRedstoneMode() {
+        switch (redstoneMode) {
+            case IGNORED -> redstoneMode = RedstoneMode.ACTIVE_LOW;
+            case ACTIVE_HIGH -> redstoneMode = RedstoneMode.IGNORED;
+            case ACTIVE_LOW -> redstoneMode = RedstoneMode.ACTIVE_HIGH;
+        }
+        return redstoneMode;
+    }
 
     @Override
     public void onDataPacket(@Nonnull Connection net, @Nonnull ValueInput packet) {
@@ -151,6 +170,7 @@ public class BlockEntityAbsorptionHopper extends BlockEntity implements MenuProv
         status[4] = EnumStatus.values()[input.getByteOr("west", (byte) 0)];
         status[5] = EnumStatus.values()[input.getByteOr("east", (byte) 0)];
         showRenderBox = input.getBooleanOr("showRenderBox", false);
+        redstoneMode = input.read("redstoneMode", RedstoneMode.CODEC).orElse(RedstoneMode.ACTIVE_LOW);
         offsetX = input.getIntOr("offsetX", 0);
         offsetY = input.getIntOr("offsetY", 0);
         offsetZ = input.getIntOr("offsetZ", 0);
@@ -170,6 +190,7 @@ public class BlockEntityAbsorptionHopper extends BlockEntity implements MenuProv
         output.putByte("west", (byte) status[4].ordinal());
         output.putByte("east", (byte) status[5].ordinal());
         output.putBoolean("showRenderBox", showRenderBox);
+        output.store("redstoneMode", RedstoneMode.CODEC, redstoneMode);
         output.putInt("offsetX", offsetX);
         output.putInt("offsetY", offsetY);
         output.putInt("offsetZ", offsetZ);
@@ -319,7 +340,7 @@ public class BlockEntityAbsorptionHopper extends BlockEntity implements MenuProv
             }
 
 
-            if (level.getGameTime() % 3 == 0 && !level.hasNeighborSignal(worldPosition)) {
+            if (level.getGameTime() % 3 == 0 && tile.shouldRun(level.hasNeighborSignal(worldPosition))) {
                 if (!tile.isInventoryFull(tile))
                     tile.captureDroppedItems();
                 if (tile.tank.getResource(0).isEmpty() || tile.tank.getResource(0).getFluid().isSame(ModBlocks.FLUID_XP.get()))
@@ -329,6 +350,14 @@ public class BlockEntityAbsorptionHopper extends BlockEntity implements MenuProv
             if (tile.prevTankAmount != tile.tank.getAmountAsInt(0))
                 tile.updateBlock();
         }
+    }
+
+    public boolean shouldRun(boolean isPowered) {
+        return switch (redstoneMode) {
+            case IGNORED -> true;
+            case ACTIVE_HIGH -> isPowered;
+            case ACTIVE_LOW -> !isPowered;
+        };
     }
 
     public boolean captureDroppedItems() {
