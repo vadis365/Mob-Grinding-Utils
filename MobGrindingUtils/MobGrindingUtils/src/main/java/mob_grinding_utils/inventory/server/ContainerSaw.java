@@ -4,8 +4,10 @@ import mob_grinding_utils.BlockEntities.BlockEntitySaw;
 import mob_grinding_utils.ModContainers;
 import mob_grinding_utils.ModItems;
 import mob_grinding_utils.config.ServerConfig;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -29,12 +31,36 @@ public class ContainerSaw extends AbstractContainerMenu {
 		saw = (BlockEntitySaw) tile;
 		int i = (numRows - 4) * 18;
 
-		addSlot(RestrictedHandlerSlot.builder(saw.upgradeHandler, 0, 18, 18).itemFilter($ -> $.is(ModItems.SAW_UPGRADE_SHARPNESS)).maxItems(ServerConfig.MASHER_MAX_UPGRADES.get()).build());
-		addSlot(RestrictedHandlerSlot.builder(saw.upgradeHandler, 1, 43, 18).itemFilter($ -> $.is(ModItems.SAW_UPGRADE_LOOTING)).maxItems(ServerConfig.MASHER_MAX_UPGRADES.get()).build());
-		addSlot(RestrictedHandlerSlot.builder(saw.upgradeHandler, 2, 68, 18).itemFilter($ -> $.is(ModItems.SAW_UPGRADE_FIRE)).maxItems(ServerConfig.MASHER_MAX_UPGRADES.get()).build());
-		addSlot(RestrictedHandlerSlot.builder(saw.upgradeHandler, 3, 93, 18).itemFilter($ -> $.is(ModItems.SAW_UPGRADE_SMITE)).maxItems(ServerConfig.MASHER_MAX_UPGRADES.get()).build());
-		addSlot(RestrictedHandlerSlot.builder(saw.upgradeHandler, 4, 118, 18).itemFilter($ -> $.is(ModItems.SAW_UPGRADE_ARTHROPOD)).maxItems(ServerConfig.MASHER_MAX_UPGRADES.get()).build());
-		addSlot(RestrictedHandlerSlot.builder(saw.upgradeHandler, 5, 143, 18).itemFilter($ -> $.is(ModItems.SAW_UPGRADE_BEHEADING)).maxItems(ServerConfig.MASHER_MAX_UPGRADES.get()).build());
+		addSlot(RestrictedHandlerSlot.builder(saw.upgradeHandler, 0, 18, 18)
+                .itemFilter($ -> $.is(ModItems.SAW_UPGRADE_SHARPNESS))
+                .emptySlotTooltip(Component.translatable("item.mob_grinding_utils.saw_upgrade_sharpness").withStyle(ChatFormatting.GRAY))
+                .maxItems(ServerConfig.MASHER_MAX_UPGRADES.get())
+                .build());
+		addSlot(RestrictedHandlerSlot.builder(saw.upgradeHandler, 1, 43, 18)
+                .itemFilter($ -> $.is(ModItems.SAW_UPGRADE_LOOTING))
+                .emptySlotTooltip(Component.translatable("item.mob_grinding_utils.saw_upgrade_looting").withStyle(ChatFormatting.GRAY))
+                .maxItems(ServerConfig.MASHER_MAX_UPGRADES.get())
+                .build());
+		addSlot(RestrictedHandlerSlot.builder(saw.upgradeHandler, 2, 68, 18)
+                .itemFilter($ -> $.is(ModItems.SAW_UPGRADE_FIRE))
+                .emptySlotTooltip(Component.translatable("item.mob_grinding_utils.saw_upgrade_fire").withStyle(ChatFormatting.GRAY))
+                .maxItems(ServerConfig.MASHER_MAX_UPGRADES.get())
+                .build());
+		addSlot(RestrictedHandlerSlot.builder(saw.upgradeHandler, 3, 93, 18)
+                .itemFilter($ -> $.is(ModItems.SAW_UPGRADE_SMITE))
+                .emptySlotTooltip(Component.translatable("item.mob_grinding_utils.saw_upgrade_smite").withStyle(ChatFormatting.GRAY))
+                .maxItems(ServerConfig.MASHER_MAX_UPGRADES.get())
+                .build());
+		addSlot(RestrictedHandlerSlot.builder(saw.upgradeHandler, 4, 118, 18)
+                .itemFilter($ -> $.is(ModItems.SAW_UPGRADE_ARTHROPOD))
+                .emptySlotTooltip(Component.translatable("item.mob_grinding_utils.saw_upgrade_arthropod").withStyle(ChatFormatting.GRAY))
+                .maxItems(ServerConfig.MASHER_MAX_UPGRADES.get())
+                .build());
+		addSlot(RestrictedHandlerSlot.builder(saw.upgradeHandler, 5, 143, 18)
+                .itemFilter($ -> $.is(ModItems.SAW_UPGRADE_BEHEADING))
+                .emptySlotTooltip(Component.translatable("item.mob_grinding_utils.saw_upgrade_beheading").withStyle(ChatFormatting.GRAY))
+                .maxItems(ServerConfig.MASHER_MAX_UPGRADES.get())
+                .build());
 
 		for (int j = 0; j < 3; j++)
 			for (int k = 0; k < 9; k++)

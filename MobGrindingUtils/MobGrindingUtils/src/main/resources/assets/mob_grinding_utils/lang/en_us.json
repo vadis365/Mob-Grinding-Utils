@@ -97,7 +97,6 @@
   "block.mob_grinding_utils.absorption_hopper.tooltip_4": "Range is increased by Absorption Radius Upgrades.",
   "block.mob_grinding_utils.absorption_hopper.tooltip_5": "Area of Effect can be toggled in it's gui.",
   "block.mob_grinding_utils.absorption_hopper.tooltip_6": "Position can be offset in it's gui.",
-  "block.mob_grinding_utils.absorption_hopper.upgrade_slot": "Radius Upgrades/Downgrades",
 
   "block.mob_grinding_utils.spikes.tooltip_1": "Basic spikes - will also drop Mob's XP.",
   "block.mob_grinding_utils.spikes.tooltip_2": "Mobs killed by spikes DO NOT count as Player Kills.",
@@ -154,12 +153,12 @@
 
   "_comment": "Item Tool tips",
   "tooltip.hopperupgrade": "Radius Modifier: +1. Max of 6.",
-  "tooltip.hopperdowngrade": "Radius Modifier: -1. Min of -3.",
+  "tooltip.hopperdowngrade": "Radius Modifier: -1. Max of 3.",
 
   "tooltip.fanupgrade_width": "Width Modifier: +1. Max of 3.",
   "tooltip.fanupgrade_height": "Height Modifier: +1. Max of 3.",
   "tooltip.fanupgrade_distance": "Distance Modifier: +1. Max of 10.",
-  "tooltip.fandowngrade_distance": "Distance Modifier: -1. Min of 1.",
+  "tooltip.fandowngrade_distance": "Distance Modifier: -1. Max of 4.",
 
   "tooltip.chickenfeed_1": "Feed to Chickens.",
   "tooltip.chickenfeed_2": "Single use for the Chicken...",
@@ -187,7 +186,7 @@
   "tooltip.solid_xp": "Consumable. XP value: ",
   "tooltip.solid_xp2": "Total Stack XP value: ",
   "tooltip.solid_xp_mould": "Used in the XP Solidifier",
-  "tooltip.solid_xp_mould_blank": "Crafts in to XP Moulds",
+  "tooltip.solid_xp_mould_blank": "Crafts into XP Moulds",
 
   "tooltip.solidifier_upgrade": "Speed Modifier: +1.",
   "tooltip.spawner_upgrade_width": "Width Modifier: +1. Max of 5.",

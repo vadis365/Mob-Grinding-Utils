@@ -5,8 +5,10 @@ import mob_grinding_utils.ModContainers;
 import mob_grinding_utils.ModItems;
 import mob_grinding_utils.recipe.SolidifyRecipe;
 import mob_grinding_utils.BlockEntities.BlockEntityXPSolidifier;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -58,6 +60,7 @@ public class ContainerXPSolidifier extends AbstractContainerMenu {
         this.addSlot(RestrictedHandlerSlot
                 .builder(tile.inputSlots, 1, 26, 72)
                 .itemFilter(i -> i.getItem() == ModItems.XP_SOLIDIFIER_UPGRADE.get())
+                .emptySlotTooltip(Component.translatable("item.mob_grinding_utils.xp_solidifier_upgrade").withStyle(ChatFormatting.GRAY))
                 .maxItems(9).build());
         //Output
         this.addSlot(new SlotSolidifierOutput(tile.outputSlot, 0, 130, 36, this));

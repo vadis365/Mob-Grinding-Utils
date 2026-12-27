@@ -3,8 +3,10 @@ package mob_grinding_utils.inventory.server;
 import mob_grinding_utils.BlockEntities.BlockEntityFan;
 import mob_grinding_utils.ModContainers;
 import mob_grinding_utils.ModItems;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -30,13 +32,17 @@ public class ContainerFan extends AbstractContainerMenu {
 		addSlot(RestrictedHandlerSlot
                 .builder(fan.upgrades, 0, 44, 18)
                 .itemFilter($ -> $.is(ModItems.FAN_UPGRADE_WIDTH))
+                .emptySlotTooltip(Component.translatable("item.mob_grinding_utils.fan_upgrade_width").withStyle(ChatFormatting.GRAY))
                 .maxItems(3).build());
 		addSlot(RestrictedHandlerSlot
                 .builder(fan.upgrades, 1, 80, 18)
                 .itemFilter($ -> $.is(ModItems.FAN_UPGRADE_HEIGHT))
+                .emptySlotTooltip(Component.translatable("item.mob_grinding_utils.fan_upgrade_height").withStyle(ChatFormatting.GRAY))
                 .maxItems(3).build());
 		addSlot(RestrictedHandlerSlot.builder(fan.upgrades, 2, 116, 18)
                 .itemFilter($ -> ($.is(ModItems.FAN_UPGRADE_SPEED) || $.is(ModItems.FAN_DOWNGRADE_SLOW)))
+                .emptySlotTooltip(Component.translatable("item.mob_grinding_utils.fan_upgrade_speed").withStyle(ChatFormatting.GRAY),
+                        Component.translatable("item.mob_grinding_utils.fan_downgrade_speed").withStyle(ChatFormatting.GRAY))
                 .maxItems($ -> $.is(ModItems.FAN_UPGRADE_SPEED) ? 10 : 4)
                 .build());
 

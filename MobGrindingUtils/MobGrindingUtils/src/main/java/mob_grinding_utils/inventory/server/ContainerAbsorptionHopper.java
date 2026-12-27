@@ -3,6 +3,7 @@ package mob_grinding_utils.inventory.server;
 import mob_grinding_utils.BlockEntities.BlockEntityAbsorptionHopper;
 import mob_grinding_utils.ModContainers;
 import mob_grinding_utils.items.ItemAbsorptionUpgrade;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -37,7 +38,8 @@ public class ContainerAbsorptionHopper extends AbstractContainerMenu {
                     if ($.getItem() instanceof ItemAbsorptionUpgrade upgrade)
                         return upgrade.isUpgrade() ? 6 : 3;
                     return 0;
-                }).emptySlotTooltip(Component.translatable("block.mob_grinding_utils.absorption_hopper.upgrade_slot")).build());
+                }).emptySlotTooltip(Component.translatable("item.mob_grinding_utils.absorption_upgrade").withStyle(ChatFormatting.GRAY),
+                        Component.translatable("item.mob_grinding_utils.absorption_downgrade").withStyle(ChatFormatting.GRAY)).build());
 
         for (j = 0; j < numRows; ++j)
             for (k = 0; k < 8; ++k)

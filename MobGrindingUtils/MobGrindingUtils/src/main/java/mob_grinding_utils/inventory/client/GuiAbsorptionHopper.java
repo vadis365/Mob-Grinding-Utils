@@ -35,8 +35,7 @@ public class GuiAbsorptionHopper extends MGUScreen<ContainerAbsorptionHopper> {
         super.init();
         clearWidgets();
 
-        tankGauge = new TankGauge(leftPos + 156, topPos + 8, 12, 120, tile.tank);
-        addRenderableWidget(tankGauge);
+        tankGauge = addRenderableWidget(new TankGauge(leftPos + 156, topPos + 8, 12, 120, tile.tank));
 
         Button.OnPress message = button -> {
             if (button instanceof GuiMGUButton)
